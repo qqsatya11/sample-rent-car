@@ -323,12 +323,12 @@ var COURSES = [
    desc:{id:'Karya Michael Coates & Associates di ketinggian sekitar 900 mdpl. Terdiri dari dua sembilan hole: Giri yang rindang dengan fairway lebar, dan Gahana dengan kontur naik turun yang dramatis. Fairway dan green memakai rumput bent.',
          en:'A Michael Coates & Associates design at around 900 metres above sea level, with two nines: the tree-lined Giri with generous fairways, and the Gahana with dramatic elevation changes. Fairways and greens are bent grass.'},
    hl:{id:['7.176 yard dari tee championship','Rumput bent','Resort di puncak bukit'],en:['7,176 yards from the back tees','Bent grass','Hilltop resort']}},
-  {id:'the-manor', name:'The Manor Golf & Estate', short:'TM', region:'jakarta', holes:18, par:72, year:1999, yk:'opened',
-   area:{id:'Soewarna, Soekarno-Hatta',en:'Soewarna, Soekarno-Hatta'},
-   dist:{id:'± 15 menit dari Bandara Soekarno-Hatta',en:'About 15 minutes from Soekarno-Hatta Airport'},
-   desc:{id:'Pilihan ideal bagi tamu yang baru mendarat atau akan terbang. Lapangan ini pernah menjadi tuan rumah Indonesia Open (European Tour) pada 2005 dan 2008. Hole andalannya, par 4 nomor 4, dimainkan melintasi laguna menuju green di semenanjung sempit.',
-         en:'Ideal for guests who have just landed or are about to fly out. The course hosted the European Tour\'s Indonesian Open in 2005 and 2008. Its signature par-4 4th is played across a lagoon to a narrow peninsula green.'},
-   hl:{id:['Tuan rumah Indonesia Open','Dekat Bandara Soekarno-Hatta','Driving range & golf academy'],en:['Former Indonesian Open host','Near Soekarno-Hatta Airport','Driving range & golf academy']}}
+  {id:'sedayu-pik', name:'Sedayu Indo Golf', short:'SI', region:'jakarta', holes:18, par:72, year:2022, yk:'opened',
+   area:{id:'Pantai Indah Kapuk (PIK), Jakarta Utara',en:'Pantai Indah Kapuk (PIK), North Jakarta'},
+   dist:{id:'Dekat Bandara Soekarno-Hatta',en:'Close to Soekarno-Hatta Airport'},
+   desc:{id:'Lapangan 18 hole rancangan Nicklaus Design di pulau reklamasi kawasan PIK, dengan pemandangan laut di banyak hole. Perpaduan karakter links dan parkland, rumput Paspalum Supreme, dan lokasi yang dekat Bandara Soekarno-Hatta.',
+         en:'An 18-hole Nicklaus Design course on a reclaimed island in the PIK area, with sea views on many holes. It blends links and parkland character on Paspalum Supreme grass, close to Soekarno-Hatta Airport.'},
+   hl:{id:['Desain Jack Nicklaus','Pemandangan laut','Dekat Bandara Soekarno-Hatta'],en:['Jack Nicklaus design','Sea views','Near Soekarno-Hatta Airport']}}
 ];
 var PKGS = [
   {id:'daytrip', sig:true, name:'Golf Day Trip', dur:{id:'1 hari',en:'1 day'},
@@ -498,8 +498,8 @@ var PAGE = document.body.getAttribute('data-page') || 'rental';
 var PAGE_META = {
   landing:{id:['Cabin Trans: Golf Bandung, Tour & Rental Mobil Premium dengan Sopir','Cabin Trans Bandung: paket golf Bandung dan tee time, paket tour Bandung, serta rental mobil Bandung dengan sopir profesional. Sewa Alphard, Hiace Premio Luxury, Innova Zenix.'],
            en:['Cabin Trans · Golf, Tours & Premium Car Rental','Cabin Trans (PT. Cakra Bintang Transindo) offers golf packages and tee times, tours, and premium car rental with professional chauffeurs. Alphard, Hiace Premio Luxury, Innova Zenix.']},
-  golf:{id:['Paket Golf Bandung & Tee Time, Transport Premium | Cabin Trans','Paket golf dan tiket flight di lapangan pilihan Bandung dan Jakarta: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, The Manor. Lengkap dengan transport premium Cabin Trans.'],
-        en:['Golf Packages & Tee Times with Premium Transport · Cabin Trans','Golf packages and tee times at selected courses in Bandung and Jakarta: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, The Manor. Complete with premium Cabin Trans transport.']},
+  golf:{id:['Paket Golf Bandung & Tee Time, Transport Premium | Cabin Trans','Paket golf dan tiket flight di lapangan pilihan Bandung dan Jakarta: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK. Lengkap dengan transport premium Cabin Trans.'],
+        en:['Golf Packages & Tee Times with Premium Transport · Cabin Trans','Golf packages and tee times at selected courses in Bandung and Jakarta: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK. Complete with premium Cabin Trans transport.']},
   tour:{id:['Paket Tour Bandung, Corporate Outing & MICE | Cabin Trans','Paket tour Bandung dan Jawa Barat dengan armada dan chauffeur Cabin Trans: private & family trip, open trip, corporate outing, study tour, MICE, dan fishing trip.'],
         en:['Tour Packages, Corporate Outings & MICE · Cabin Trans','Tours and trips with the Cabin Trans fleet and chauffeurs: private & family trips, open trips, corporate outings, study tours, MICE, and fishing trips.']},
   rental:{id:['Rental Mobil Bandung dengan Sopir: Alphard, Hiace, Innova | Cabin Trans','Rental mobil Bandung dengan sopir profesional: sewa Alphard, Hiace Premio Luxury, Hiace Commuter, Innova Zenix, Innova Reborn. Airport transfer, city tour, dan mobilitas korporat.'],
