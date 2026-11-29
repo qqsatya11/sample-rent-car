@@ -323,7 +323,7 @@ var COURSES = [
    desc:{id:'Karya Michael Coates & Associates di ketinggian sekitar 900 mdpl. Terdiri dari dua sembilan hole: Giri yang rindang dengan fairway lebar, dan Gahana dengan kontur naik turun yang dramatis. Fairway dan green memakai rumput bent.',
          en:'A Michael Coates & Associates design at around 900 metres above sea level, with two nines: the tree-lined Giri with generous fairways, and the Gahana with dramatic elevation changes. Fairways and greens are bent grass.'},
    hl:{id:['7.176 yard dari tee championship','Rumput bent','Resort di puncak bukit'],en:['7,176 yards from the back tees','Bent grass','Hilltop resort']}},
-  {id:'sedayu-pik', name:'Sedayu Indo Golf', short:'SI', region:'jakarta', holes:18, par:72, year:2022, yk:'opened',
+  {id:'sedayu-indo-golf', name:'Sedayu Indo Golf', short:'SI', region:'jakarta', holes:18, par:72, year:2022, yk:'opened',
    area:{id:'Pantai Indah Kapuk (PIK), Jakarta Utara',en:'Pantai Indah Kapuk (PIK), North Jakarta'},
    dist:{id:'Dekat Bandara Soekarno-Hatta',en:'Close to Soekarno-Hatta Airport'},
    desc:{id:'Lapangan 18 hole rancangan Nicklaus Design di pulau reklamasi kawasan PIK, dengan pemandangan laut di banyak hole. Perpaduan karakter links dan parkland, rumput Paspalum Supreme, dan lokasi yang dekat Bandara Soekarno-Hatta.',
