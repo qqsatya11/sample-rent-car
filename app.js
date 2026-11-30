@@ -290,7 +290,8 @@ var REGIONS = [
   {id:'utara', label:{id:'Bandung Utara',en:'North Bandung'}},
   {id:'barat', label:{id:'Bandung Barat',en:'West Bandung'}},
   {id:'timur', label:{id:'Bandung Timur',en:'East Bandung'}},
-  {id:'jakarta', label:{id:'Jakarta',en:'Jakarta'}}
+  {id:'jakarta', label:{id:'Jakarta',en:'Jakarta'}},
+  {id:'johor', label:{id:'Johor, Malaysia',en:'Johor, Malaysia'}}
 ];
 var COURSES = [
   {id:'parahyangan', name:'Parahyangan Golf', short:'PG', region:'barat', holes:18, par:72, year:2018, yk:'opened',
@@ -328,7 +329,13 @@ var COURSES = [
    dist:{id:'Dekat Bandara Soekarno-Hatta',en:'Close to Soekarno-Hatta Airport'},
    desc:{id:'Lapangan 18 hole rancangan Nicklaus Design di pulau reklamasi kawasan PIK, dengan pemandangan laut di banyak hole. Perpaduan karakter links dan parkland, rumput Paspalum Supreme, dan lokasi yang dekat Bandara Soekarno-Hatta.',
          en:'An 18-hole Nicklaus Design course on a reclaimed island in the PIK area, with sea views on many holes. It blends links and parkland character on Paspalum Supreme grass, close to Soekarno-Hatta Airport.'},
-   hl:{id:['Desain Jack Nicklaus','Pemandangan laut','Dekat Bandara Soekarno-Hatta'],en:['Jack Nicklaus design','Sea views','Near Soekarno-Hatta Airport']}}
+   hl:{id:['Desain Jack Nicklaus','Pemandangan laut','Dekat Bandara Soekarno-Hatta'],en:['Jack Nicklaus design','Sea views','Near Soekarno-Hatta Airport']}},
+  {id:'palm-resort', name:'Palm Resort Golf & Country Club', short:'PR', region:'johor', holes:54, par:72, year:1994, yk:'opened',
+   area:{id:'Senai, Johor Bahru, Malaysia',en:'Senai, Johor Bahru, Malaysia'},
+   dist:{id:'± 5 menit dari Bandara Senai',en:'About 5 minutes from Senai Airport'},
+   desc:{id:'Resor golf 54 hole dengan tiga lapangan 18 hole: Allamanda, Cempaka, dan Melati, rancangan Hiromasa Inagawa. Pernah menjadi tuan rumah Davidoff Nations Cup dan Johnnie Walker Super Tour, lengkap dengan hotel di dalam resor.',
+         en:'A 54-hole resort with three 18-hole courses, Allamanda, Cempaka and Melati, designed by Hiromasa Inagawa. It has hosted the Davidoff Nations Cup and the Johnnie Walker Super Tour, with an on-site hotel.'},
+   hl:{id:['54 hole, 3 lapangan','Dekat Bandara Senai','Hotel di dalam resor'],en:['54 holes, 3 courses','Near Senai Airport','On-site resort hotel']}}
 ];
 var PKGS = [
   {id:'daytrip', sig:true, name:'Golf Day Trip', dur:{id:'1 hari',en:'1 day'},
@@ -498,8 +505,8 @@ var PAGE = document.body.getAttribute('data-page') || 'rental';
 var PAGE_META = {
   landing:{id:['Cabin Trans: Golf Bandung, Tour & Rental Mobil Premium dengan Sopir','Cabin Trans Bandung: paket golf Bandung dan tee time, paket tour Bandung, serta rental mobil Bandung dengan sopir profesional. Sewa Alphard, Hiace Premio Luxury, Innova Zenix.'],
            en:['Cabin Trans · Golf, Tours & Premium Car Rental','Cabin Trans (PT. Cakra Bintang Transindo) offers golf packages and tee times, tours, and premium car rental with professional chauffeurs. Alphard, Hiace Premio Luxury, Innova Zenix.']},
-  golf:{id:['Paket Golf Bandung & Tee Time, Transport Premium | Cabin Trans','Paket golf dan tiket flight di lapangan pilihan Bandung dan Jakarta: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK. Lengkap dengan transport premium Cabin Trans.'],
-        en:['Golf Packages & Tee Times with Premium Transport · Cabin Trans','Golf packages and tee times at selected courses in Bandung and Jakarta: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK. Complete with premium Cabin Trans transport.']},
+  golf:{id:['Paket Golf Bandung & Tee Time, Transport Premium | Cabin Trans','Paket golf dan tiket flight di lapangan pilihan Bandung, Jakarta, dan Johor: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK, Palm Resort Johor. Lengkap dengan transport premium Cabin Trans.'],
+        en:['Golf Packages & Tee Times with Premium Transport · Cabin Trans','Golf packages and tee times at selected courses in Bandung, Jakarta and Johor: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK, Palm Resort Johor. Complete with premium Cabin Trans transport.']},
   tour:{id:['Paket Tour Bandung, Corporate Outing & MICE | Cabin Trans','Paket tour Bandung dan Jawa Barat dengan armada dan chauffeur Cabin Trans: private & family trip, open trip, corporate outing, study tour, MICE, dan fishing trip.'],
         en:['Tour Packages, Corporate Outings & MICE · Cabin Trans','Tours and trips with the Cabin Trans fleet and chauffeurs: private & family trips, open trips, corporate outings, study tours, MICE, and fishing trips.']},
   rental:{id:['Rental Mobil Bandung dengan Sopir: Alphard, Hiace, Innova | Cabin Trans','Rental mobil Bandung dengan sopir profesional: sewa Alphard, Hiace Premio Luxury, Hiace Commuter, Innova Zenix, Innova Reborn. Airport transfer, city tour, dan mobilitas korporat.'],
