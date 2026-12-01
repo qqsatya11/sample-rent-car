@@ -851,24 +851,44 @@ html.ct-intro .ctl-canvas{opacity:0;animation:ctlcv 1.6s cubic-bezier(.45,0,.25,
 @media (max-width:960px){#paket .pk-grid{grid-template-columns:1fr 1fr}.gpk2.feat{flex-direction:column}.gpk2.feat .gpk2-ph{flex:none;min-height:0;aspect-ratio:3/2}.gpk2.feat .gpk2-bd{padding:24px}}
 @media (max-width:640px){#paket .pk-grid{grid-template-columns:1fr}.gpk2.feat h3{font-size:28px}.gpk2-incl{grid-template-columns:1fr}}
 
-/* ===== mobile: swipe carousels for golf packages & courses ===== */
-.mcar-nav{display:none}
+/* ===== mobile: travel-app style rows for golf packages & courses ===== */
+.m-only{display:none!important}
 @media (max-width:640px){
-  #paket .pk-grid,#lapangan .crs-grid{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-only{display:flex!important}
+  #paket .gpk2[hidden]{display:none!important}
+  #paket .pk-grid,#lapangan .crs-grid{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   #paket .pk-grid::-webkit-scrollbar,#lapangan .crs-grid::-webkit-scrollbar{display:none}
-  #paket .pk-grid>.gpk2,#lapangan .crs-grid>.crs{flex:0 0 84%;max-width:340px;scroll-snap-align:start}
-  #paket .gpk2:hover,#lapangan .crs:hover{transform:none}
-  #paket .gpk2.feat{flex-direction:column}
-  #paket .gpk2-incl{display:none}
-  #paket .gpk2 .pk-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  #paket .gpk2.feat .gpk2-bd{padding:22px}
-  #paket .gpk2.feat h3{font-size:26px}
-  #lapangan .filters{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scrollbar-width:none}
-  #lapangan .filters::-webkit-scrollbar{display:none}
+  #lapangan .filters,.tv-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:0 20px 2px;scrollbar-width:none;gap:8px}
+  #lapangan .filters::-webkit-scrollbar,.tv-chips::-webkit-scrollbar{display:none}
   #lapangan .filters .chip{flex:none}
-  .mcar-nav{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
-  .mcar-n{font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--tx);font-variant-numeric:tabular-nums}
-  .mcar-dots{display:flex;gap:6px}
-  .mcar-dots button{width:7px;height:7px;padding:0;border:0;border-radius:9px;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
-  .mcar-dots button.on{width:22px;background:var(--brand)}
+  .tv-chips button{flex:none;font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer}
+  .tv-chips button.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+  /* compact cards */
+  #paket .gpk2,#lapangan .crs{flex:0 0 46%;min-width:0;scroll-snap-align:start;border-radius:14px;box-shadow:0 2px 10px rgba(10,24,64,.08);flex-direction:column}
+  #paket .gpk2:hover,#lapangan .crs:hover{transform:none}
+  #paket .gpk2.feat{flex-direction:column;box-shadow:0 2px 10px rgba(10,24,64,.08);border-color:var(--line)}
+  #paket .gpk2-ph,#paket .gpk2.feat .gpk2-ph,#lapangan .crs-media{flex:none;min-height:0;aspect-ratio:4/3;position:relative}
+  #paket .gpk2-badge{left:0;right:auto;top:10px;border-radius:0 8px 8px 0;font-size:10.5px;font-weight:800;padding:4px 9px 4px 8px}
+  #paket .gpk2-dur,.tv-reg{position:absolute;left:8px;top:auto;bottom:8px;background:rgba(8,16,40,.72);color:#fff;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:7px;backdrop-filter:blur(4px)}
+  .tv-reg{z-index:2}
+  #paket .gpk2-bd,#paket .gpk2.feat .gpk2-bd,#lapangan .crs-body{padding:10px 10px 11px;gap:5px}
+  #paket .gpk2 h3,#paket .gpk2.feat h3,#lapangan .crs h3{font-family:var(--f);text-transform:none;font-size:14px;font-weight:700;line-height:1.3;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+  #paket .pk-desc,#paket .gpk2-incl,#paket .gpk2-foot,#lapangan .crs-region,#lapangan .crs-stats,#lapangan .crs-hl,#lapangan .crs-foot{display:none!important}
+  .tv-loc,.tv-feat,#lapangan .crs-area{margin:0;align-items:center;gap:4px;font-size:11.5px;color:var(--tx-dim);min-width:0}
+  #lapangan .crs-area{display:flex}
+  .tv-loc span,.tv-feat span,#lapangan .crs-area span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tv-loc svg,.tv-feat svg,#lapangan .crs-area svg{width:12px;height:12px;flex:none}
+  .tv-feat{color:#0a7a4f;font-weight:600}
+  #paket .gpk2-ic{flex-wrap:nowrap;gap:0;overflow:hidden;white-space:nowrap;margin:0}
+  #paket .gpk2-ic li{background:none;padding:0;border-radius:0;font-size:11.5px;color:#0a7a4f;flex:none}
+  #paket .gpk2-ic li svg{display:none}
+  #paket .gpk2-ic li+li:before{content:"·";margin:0 4px}
+  #paket .gpk2-ic li:nth-child(n+3){display:none}
+  [data-theme="dark"] .tv-feat,[data-theme="dark"] #paket .gpk2-ic li{color:#4fd69c}
+  .tv-ft{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--tx-dim)}
+  .tv-ft button{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--brand);cursor:pointer}
+  .tv-tee{margin-top:16px;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tv-tee i{width:40px;height:40px;flex:none;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand)}
+  .tv-tee i svg{width:20px;height:20px}
+  .tv-tee div{flex:1;min-width:0}.tv-tee b{display:block;font-size:14px;color:var(--tx)}.tv-tee span{font-size:12px;color:var(--tx-dim)}
 }

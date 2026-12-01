@@ -104,7 +104,7 @@ var EN = {
   'gx.b':'Door-to-door transport','gx.bp':'An Alphard or Hiace Premio Luxury with plenty of room for golf bags, driven by an experienced chauffeur.',
   'gx.c':'Green fees &amp; caddies arranged','gx.cp':'Golf packages cover green fees, caddies, and meals. Simply show up and play.',
   'gx.d':'Airport &amp; Whoosh pickup','gx.dp':'For guests from Jakarta, Malaysia, and Singapore, we pick you up at Soekarno-Hatta, Kertajati, or the Whoosh station.',
-  'cr.kick':'02 · Partner Courses','cr.h2':'Selected courses in <span class="hl">Bandung, Jakarta &amp; Johor</span>',
+  'cr.kick':'02 · Partner Courses','tv.teeH':'Just need a tee time?','tv.teeP':'Book a slot without a package','tv.teeB':'Book','tv.all':'All','tv.day':'1 Day','tv.stay':'Overnight','tv.corp':'Corporate','cr.h2':'Selected courses in <span class="hl">Bandung, Jakarta &amp; Johor</span>',
   'cr.p':'From classic highland character to championship golf by the lake. Pick a course, set your tee time, or take the full package.',
   'pk.kick':'03 · Golf Packages','pk.h2':'Golf made easy, <span class="hl">just pick one</span>',
   'pk.p':'From one-day golf to a golf getaway over several days. Every package can be tailored to your choice of course, number of players, and schedule.',
@@ -354,6 +354,7 @@ var PKGS = [
 var GOLFERS = [['1','1'],['2','2'],['3','3'],['4','4'],['5-8','5–8'],['9-12','9–12'],['13+','13+']];
 var GT = 'flight', crRegion = 'all';
 var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+var FLAGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4l10 3-10 4"/></svg>';
 function courseById(id){return COURSES.filter(function(c){return c.id===id;})[0]||null;}
 function regionLabel(id){var r=REGIONS.filter(function(x){return x.id===id;})[0];return r?L(r.label):'';}
 function crStats(c){
@@ -373,17 +374,18 @@ function renderCourses(){
   var list = crRegion==='all' ? COURSES : COURSES.filter(function(c){return c.region===crRegion;});
   el.innerHTML = list.map(function(c){
     return '<article class="crs" id="crs-'+c.id+'">'+
-      crMedia(c,'crs-media')+
+      crMedia(c,'crs-media').replace(/<\/div>$/,'<span class="m-only tv-reg">'+regionLabel(c.region)+'</span></div>')+
       '<div class="crs-body">'+
         '<span class="crs-region">'+regionLabel(c.region)+'</span>'+
         '<h3>'+c.name+'</h3>'+
         '<p class="crs-area">'+PIN+'<span>'+L(c.area)+' · '+L(c.dist)+'</span></p>'+
-        crStats(c)+
+        crStats(c)+'<p class="m-only tv-feat">'+FLAGI+'<span>'+(c.holes?c.holes+' hole · Par '+c.par:L({id:'Lapangan dataran tinggi',en:'Highland course'}))+'</span></p>'+
         '<ul class="crs-hl">'+L(c.hl).map(function(h){return '<li>'+h+'</li>';}).join('')+'</ul>'+
         '<div class="crs-foot"><button class="btn btn-primary btn-sm" onclick="golfPick(\''+c.id+'\')">'+t('bookTee')+'</button><button class="btn btn-out btn-sm" onclick="golfAsk(\''+c.id+'\')">'+t('askBtn')+'</button></div>'+
-      '</div></article>';
+      '<div class="m-only tv-ft"><span>'+L({id:'Tee time & paket',en:'Tee time & packages'})+'</span><button type="button" onclick="golfPick(\''+c.id+'\')">'+L({id:'Pesan',en:'Book'})+'</button></div>'+'</div></article>';
   }).join('');
 }
+function pkFilter(c,btn){var g=$('pkgGrid');if(!g)return;[].forEach.call(g.children,function(x){x.hidden=c!=='all'&&x.getAttribute('data-cat')!==c;});if(btn){[].forEach.call(btn.parentNode.children,function(b){b.classList.toggle('on',b===btn);});}g.scrollLeft=0;}
 function renderPackages(){
   var el=$('pkgGrid'); if(!el) return;
   var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -397,38 +399,16 @@ function renderPackages(){
     proposal:[S+'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',{id:'Proposal',en:'Proposal'}]};
   el.innerHTML = PKGS.map(function(p){
     var icons=(p.ic||'').split(',').filter(Boolean).map(function(k){return '<li>'+IC[k][0]+'<span>'+L(IC[k][1])+'</span></li>';}).join('');
-    return '<article class="gpk2'+(p.sig?' feat':'')+'">'+
+    var cat=p.id==='daytrip'?'day':(p.id==='corporate'?'corp':'stay');
+    return '<article class="gpk2'+(p.sig?' feat':'')+'" data-cat="'+cat+'">'+
       '<div class="gpk2-ph"><img src="'+p.img+'" alt="'+p.name+' Cabin Trans" loading="lazy" width="1200" height="800"><span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
-      '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="pk-desc">'+L(p.desc)+'</p>'+
+      '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>Bandung · Jakarta · Johor</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
       '<ul class="gpk2-ic">'+icons+'</ul>'+
       (p.sig?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
-      '<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div></div>'+
+      '<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div><div class="m-only tv-ft"><span>'+L({id:'Harga via admin',en:'Price via admin'})+'</span><button type="button" onclick="golfPkg(\''+p.id+'\')">'+L({id:'Detail',en:'Details'})+'</button></div></div>'+
     '</article>';
   }).join('');
 }
-/* mobile swipe carousel: counter + dots under a horizontally scrolling grid */
-function mcar(el){
-  if(!el) return;
-  var nav=el.nextElementSibling;
-  if(!nav||!nav.classList||!nav.classList.contains('mcar-nav')){nav=document.createElement('div');nav.className='mcar-nav';el.parentNode.insertBefore(nav,el.nextSibling);}
-  var items=el.children, n=items.length, p2=function(x){return (x<10?'0':'')+x;};
-  if(n<2){nav.innerHTML='';return;}
-  var dots='';for(var k=0;k<n;k++)dots+='<button type="button" aria-label="'+(k+1)+'"></button>';
-  nav.innerHTML='<span class="mcar-n"></span><div class="mcar-dots">'+dots+'</div>';
-  var num=nav.querySelector('.mcar-n'), ds=nav.querySelectorAll('button');
-  var idx=function(){
-    if(el.scrollLeft>=el.scrollWidth-el.clientWidth-4) return n-1;
-    var best=0,bd=1e9,left=el.getBoundingClientRect().left;
-    for(var k=0;k<n;k++){var d=Math.abs(items[k].getBoundingClientRect().left-left-20);if(d<bd){bd=d;best=k;}}
-    return best;
-  };
-  var upd=function(){var i=idx();num.textContent=p2(i+1)+' / '+p2(n);for(var k=0;k<ds.length;k++)ds[k].classList.toggle('on',k===i);};
-  for(var k=0;k<ds.length;k++)(function(k){ds[k].onclick=function(){el.scrollTo({left:items[k].offsetLeft-el.offsetLeft-20,behavior:'smooth'});};})(k);
-  el.onscroll=function(){window.requestAnimationFrame(upd);};
-  el.scrollLeft=0; upd();
-}
-var _renderCourses=renderCourses; renderCourses=function(){_renderCourses();mcar($('courseGrid'));};
-var _renderPackages=renderPackages; renderPackages=function(){_renderPackages();mcar($('pkgGrid'));};
 function golferLabel(v){
   if(v==='13+') return '13+ '+t('golfers')+' ('+t('group')+')';
   if(v.indexOf('-')>-1){var f=v==='5-8'?2:3;return v.replace('-','–')+' '+t('golfers')+' ('+f+' '+t('flights')+')';}

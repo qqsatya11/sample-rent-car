@@ -41,7 +41,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["AutoRental","TravelAgency"],"@id":"https://cabintrans.id/#business","name":"Cabin Trans","legalName":"PT. Cakra Bintang Transindo","url":"https://cabintrans.id/","logo":"https://cabintrans.id/assets/logo.png","image":"https://cabintrans.id/assets/og-cover.jpg","description":"Paket golf dan tee time, tour, serta rental mobil premium dengan chauffeur profesional.","telephone":"+62-811-1002-8375","email":"contact@cabintrans.id","address":{"@type":"PostalAddress","streetAddress":"Jl. Pangkur No. 11, RT 001 RW 09, Kel. Turangga, Kec. Lengkong","addressLocality":"Kota Bandung","addressRegion":"Jawa Barat","postalCode":"40264","addressCountry":"ID"},"geo":{"@type":"GeoCoordinates","latitude":-6.9349692,"longitude":107.6280775},"hasMap":"https://www.google.com/maps?cid=7367283721135948422","sameAs":["https://www.google.com/maps?cid=7367283721135948422"],"areaServed":{"@type":"Country","name":"Indonesia"},"priceRange":"Rp950.000 - Rp5.500.000","currenciesAccepted":"IDR","knowsLanguage":["id","en"],"contactPoint":{"@type":"ContactPoint","contactType":"reservations","telephone":"+62-811-1002-8375","email":"contact@cabintrans.id","availableLanguage":["Indonesian","English"],"url":"https://wa.me/6281110028375"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://cabintrans.id/"},{"@type":"ListItem","position":2,"name":"Golf","item":"https://cabintrans.id/golf"}]},{"@type":"Service","name":"Paket Golf & Tiket Flight","serviceType":"Golf tour","provider":{"@id":"https://cabintrans.id/#business"},"url":"https://cabintrans.id/golf","description":"Paket golf dan tiket flight di lapangan pilihan Bandung, Jakarta, dan Johor: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK, Palm Resort Johor. Lengkap dengan transport premium Cabin Trans.","areaServed":{"@type":"Country","name":"Indonesia"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa yang dimaksud dengan 1 flight?","acceptedAnswer":{"@type":"Answer","text":"Satu flight adalah satu grup bermain hingga 4 golfer dalam satu jadwal tee time. Untuk grup lebih besar, Anda bisa memesan beberapa flight sekaligus."}},{"@type":"Question","name":"Apa bedanya tiket flight dan paket golf?","acceptedAnswer":{"@type":"Answer","text":"Tiket flight hanya mengamankan jadwal main di lapangan. Paket golf sudah mencakup transport, green fee, caddie, dan makan, serta hotel untuk paket menginap."}},{"@type":"Question","name":"Apakah bisa dijemput dari bandara atau stasiun Whoosh?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Penjemputan dari Soekarno-Hatta, Kertajati, atau stasiun Whoosh tersedia di paket golf dan sebagai tambahan untuk tiket flight."}},{"@type":"Question","name":"Bagaimana jika hujan atau jadwal berubah?","acceptedAnswer":{"@type":"Answer","text":"Penjadwalan ulang mengikuti ketentuan masing-masing lapangan. Rinciannya kami sampaikan saat konfirmasi pemesanan."}},{"@type":"Question","name":"Apakah melayani tamu dari luar negeri?","acceptedAnswer":{"@type":"Answer","text":"Ya. Kami melayani tamu dari Malaysia, Singapura, dan negara lain, dengan komunikasi dalam bahasa Inggris."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261201c">
+<link rel="stylesheet" href="styles.css?v=20261201d">
 <script>try{var l=localStorage.getItem('ct-lang');if(l==='en')document.documentElement.lang='en';}catch(e){}</script>
 
 </head>
@@ -140,6 +140,7 @@
       </div>
       <div class="filters" id="crFilters"></div>
       <div class="crs-grid" id="courseGrid"></div>
+      <div class="m-only tv-tee"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4l10 3-10 4"/></svg></i><div><b data-i18n="tv.teeH">Butuh tee time saja?</b><span data-i18n="tv.teeP">Pesan slot main tanpa paket</span></div><button type="button" class="btn btn-primary btn-sm" onclick="setGType('flight');return nav('pesan-golf')" data-i18n="tv.teeB">Pesan</button></div>
     </div>
   </section>
 
@@ -149,6 +150,7 @@
         <div><span class="kick" data-i18n="pk.kick">03 · Paket Golf</span><h2 data-i18n="pk.h2">Main golf lebih santai, <span class="hl">tinggal pilih</span></span></h2></div>
         <p data-i18n="pk.p">Mulai dari one-day golf sampai golf getaway beberapa hari. Semua paket bisa disesuaikan dengan pilihan course, jumlah pemain, dan jadwal Anda.</p>
       </div>
+      <div class="m-only tv-chips" role="group" aria-label="Filter paket"><button type="button" class="on" onclick="pkFilter('all',this)" data-i18n="tv.all">Semua</button><button type="button" onclick="pkFilter('day',this)" data-i18n="tv.day">1 Hari</button><button type="button" onclick="pkFilter('stay',this)" data-i18n="tv.stay">Menginap</button><button type="button" onclick="pkFilter('corp',this)" data-i18n="tv.corp">Korporat</button></div>
       <div class="pk-grid" id="pkgGrid"></div>
       <p class="fleet-note" data-i18n="pk.note">Harga menyesuaikan lapangan, hari main, dan jumlah golfer. Penawaran lengkap dikirim admin via WhatsApp.</p>
     </div>
@@ -282,6 +284,6 @@
   <div class="foot-bot"><div class="wrap">© 2026 Cabin Trans · PT. Cakra Bintang Transindo. <span data-i18n="ft.note">Harga final dikonfirmasi admin.</span></div></div>
 </footer>
 
-<script src="app.js?v=20261201c"></script>
+<script src="app.js?v=20261201d"></script>
 </body>
 </html>
