@@ -104,7 +104,7 @@ var EN = {
   'gx.b':'Door-to-door transport','gx.bp':'An Alphard or Hiace Premio Luxury with plenty of room for golf bags, driven by an experienced chauffeur.',
   'gx.c':'Green fees &amp; caddies arranged','gx.cp':'Golf packages cover green fees, caddies, and meals. Simply show up and play.',
   'gx.d':'Airport &amp; Whoosh pickup','gx.dp':'For guests from Jakarta, Malaysia, and Singapore, we pick you up at Soekarno-Hatta, Kertajati, or the Whoosh station.',
-  'cr.kick':'02 · Partner Courses','cr.h2':'Selected courses in <span class="hl">Bandung &amp; Jakarta</span>',
+  'cr.kick':'02 · Partner Courses','cr.h2':'Selected courses in <span class="hl">Bandung, Jakarta &amp; Johor</span>',
   'cr.p':'From classic highland character to championship golf by the lake. Pick a course, set your tee time, or take the full package.',
   'pk.kick':'03 · Golf Packages','pk.h2':'Golf made easy, <span class="hl">just pick one</span>',
   'pk.p':'From one-day golf to a golf getaway over several days. Every package can be tailored to your choice of course, number of players, and schedule.',
@@ -406,6 +406,29 @@ function renderPackages(){
     '</article>';
   }).join('');
 }
+/* mobile swipe carousel: counter + dots under a horizontally scrolling grid */
+function mcar(el){
+  if(!el) return;
+  var nav=el.nextElementSibling;
+  if(!nav||!nav.classList||!nav.classList.contains('mcar-nav')){nav=document.createElement('div');nav.className='mcar-nav';el.parentNode.insertBefore(nav,el.nextSibling);}
+  var items=el.children, n=items.length, p2=function(x){return (x<10?'0':'')+x;};
+  if(n<2){nav.innerHTML='';return;}
+  var dots='';for(var k=0;k<n;k++)dots+='<button type="button" aria-label="'+(k+1)+'"></button>';
+  nav.innerHTML='<span class="mcar-n"></span><div class="mcar-dots">'+dots+'</div>';
+  var num=nav.querySelector('.mcar-n'), ds=nav.querySelectorAll('button');
+  var idx=function(){
+    if(el.scrollLeft>=el.scrollWidth-el.clientWidth-4) return n-1;
+    var best=0,bd=1e9,left=el.getBoundingClientRect().left;
+    for(var k=0;k<n;k++){var d=Math.abs(items[k].getBoundingClientRect().left-left-20);if(d<bd){bd=d;best=k;}}
+    return best;
+  };
+  var upd=function(){var i=idx();num.textContent=p2(i+1)+' / '+p2(n);for(var k=0;k<ds.length;k++)ds[k].classList.toggle('on',k===i);};
+  for(var k=0;k<ds.length;k++)(function(k){ds[k].onclick=function(){el.scrollTo({left:items[k].offsetLeft-el.offsetLeft-20,behavior:'smooth'});};})(k);
+  el.onscroll=function(){window.requestAnimationFrame(upd);};
+  el.scrollLeft=0; upd();
+}
+var _renderCourses=renderCourses; renderCourses=function(){_renderCourses();mcar($('courseGrid'));};
+var _renderPackages=renderPackages; renderPackages=function(){_renderPackages();mcar($('pkgGrid'));};
 function golferLabel(v){
   if(v==='13+') return '13+ '+t('golfers')+' ('+t('group')+')';
   if(v.indexOf('-')>-1){var f=v==='5-8'?2:3;return v.replace('-','–')+' '+t('golfers')+' ('+f+' '+t('flights')+')';}

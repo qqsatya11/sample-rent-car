@@ -850,3 +850,25 @@ html.ct-intro .ctl-canvas{opacity:0;animation:ctlcv 1.6s cubic-bezier(.45,0,.25,
 .gpk2-foot .btn{flex:1;justify-content:center}
 @media (max-width:960px){#paket .pk-grid{grid-template-columns:1fr 1fr}.gpk2.feat{flex-direction:column}.gpk2.feat .gpk2-ph{flex:none;min-height:0;aspect-ratio:3/2}.gpk2.feat .gpk2-bd{padding:24px}}
 @media (max-width:640px){#paket .pk-grid{grid-template-columns:1fr}.gpk2.feat h3{font-size:28px}.gpk2-incl{grid-template-columns:1fr}}
+
+/* ===== mobile: swipe carousels for golf packages & courses ===== */
+.mcar-nav{display:none}
+@media (max-width:640px){
+  #paket .pk-grid,#lapangan .crs-grid{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #paket .pk-grid::-webkit-scrollbar,#lapangan .crs-grid::-webkit-scrollbar{display:none}
+  #paket .pk-grid>.gpk2,#lapangan .crs-grid>.crs{flex:0 0 84%;max-width:340px;scroll-snap-align:start}
+  #paket .gpk2:hover,#lapangan .crs:hover{transform:none}
+  #paket .gpk2.feat{flex-direction:column}
+  #paket .gpk2-incl{display:none}
+  #paket .gpk2 .pk-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #paket .gpk2.feat .gpk2-bd{padding:22px}
+  #paket .gpk2.feat h3{font-size:26px}
+  #lapangan .filters{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scrollbar-width:none}
+  #lapangan .filters::-webkit-scrollbar{display:none}
+  #lapangan .filters .chip{flex:none}
+  .mcar-nav{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .mcar-n{font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--tx);font-variant-numeric:tabular-nums}
+  .mcar-dots{display:flex;gap:6px}
+  .mcar-dots button{width:7px;height:7px;padding:0;border:0;border-radius:9px;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
+  .mcar-dots button.on{width:22px;background:var(--brand)}
+}
