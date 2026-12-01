@@ -405,7 +405,7 @@ function renderPackages(){
       '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>Bandung · Jakarta · Johor</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
       '<ul class="gpk2-ic">'+icons+'</ul>'+
       (p.sig?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
-      '<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div><div class="m-only tv-ft"><span>'+L({id:'Harga via admin',en:'Price via admin'})+'</span><button type="button" onclick="golfPkg(\''+p.id+'\')">'+L({id:'Detail',en:'Details'})+'</button></div></div>'+
+      '<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div><div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary btn-sm" onclick="golfPkg(\''+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button></div></div>'+
     '</article>';
   }).join('');
 }

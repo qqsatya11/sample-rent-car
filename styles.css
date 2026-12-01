@@ -887,6 +887,8 @@ html.ct-intro .ctl-canvas{opacity:0;animation:ctlcv 1.6s cubic-bezier(.45,0,.25,
   [data-theme="dark"] .tv-feat,[data-theme="dark"] #paket .gpk2-ic li{color:#4fd69c}
   .tv-ft{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--tx-dim)}
   .tv-ft button{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--brand);cursor:pointer}
+  .tv-ft-q{border-top:0;padding-top:6px}
+  .tv-ft .tv-q,.tv-ft-q .btn{width:100%;justify-content:center;padding:9px 8px;font-size:12.5px;color:#fff;border-radius:10px;background:var(--brand-grad,var(--brand));box-shadow:none}
   .tv-tee{margin-top:16px;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .tv-tee i{width:40px;height:40px;flex:none;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand)}
   .tv-tee i svg{width:20px;height:20px}
