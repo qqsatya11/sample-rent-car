@@ -822,3 +822,31 @@ html.ctl-exit .ctl-wm,html.ctl-exit .ctl-rule,html.ctl-exit .ctl-tag,html.ctl-ex
 @media (max-width:600px){.ctl-stage{margin-bottom:28px}.ctl-tag{font-size:9.5px}}
 html.ct-intro .ctl-canvas{opacity:0;animation:ctlcv 1.6s cubic-bezier(.45,0,.25,1) .05s forwards}
 @keyframes ctlcv{to{opacity:1}}
+
+/* ===== golf packages: photo cards, featured package ===== */
+#paket .pk-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+.gpk2{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(10,24,64,.07);transition:transform .25s,box-shadow .25s}
+.gpk2:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,24,64,.12)}
+.gpk2.feat{grid-column:1/-1;flex-direction:row;border-color:rgba(0,61,197,.28);box-shadow:0 24px 60px rgba(0,61,197,.14)}
+.gpk2-ph{position:relative;aspect-ratio:3/2;background:#e8edf6;overflow:hidden}
+.gpk2.feat .gpk2-ph{flex:0 0 56%;aspect-ratio:auto;min-height:400px}
+.gpk2-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.gpk2:hover .gpk2-ph img{transform:scale(1.04)}
+.gpk2-dur{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.95);color:#0b1b3f;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+.gpk2-badge{position:absolute;right:14px;top:14px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+.gpk2-bd{display:flex;flex-direction:column;gap:12px;padding:22px 22px 24px;flex:1}
+.gpk2.feat .gpk2-bd{padding:36px 38px;justify-content:center}
+.gpk2 h3{font-family:var(--fh);font-weight:700;font-size:26px;text-transform:uppercase;line-height:1;margin:0;color:var(--tx)}
+.gpk2.feat h3{font-size:36px}
+.gpk2 .pk-desc{margin:0;color:var(--tx-dim);font-size:14.5px;line-height:1.6}
+.gpk2-ic{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0}
+.gpk2-ic li{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--tx);background:var(--brand-soft);padding:6px 10px;border-radius:999px}
+.gpk2-ic svg{width:15px;height:15px;color:var(--brand);flex:none}
+.gpk2-incl{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:6px 0 0;padding:14px 0 0;list-style:none;border-top:1px dashed var(--line)}
+.gpk2-incl li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--tx);line-height:1.45}
+.gpk2-incl svg{width:16px;height:16px;flex:none;color:var(--brand);margin-top:2px}
+.gpk2-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px;border-top:1px dashed var(--line)}
+.gpk2.feat .gpk2-foot{margin-top:6px}
+.gpk2-foot .btn{flex:1;justify-content:center}
+@media (max-width:960px){#paket .pk-grid{grid-template-columns:1fr 1fr}.gpk2.feat{flex-direction:column}.gpk2.feat .gpk2-ph{flex:none;min-height:0;aspect-ratio:3/2}.gpk2.feat .gpk2-bd{padding:24px}}
+@media (max-width:640px){#paket .pk-grid{grid-template-columns:1fr}.gpk2.feat h3{font-size:28px}.gpk2-incl{grid-template-columns:1fr}}

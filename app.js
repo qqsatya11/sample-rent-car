@@ -338,16 +338,16 @@ var COURSES = [
    hl:{id:['54 hole, 3 lapangan','Dekat Bandara Senai','Hotel di dalam resor'],en:['54 holes, 3 courses','Near Senai Airport','On-site resort hotel']}}
 ];
 var PKGS = [
-  {id:'daytrip', sig:true, name:'Golf Day Trip', dur:{id:'1 hari',en:'1 day'},
+  {id:'daytrip', img:'assets/paket/golf-daytrip.jpg', ic:'car,flag,caddie,meal', sig:true, name:'Golf Day Trip', dur:{id:'1 hari',en:'1 day'},
    desc:{id:'Main sehari di lapangan pilihan Anda, berangkat dan pulang dengan nyaman.',en:'A full day at the course of your choice, with a comfortable ride there and back.'},
    incl:{id:['Transport pulang-pergi dengan chauffeur','Green fee dan caddie','Makan siang','Untuk 1 flight (maksimal 4 golfer)'],en:['Return transport with chauffeur','Green fee and caddie','Lunch','For one flight of up to four golfers']}},
-  {id:'weekend', name:'Golf Weekend', dur:{id:'2 hari 1 malam',en:'2 days, 1 night'},
+  {id:'weekend', img:'assets/paket/golf-weekend.jpg', ic:'car,flag,caddie,meal,hotel', name:'Golf Weekend', dur:{id:'2 hari 1 malam',en:'2 days, 1 night'},
    desc:{id:'Dua lapangan berbeda dalam satu akhir pekan, dengan malam santai di Bandung.',en:'Two different courses in one weekend, with a relaxed evening in Bandung.'},
    incl:{id:['2 lapangan pilihan','Hotel 1 malam','Transport selama trip','Green fee, caddie, dan makan'],en:['2 courses of your choice','1 hotel night','Transport throughout','Green fees, caddies, and meals']}},
-  {id:'getaway', name:'Golf Getaway', dur:{id:'3 hari 2 malam',en:'3 days, 2 nights'},
+  {id:'getaway', img:'assets/paket/golf-getaway.jpg', ic:'pickup,flag,caddie,hotel', name:'Golf Getaway', dur:{id:'3 hari 2 malam',en:'3 days, 2 nights'},
    desc:{id:'Paket liburan golf lengkap dari bandara sampai ke fairway, khusus untuk tamu luar kota.',en:'A complete golf holiday from the airport to the fairway, designed for out-of-town guests.'},
    incl:{id:['Jemput di bandara atau stasiun Whoosh','3 lapangan pilihan','Hotel 2 malam','Sore bebas untuk kuliner dan belanja'],en:['Pickup at the airport or Whoosh station','3 courses of your choice','2 hotel nights','Free afternoons for dining and shopping']}},
-  {id:'corporate', name:'Corporate Golf Day', dur:{id:'Sesuai kebutuhan',en:'Tailored'},
+  {id:'corporate', img:'assets/paket/golf-corporate.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day', dur:{id:'Sesuai kebutuhan',en:'Tailored'},
    desc:{id:'Hari bermain golf atau mini turnamen eksklusif yang dirancang khusus untuk perusahaan, klien, dan relasi bisnis dalam suasana yang santai namun tetap profesional.',en:'An exclusive golf day or mini tournament designed for companies, clients, and business partners, relaxed yet professional.'},
    incl:{id:['Koordinasi lapangan dan tee time','Transport rombongan Hiace Premio Luxury','Beberapa flight sekaligus','Disusun per proposal'],en:['Course and tee time coordination','Group transport by Hiace Premio Luxury','Multiple flights at once','Tailored in a proposal']}}
 ];
@@ -386,12 +386,23 @@ function renderCourses(){
 }
 function renderPackages(){
   var el=$('pkgGrid'); if(!el) return;
+  var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var IC={car:[S+'<path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',{id:'Transport',en:'Transport'}],
+    pickup:[S+'<path d="M3 12h13M12 7l5 5-5 5"/><path d="M20 4v16"/></svg>',{id:'Jemput',en:'Pickup'}],
+    flag:[S+'<path d="M6 21V4l10 3-10 4"/></svg>',{id:'Green fee',en:'Green fee'}],
+    caddie:[S+'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>',{id:'Caddie',en:'Caddie'}],
+    meal:[S+'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/></svg>',{id:'Makan',en:'Meals'}],
+    hotel:[S+'<path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.5"/></svg>',{id:'Hotel',en:'Hotel'}],
+    group:[S+'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg>',{id:'Multi flight',en:'Multiple flights'}],
+    proposal:[S+'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',{id:'Proposal',en:'Proposal'}]};
   el.innerHTML = PKGS.map(function(p){
-    return '<article class="gpk'+(p.sig?' pk-sig':'')+'">'+
-      '<div class="pk-top"><span class="pk-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="pk-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
-      '<h3>'+p.name+'</h3><p class="pk-desc">'+L(p.desc)+'</p>'+
-      '<ul class="pk-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+i+'</li>';}).join('')+'</ul>'+
-      '<div class="pk-foot"><button class="btn '+(p.sig?'btn-light':'btn-primary')+' btn-sm" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-sm '+(p.sig?'btn-ghost':'btn-out')+'" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div>'+
+    var icons=(p.ic||'').split(',').filter(Boolean).map(function(k){return '<li>'+IC[k][0]+'<span>'+L(IC[k][1])+'</span></li>';}).join('');
+    return '<article class="gpk2'+(p.sig?' feat':'')+'">'+
+      '<div class="gpk2-ph"><img src="'+p.img+'" alt="'+p.name+' Cabin Trans" loading="lazy" width="1200" height="800"><span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
+      '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="pk-desc">'+L(p.desc)+'</p>'+
+      '<ul class="gpk2-ic">'+icons+'</ul>'+
+      (p.sig?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
+      '<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div></div>'+
     '</article>';
   }).join('');
 }
