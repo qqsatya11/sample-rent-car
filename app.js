@@ -338,11 +338,11 @@ var COURSES = [
    hl:{id:['54 hole, 3 lapangan','Dekat Bandara Senai','Hotel di dalam resor'],en:['54 holes, 3 courses','Near Senai Airport','On-site resort hotel']}}
 ];
 var PKGS = [
-  {id:'bandung-heritage', sig:true, cat:'bandung', img:'assets/paket/golf-daytrip.jpg', ic:'car,flag,hotel,train,agent', name:'Bandung Heritage',
+  {id:'bandung-heritage', sig:true, cat:'bandung', img:'assets/paket/golf-daytrip.jpg', ic:'car,flag,hotel,train', name:'Bandung Heritage',
    dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bandung',en:'Jakarta · Bandung'},
    desc:{id:'Tiba di Jakarta, main di Sedayu, lalu naik Whoosh ke Bandung untuk dua ronde di dataran tinggi.',en:'Land in Jakarta, play Sedayu, then ride the Whoosh to Bandung for two highland rounds.'},
-   incl:{id:['Hari 1: Sedayu Indo Golf, lalu Whoosh ke Bandung','Hari 2: Dago Heritage 1917','Hari 3: Parahyangan Golf, Whoosh kembali ke Jakarta','Hotel bintang 4 dengan sarapan, Cabin Agent, tiket Whoosh pulang-pergi'],
-         en:['Day 1: Sedayu Indo Golf, then the Whoosh to Bandung','Day 2: Dago Heritage 1917','Day 3: Parahyangan Golf, Whoosh back to Jakarta','4-star hotel with breakfast, Cabin Agent, return Whoosh tickets']}},
+   incl:{id:['Hari 1: Sedayu Indo Golf, lalu Whoosh ke Bandung','Hari 2: Dago Heritage 1917','Hari 3: Parahyangan Golf, Whoosh kembali ke Jakarta','Hotel bintang 4 dengan sarapan dan tiket Whoosh pulang-pergi'],
+         en:['Day 1: Sedayu Indo Golf, then the Whoosh to Bandung','Day 2: Dago Heritage 1917','Day 3: Parahyangan Golf, Whoosh back to Jakarta','4-star hotel with breakfast and return Whoosh tickets']}},
   {id:'bogor-express', cat:'bogor', img:'assets/paket/golf-weekend.jpg', ic:'car,flag,hotel', name:'Bogor Express',
    dur:{id:'2 hari 1 malam · 2 ronde',en:'2 days 1 night · 2 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Dua ronde singkat: Jakarta saat tiba, Bogor keesokan paginya, lalu kembali ke bandara.',en:'Two quick rounds: Jakarta on arrival, Bogor the next morning, then back to the airport.'},
@@ -405,7 +405,6 @@ function renderPackages(){
     meal:[S+'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/></svg>',{id:'Makan',en:'Meals'}],
     hotel:[S+'<path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.5"/></svg>',{id:'Hotel & Resort',en:'Hotel & Resort'}],
     train:[S+'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/></svg>',{id:'Whoosh',en:'Whoosh'}],
-    agent:[S+'<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M5 12h14"/></svg>',{id:'Cabin Agent',en:'Cabin Agent'}],
     group:[S+'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg>',{id:'Multi flight',en:'Multiple flights'}],
     proposal:[S+'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',{id:'Proposal',en:'Proposal'}]};
   el.innerHTML = PKGS.map(function(p){
