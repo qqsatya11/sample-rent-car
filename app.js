@@ -338,7 +338,7 @@ var COURSES = [
    hl:{id:['54 hole, 3 lapangan','Dekat Bandara Senai','Hotel di dalam resor'],en:['54 holes, 3 courses','Near Senai Airport','On-site resort hotel']}}
 ];
 var PKGS = [
-  {id:'bandung-heritage', sig:true, cat:'bandung', img:'assets/paket/golf-daytrip.jpg', ic:'car,flag,hotel,train', name:'Bandung Heritage',
+  {id:'bandung-heritage', sig:true, cat:'bandung', img:'assets/paket/bandung-heritage.jpg', ic:'car,flag,hotel,train', name:'Bandung Heritage',
    dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bandung',en:'Jakarta · Bandung'},
    desc:{id:'Tiba di Jakarta, main di Sedayu, lalu naik Whoosh ke Bandung untuk dua ronde di dataran tinggi.',en:'Land in Jakarta, play Sedayu, then ride the Whoosh to Bandung for two highland rounds.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf','Whoosh Halim ke Padalarang','Check-in hotel'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf','Whoosh from Halim to Padalarang','Hotel check-in']},
@@ -347,7 +347,7 @@ var PKGS = [
    inc:{id:['Green fee 3 ronde, sudah termasuk caddie, golf cart, dan clubhouse','Hotel bintang 4 dengan sarapan, 2 malam','Transport dari tiba sampai pulang','Tiket Whoosh pulang-pergi'],en:['Green fees for 3 rounds, caddie, golf cart and clubhouse included','4-star hotel with breakfast, 2 nights','Transport from arrival to return','Return Whoosh tickets']},
    incl:{id:['Hari 1: Sedayu Indo Golf, lalu Whoosh ke Bandung','Hari 2: Dago Heritage 1917','Hari 3: Parahyangan Golf, Whoosh kembali ke Jakarta','Hotel bintang 4 dengan sarapan dan tiket Whoosh pulang-pergi'],
          en:['Day 1: Sedayu Indo Golf, then the Whoosh to Bandung','Day 2: Dago Heritage 1917','Day 3: Parahyangan Golf, Whoosh back to Jakarta','4-star hotel with breakfast and return Whoosh tickets']}},
-  {id:'bogor-express', cat:'bogor', img:'assets/paket/golf-weekend.jpg', ic:'car,flag,hotel', name:'Bogor Express',
+  {id:'bogor-express', cat:'bogor', img:'assets/paket/bogor-express.jpg', ic:'car,flag,hotel', name:'Bogor Express',
    dur:{id:'2 hari 1 malam · 2 ronde',en:'2 days 1 night · 2 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Dua ronde singkat: Jakarta saat tiba, Bogor keesokan paginya, lalu kembali ke bandara.',en:'Two quick rounds: Jakarta on arrival, Bogor the next morning, then back to the airport.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
@@ -355,7 +355,7 @@ var PKGS = [
    inc:{id:['Green fee 2 ronde, sudah termasuk caddie, golf cart, dan clubhouse','Hotel Santika bintang 4 atau setara dengan sarapan, 1 malam','Transport dari tiba sampai pulang'],en:['Green fees for 2 rounds, caddie, golf cart and clubhouse included','4-star Santika hotel or similar with breakfast, 1 night','Transport from arrival to return']},
    incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2: Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
          en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Day 2: Riverside, Rancamaya, Sentul Highland or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
-  {id:'bogor-classic', cat:'bogor', img:'assets/paket/golf-getaway.jpg', ic:'car,flag,hotel', name:'Bogor Classic',
+  {id:'bogor-classic', cat:'bogor', img:'assets/paket/bogor-classic.jpg', ic:'car,flag,hotel', name:'Bogor Classic',
    dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Satu ronde di Jakarta dan dua ronde di Bogor, dengan waktu santai di sela permainan.',en:'One round in Jakarta and two in Bogor, with free time between games.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
@@ -364,7 +364,7 @@ var PKGS = [
    inc:{id:['Green fee 3 ronde, sudah termasuk caddie, golf cart, dan clubhouse','Hotel Santika bintang 4 atau setara dengan sarapan, 2 malam','Transport dari tiba sampai pulang'],en:['Green fees for 3 rounds, caddie, golf cart and clubhouse included','4-star Santika hotel or similar with breakfast, 2 nights','Transport from arrival to return']},
    incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 dan 3: Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
          en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 and 3: Riverside, Rancamaya, Sentul Highland or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
-  {id:'corporate', cat:'corp', img:'assets/paket/golf-corporate.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day',
+  {id:'corporate', cat:'corp', img:'assets/paket/golf-corporate-day.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day',
    dur:{id:'Sesuai kebutuhan',en:'Tailored'}, loc:{id:'Lapangan pilihan',en:'Course of your choice'},
    desc:{id:'Hari golf atau mini turnamen untuk perusahaan, klien, dan relasi bisnis.',en:'A golf day or mini tournament for your company, clients and business partners.'},
    steps:{id:['Konsultasi kebutuhan acara dan jumlah peserta','Pilihan lapangan dan jadwal tee time','Transport rombongan Hiace Premio Luxury','Proposal dan penawaran khusus perusahaan'],en:['A consultation on your event and number of players','Course options and tee-time schedule','Group transport by Hiace Premio Luxury','A proposal and quote tailored to your company']},
