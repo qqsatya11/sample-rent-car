@@ -341,21 +341,33 @@ var PKGS = [
   {id:'bandung-heritage', sig:true, cat:'bandung', img:'assets/paket/golf-daytrip.jpg', ic:'car,flag,hotel,train', name:'Bandung Heritage',
    dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bandung',en:'Jakarta · Bandung'},
    desc:{id:'Tiba di Jakarta, main di Sedayu, lalu naik Whoosh ke Bandung untuk dua ronde di dataran tinggi.',en:'Land in Jakarta, play Sedayu, then ride the Whoosh to Bandung for two highland rounds.'},
+   days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf','Whoosh Halim ke Padalarang','Check-in hotel'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf','Whoosh from Halim to Padalarang','Hotel check-in']},
+         {id:['Sarapan di hotel','Tee off di Dago Heritage 1917','Kembali ke hotel, waktu bebas','Antar makan malam'],en:['Breakfast at the hotel','Tee off at Dago Heritage 1917','Back to the hotel, free time','Dinner transfer']},
+         {id:['Sarapan dan check-out','Tee off di Parahyangan Golf','Whoosh Padalarang ke Halim','Antar ke Bandara Soekarno-Hatta'],en:['Breakfast and check-out','Tee off at Parahyangan Golf','Whoosh from Padalarang to Halim','Transfer to Soekarno-Hatta Airport']}],
+   inc:{id:['Green fee 3 ronde, sudah termasuk caddie, golf cart, dan clubhouse','Hotel bintang 4 dengan sarapan, 2 malam','Transport dari tiba sampai pulang','Tiket Whoosh pulang-pergi'],en:['Green fees for 3 rounds, caddie, golf cart and clubhouse included','4-star hotel with breakfast, 2 nights','Transport from arrival to return','Return Whoosh tickets']},
    incl:{id:['Hari 1: Sedayu Indo Golf, lalu Whoosh ke Bandung','Hari 2: Dago Heritage 1917','Hari 3: Parahyangan Golf, Whoosh kembali ke Jakarta','Hotel bintang 4 dengan sarapan dan tiket Whoosh pulang-pergi'],
          en:['Day 1: Sedayu Indo Golf, then the Whoosh to Bandung','Day 2: Dago Heritage 1917','Day 3: Parahyangan Golf, Whoosh back to Jakarta','4-star hotel with breakfast and return Whoosh tickets']}},
   {id:'bogor-express', cat:'bogor', img:'assets/paket/golf-weekend.jpg', ic:'car,flag,hotel', name:'Bogor Express',
    dur:{id:'2 hari 1 malam · 2 ronde',en:'2 days 1 night · 2 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Dua ronde singkat: Jakarta saat tiba, Bogor keesokan paginya, lalu kembali ke bandara.',en:'Two quick rounds: Jakarta on arrival, Bogor the next morning, then back to the airport.'},
+   days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
+         {id:['Sarapan dan check-out pagi','Tee off pagi di Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Antar ke Bandara Soekarno-Hatta setelah golf'],en:['Breakfast and early check-out','Morning tee off at Riverside, Rancamaya, Sentul Highland or Rainbow Hills','Transfer to Soekarno-Hatta Airport after golf']}],
+   inc:{id:['Green fee 2 ronde, sudah termasuk caddie, golf cart, dan clubhouse','Hotel Santika bintang 4 atau setara dengan sarapan, 1 malam','Transport dari tiba sampai pulang'],en:['Green fees for 2 rounds, caddie, golf cart and clubhouse included','4-star Santika hotel or similar with breakfast, 1 night','Transport from arrival to return']},
    incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2: Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
          en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Day 2: Riverside, Rancamaya, Sentul Highland or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
   {id:'bogor-classic', cat:'bogor', img:'assets/paket/golf-getaway.jpg', ic:'car,flag,hotel', name:'Bogor Classic',
    dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Satu ronde di Jakarta dan dua ronde di Bogor, dengan waktu santai di sela permainan.',en:'One round in Jakarta and two in Bogor, with free time between games.'},
+   days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
+         {id:['Sarapan di hotel','Tee off pagi di Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Kembali ke hotel, waktu bebas','Antar makan malam (opsional)'],en:['Breakfast at the hotel','Morning tee off at Riverside, Rancamaya, Sentul Highland or Rainbow Hills','Back to the hotel, free time','Dinner transfer (optional)']},
+         {id:['Sarapan dan check-out pagi','Tee off pagi di Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Antar ke Bandara Soekarno-Hatta setelah golf'],en:['Breakfast and early check-out','Morning tee off at Riverside, Rancamaya, Sentul Highland or Rainbow Hills','Transfer to Soekarno-Hatta Airport after golf']}],
+   inc:{id:['Green fee 3 ronde, sudah termasuk caddie, golf cart, dan clubhouse','Hotel Santika bintang 4 atau setara dengan sarapan, 2 malam','Transport dari tiba sampai pulang'],en:['Green fees for 3 rounds, caddie, golf cart and clubhouse included','4-star Santika hotel or similar with breakfast, 2 nights','Transport from arrival to return']},
    incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 dan 3: Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
          en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 and 3: Riverside, Rancamaya, Sentul Highland or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
   {id:'corporate', cat:'corp', img:'assets/paket/golf-corporate.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day',
    dur:{id:'Sesuai kebutuhan',en:'Tailored'}, loc:{id:'Lapangan pilihan',en:'Course of your choice'},
    desc:{id:'Hari golf atau mini turnamen untuk perusahaan, klien, dan relasi bisnis.',en:'A golf day or mini tournament for your company, clients and business partners.'},
+   steps:{id:['Konsultasi kebutuhan acara dan jumlah peserta','Pilihan lapangan dan jadwal tee time','Transport rombongan Hiace Premio Luxury','Proposal dan penawaran khusus perusahaan'],en:['A consultation on your event and number of players','Course options and tee-time schedule','Group transport by Hiace Premio Luxury','A proposal and quote tailored to your company']},
    incl:{id:['Koordinasi lapangan dan tee time','Transport rombongan Hiace Premio Luxury','Beberapa flight sekaligus','Disusun per proposal'],
          en:['Course and tee-time coordination','Group transport by Hiace Premio Luxury','Several flights at once','Tailored by proposal']}}
 ];
@@ -379,7 +391,7 @@ function renderCrFilters(){
 }
 function setCrRegion(r){crRegion=r;renderCrFilters();renderCourses();}
 function renderCourses(){
-  var el=$('courseGrid'); if(!el) return;
+  var el=$('courseGrid'); if(!el) return; dmBind(el,'cr');
   var list = crRegion==='all' ? COURSES : COURSES.filter(function(c){return c.region===crRegion;});
   el.innerHTML = list.map(function(c){
     return '<article class="crs" id="crs-'+c.id+'">'+
@@ -390,13 +402,68 @@ function renderCourses(){
         '<p class="crs-area">'+PIN+'<span>'+L(c.area)+' · '+L(c.dist)+'</span></p>'+
         crStats(c)+'<p class="m-only tv-feat">'+FLAGI+'<span>'+(c.holes?c.holes+' hole · Par '+c.par:L({id:'Lapangan dataran tinggi',en:'Highland course'}))+'</span></p>'+
         '<ul class="crs-hl">'+L(c.hl).map(function(h){return '<li>'+h+'</li>';}).join('')+'</ul>'+
-        '<div class="crs-foot"><button class="btn btn-primary btn-sm" onclick="golfPick(\''+c.id+'\')">'+t('bookTee')+'</button><button class="btn btn-out btn-sm" onclick="golfAsk(\''+c.id+'\')">'+t('askBtn')+'</button></div>'+
+        '<button type="button" class="dlink" data-detail>'+L({id:'Lihat detail lapangan',en:'See course details'})+' ›</button>'+'<div class="crs-foot"><button class="btn btn-primary btn-sm" onclick="golfPick(\''+c.id+'\')">'+t('bookTee')+'</button><button class="btn btn-out btn-sm" onclick="golfAsk(\''+c.id+'\')">'+t('askBtn')+'</button></div>'+
       '<div class="m-only tv-ft"><span>'+L({id:'Tee time & paket',en:'Tee time & packages'})+'</span><button type="button" onclick="golfPick(\''+c.id+'\')">'+L({id:'Pesan',en:'Book'})+'</button></div>'+'</div></article>';
   }).join('');
 }
+/* ===== detail popup for golf packages & courses ===== */
+var CR_PAGE={'parahyangan':'lapangan-golf-parahyangan','dago-heritage':'lapangan-golf-dago-heritage','mountain-view':'lapangan-golf-mountain-view','poltak':'lapangan-golf-poltak-lembang','giri-gahana':'lapangan-golf-giri-gahana-jatinangor','sedayu-indo-golf':'golf-sedayu-pik-jakarta','palm-resort':'golf-palm-resort-johor'};
+function dmList(arr){return '<ul class="dm-list">'+arr.map(function(x){return '<li>'+I.check+'<span>'+x+'</span></li>';}).join('')+'</ul>';}
+function dmOpen(html,label){
+  var d=$('dmodal');
+  if(!d){d=document.createElement('div');d.id='dmodal';d.className='dm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+    d.innerHTML='<div class="dm-bg" data-close></div><div class="dm-panel" tabindex="-1"><button type="button" class="dm-x" data-close aria-label="Tutup">&times;</button><div class="dm-body"></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click',function(e){if(e.target.closest('[data-close]'))dmClose();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))dmClose();});}
+  d.setAttribute('aria-label',label||'Detail');
+  d.querySelector('.dm-body').innerHTML=html;
+  d.querySelector('.dm-panel').scrollTop=0;
+  dmLast=document.activeElement;
+  document.documentElement.classList.add('dm-lock');
+  d.classList.add('on'); setTimeout(function(){d.querySelector('.dm-panel').focus();},30);
+}
+var dmLast=null;
+function dmClose(){var d=$('dmodal');if(!d)return;d.classList.remove('on');document.documentElement.classList.remove('dm-lock');if(dmLast&&dmLast.focus)dmLast.focus();}
+function pkDetail(id){
+  var p=PKGS.filter(function(x){return x.id===id;})[0]; if(!p) return;
+  var h='<div class="dm-hero"><img src="'+p.img+'" alt="'+p.name+'"><span class="gpk2-dur">'+L(p.dur)+'</span></div>'+
+    '<div class="dm-in"><span class="dm-kick">'+L(p.loc)+'</span><h3>'+p.name+'</h3><p class="dm-lead">'+L(p.desc)+'</p>';
+  if(p.days){
+    h+='<h4>'+L({id:'Itinerary',en:'Itinerary'})+'</h4><ol class="dm-days">'+p.days.map(function(d,i){return '<li><b>'+L({id:'Hari ',en:'Day '})+(i+1)+'</b>'+'<ul>'+L(d).map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></li>';}).join('')+'</ol>';
+    h+='<h4>'+L({id:'Sudah termasuk',en:'Included'})+'</h4>'+dmList(L(p.inc));
+    h+='<div class="dm-two"><div><h4>'+L({id:'Tidak termasuk',en:'Not included'})+'</h4><p>'+L({id:'Tiket pesawat, visa, makan siang dan makan malam, tips caddie, serta transport setelah pukul 22.00. Untuk makan, kami antar ke restoran pilihan Anda.',en:'Air tickets, visa, lunch and dinner, caddie tips, and transport after 10 pm. For meals, we drive you to the restaurant of your choice.'})+'</p></div>'+
+      '<div><h4>'+L({id:'Add-on',en:'Add-ons'})+'</h4><p>'+L({id:'Spa dan makan bisa kami atur sesuai permintaan.',en:'Spa and dining can be arranged on request.'})+'</p></div></div>';
+    h+='<p class="dm-note">'+L({id:'Minimal 4 golfer (1 flight). Jadwal mengikuti penerbangan Anda, dan lapangan alternatif bisa diatur sesuai permintaan.',en:'Minimum 4 golfers (1 flight). The schedule follows your flights, and alternative courses can be arranged on request.'})+'</p>';
+  } else {
+    h+='<h4>'+L({id:'Yang kami siapkan',en:'What we arrange'})+'</h4>'+dmList(L(p.steps||p.incl));
+  }
+  h+='<div class="dm-cta"><button type="button" class="btn btn-primary" onclick="dmClose();golfPkg(\''+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button><button type="button" class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+L({id:'Tanya via WhatsApp',en:'Ask on WhatsApp'})+'</button></div></div>';
+  dmOpen(h,p.name);
+}
+function crDetail(id){
+  var c=courseById(id); if(!c) return;
+  var img=c.nophoto?'':'<img src="assets/golf/'+c.id+'.jpg" alt="'+c.name+'" onerror="this.remove()">';
+  var h='<div class="dm-hero crs-ph-bg"><span class="dm-ph">'+c.short+'</span>'+img+'<span class="gpk2-dur">'+regionLabel(c.region)+'</span></div>'+
+    '<div class="dm-in"><span class="dm-kick">'+L(c.area)+'</span><h3>'+c.name+'</h3>'+crStats(c)+
+    '<p class="dm-lead">'+L(c.desc)+'</p>'+
+    '<h4>'+L({id:'Sorotan',en:'Highlights'})+'</h4>'+dmList(L(c.hl))+
+    '<p class="dm-note">'+PIN+' '+L(c.dist)+'</p>'+
+    '<div class="dm-cta"><button type="button" class="btn btn-primary" onclick="dmClose();golfPick(\''+c.id+'\')">'+t('bookTee')+'</button><button type="button" class="btn btn-out" onclick="golfAsk(\''+c.id+'\')">'+L({id:'Tanya via WhatsApp',en:'Ask on WhatsApp'})+'</button></div>'+
+    (CR_PAGE[c.id]?'<a class="dm-more" href="'+CR_PAGE[c.id]+'">'+L({id:'Baca profil lengkap lapangan',en:'Read the full course profile'})+' ›</a>':'')+'</div>';
+  dmOpen(h,c.name);
+}
+function dmBind(el,kind){
+  if(!el||el.getAttribute('data-dm'))return; el.setAttribute('data-dm','1');
+  el.addEventListener('click',function(e){
+    if(e.target.closest('button:not([data-detail]),a'))return;
+    var card=e.target.closest(kind==='pk'?'.gpk2':'.crs'); if(!card)return;
+    if(kind==='pk')pkDetail(card.getAttribute('data-pid')); else crDetail(card.id.replace(/^crs-/,''));
+  });
+}
 function pkFilter(c,btn){var g=$('pkgGrid');if(!g)return;[].forEach.call(g.children,function(x){x.hidden=c!=='all'&&x.getAttribute('data-cat')!==c;});if(btn){[].forEach.call(btn.parentNode.children,function(b){b.classList.toggle('on',b===btn);});}g.scrollLeft=0;}
 function renderPackages(){
-  var el=$('pkgGrid'); if(!el) return;
+  var el=$('pkgGrid'); if(!el) return; dmBind(el,'pk');
   var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var IC={car:[S+'<path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',{id:'Transport',en:'Transport'}],
     pickup:[S+'<path d="M3 12h13M12 7l5 5-5 5"/><path d="M20 4v16"/></svg>',{id:'Jemput',en:'Pickup'}],
@@ -410,12 +477,12 @@ function renderPackages(){
   el.innerHTML = PKGS.map(function(p){
     var icons=(p.ic||'').split(',').filter(Boolean).map(function(k){return '<li>'+IC[k][0]+'<span>'+L(IC[k][1])+'</span></li>';}).join('');
     var cat=p.cat||'all';
-    return '<article class="gpk2'+(p.sig?' feat':'')+'" data-cat="'+cat+'">'+
+    return '<article class="gpk2'+(p.sig?' feat':'')+'" data-cat="'+cat+'" data-pid="'+p.id+'">'+
       '<div class="gpk2-ph"><img src="'+p.img+'" alt="'+p.name+' Cabin Trans" loading="lazy" width="1200" height="800"><span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
       '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>'+L(p.loc)+'</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
       '<ul class="gpk2-ic">'+icons+'</ul>'+
       (p.incl?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
-      '<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div><div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary btn-sm" onclick="golfPkg(\''+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button></div></div>'+
+      '<button type="button" class="dlink" data-detail>'+L({id:'Lihat detail paket',en:'See package details'})+' ›</button>'+'<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div><div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary btn-sm" onclick="golfPkg(\''+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button></div></div>'+
     '</article>';
   }).join('');
 }

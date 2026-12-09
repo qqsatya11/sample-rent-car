@@ -902,3 +902,52 @@ html.ct-intro .ctl-canvas{opacity:0;animation:ctlcv 1.6s cubic-bezier(.45,0,.25,
 .pk-extra b{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
 .pk-extra p{margin:0;font-size:14px;line-height:1.6;color:var(--tx-dim)}
 @media (max-width:640px){.pk-extra{grid-template-columns:1fr;gap:10px;margin-top:14px}}
+
+/* ===== detail popup (golf packages & courses) ===== */
+#paket .gpk2,#lapangan .crs{cursor:pointer}
+.dlink{align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:14px;font-weight:700;color:var(--brand);cursor:pointer}
+.dlink:hover{text-decoration:underline}
+html.dm-lock{overflow:hidden}
+.dm{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.dm.on{visibility:visible;opacity:1}
+.dm-bg{position:absolute;inset:0;background:rgba(6,12,32,.6);backdrop-filter:blur(3px)}
+.dm-panel{position:relative;width:min(720px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--card);color:var(--tx);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1);outline:none;overscroll-behavior:contain}
+.dm.on .dm-panel{transform:none}
+.dm-x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#0b1b3f;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.dm-hero{position:relative;aspect-ratio:16/8;background:linear-gradient(135deg,#0b2a7a,#003dc5);overflow:hidden}
+.dm-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dm-ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.5);font-family:var(--fh);font-size:64px;font-weight:700}
+.dm-hero .gpk2-dur{position:absolute;left:16px;bottom:14px;top:auto;z-index:2}
+.dm-in{padding:24px 28px 28px}
+.dm-kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2,var(--brand))}
+.dm-in h3{font-family:var(--fh);font-weight:700;font-size:34px;text-transform:uppercase;line-height:1;margin:6px 0 12px}
+.dm-lead{margin:12px 0 4px;color:var(--tx-dim);font-size:15.5px;line-height:1.65}
+.dm-in h4{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx)}
+.dm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dm-list li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.5}
+.dm-list svg{width:17px;height:17px;flex:none;color:var(--brand);margin-top:2px}
+.dm-days{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dm-days>li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.dm-days b{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+.dm-days ul{margin:0;padding-left:16px;display:grid;gap:4px;font-size:14.5px;line-height:1.5;color:var(--tx)}
+.dm-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dm-two p{margin:0;font-size:14.5px;line-height:1.6;color:var(--tx-dim)}
+.dm-note{display:flex;gap:6px;align-items:flex-start;margin:18px 0 0;padding:12px 14px;border-radius:12px;background:var(--brand-soft);font-size:14px;line-height:1.55;color:var(--tx)}
+.dm-note svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--brand)}
+.dm-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:sticky;bottom:0;padding:12px 0 2px;background:linear-gradient(180deg,rgba(255,255,255,0),var(--card) 30%)}
+.dm-cta .btn{flex:1;justify-content:center}
+.dm-more{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;color:var(--brand)}
+.dm .crs-stats{margin-top:4px}
+@media (max-width:640px){
+  .dm{padding:0;align-items:flex-end}
+  .dm-panel{width:100%;max-height:92vh;border-radius:20px 20px 0 0;transform:translateY(40px)}
+  .dm-hero{aspect-ratio:16/10}
+  .dm-in{padding:18px 18px 22px}
+  .dm-in h3{font-size:28px}
+  .dm-two{grid-template-columns:1fr}
+  .dm-days>li{grid-template-columns:1fr;gap:6px}
+  #paket .dlink,#lapangan .dlink{display:none}
+  .dm-cta{flex-wrap:nowrap;gap:8px;padding-bottom:4px}
+  .dm-cta .btn{min-width:0;padding-left:10px;padding-right:10px;font-size:14px}
+  .dm-days ul{padding-left:18px}
+}
