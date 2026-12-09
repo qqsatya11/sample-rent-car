@@ -6,7 +6,7 @@ var LANG = 'id';
 /* ================= TEKS (ID / EN) =================
    EN ditulis ulang per kalimat agar alami, bukan terjemahan kata per kata. */
 var EN = {
-  'lps.e1':'01 · Golf','lps.e2':'02 · Tours','lps.e3':'03 · Car Rental','lps.h1':'From Your Door<br>to the Tee','lps.h2':'Your Journey,<br>Our Fleet','lps.h3':'Every Detail<br>Attended To','lps.p1':'Tee time, green fee, caddie, and premium transport in a single booking.','lps.p2':'Private trips, corporate outings, and MICE, planned around you with our own fleet and chauffeurs.','lps.p3':'From Alphard to Hiace Premio Luxury, with professional chauffeurs who are punctual and experienced.',
+  'lps.e1':'01 · Golf','lps.e2':'02 · Tours','lps.e3':'03 · Car Rental','lps.h1':'From Your Door<br>to the Tee','lps.h2':'Your Journey,<br>Our Fleet','lps.h3':'Every Detail<br>Attended To','lps.p1':'Tee time, green fee, hotel, and premium transport in a single booking.','lps.p2':'Private trips, corporate outings, and MICE, planned around you with our own fleet and chauffeurs.','lps.p3':'From Alphard to Hiace Premio Luxury, with professional chauffeurs who are punctual and experienced.',
   'nav.home':'Home','nav.tour':'Tours','nav.tourFull':'Tours &amp; Travel','nav.about':'About','nav.services':'Services','nav.fleet':'Fleet','nav.why':'Why Us','nav.contact':'Contact',
   'nav.book':'Book Now','nav.bookOnline':'Book Online',
   'hero.desc':'Luxury car rental and city tours, delivered with precise, professional, premium service. For VIP guests, executives, business travel, and city sightseeing.',
@@ -94,24 +94,24 @@ var EN = {
   'lp.f1b':'Professional chauffeurs','lp.f1s':'Well-groomed, courteous, and expert on every route','lp.f2b':'Well-kept fleet','lp.f2s':'Clean, late-model, and checked before every trip','lp.f3b':'Always on time','lp.f3s':'Real-time coordination with a standby vehicle',
   'lp.gKick':'Partner Courses','lp.gH':'Selected courses, <span class="hl">tee times sorted</span>','lp.gBtn':'See all courses',
   'lp.fKick':'Our Fleet','lp.fH':'Arrive in style, <span class="hl">travel in comfort</span>','lp.fBtn':'View fleet &amp; rates',
-  'tr.eyebrow':'Golf · Cabin Trans','tr.h1':'Premium golf, <em>from your door to the tee box</em>','tr.lead':'Your tee time, sorted. All you do is play.',
-  'tr.desc':'Enjoy hassle-free golf at selected courses in Bandung and Jakarta. Choose a complete golf package or a tee time only, with premium transport, green fees, and caddies arranged in a single booking.',
-  'tr.cta1':'Book a Tee Time','tr.cta2':'View Courses','tr.t1':'6 selected courses','tr.t2':'Premium transport','tr.t3':'Tee times or packages',
+  'tr.eyebrow':'Golf · Cabin Trans','tr.h1':'Premium golf, <em>from your door to the tee box</em>','tr.lead':'Indonesia golf packages, handled from arrival to return.',
+  'tr.desc':'Choose a Bogor or Bandung package, or book a tee time only. We arrange your transport, green fees, hotel and tee-time schedule.',
+  'tr.cta1':'Book a Tee Time','tr.cta2':'View Courses','tr.t1':'Course of your choice','tr.t2':'Premium transport','tr.t3':'Tee times or packages',
   'tr.badge':'Golf<br>Experience','tr.badgeSub':'From pickup to the final hole.',
   'gx.kick':'01 · Golf Experience','gx.h2':'Everything for your round, <span class="hl">in a single booking</span>',
-  'gx.p':'Surrounded by cool mountain air all year round, Bandung is home to a line of fine highland courses. We get you there in comfort, so you can focus on your tee time and your best swing.',
-  'gx.a':'Selected tee times','gx.ap':'We secure playing slots at our partner courses in advance, so you never have to chase a booking.',
-  'gx.b':'Door-to-door transport','gx.bp':'An Alphard or Hiace Premio Luxury with plenty of room for golf bags, driven by an experienced chauffeur.',
-  'gx.c':'Green fees &amp; caddies arranged','gx.cp':'Golf packages cover green fees, caddies, and meals. Simply show up and play.',
-  'gx.d':'Airport &amp; Whoosh pickup','gx.dp':'For guests from Jakarta, Malaysia, and Singapore, we pick you up at Soekarno-Hatta, Kertajati, or the Whoosh station.',
-  'cr.kick':'02 · Partner Courses','tv.teeH':'Just need a tee time?','tv.teeP':'Book a slot without a package','tv.teeB':'Book','tv.all':'All','tv.day':'1 Day','tv.stay':'Overnight','tv.corp':'Corporate','cr.h2':'Selected courses in <span class="hl">Bandung, Jakarta &amp; Johor</span>',
-  'cr.p':'From classic highland character to championship golf by the lake. Pick a course, set your tee time, or take the full package.',
-  'pk.kick':'03 · Golf Packages','pk.h2':'Golf made easy, <span class="hl">just pick one</span>',
-  'pk.p':'From one-day golf to a golf getaway over several days. Every package can be tailored to your choice of course, number of players, and schedule.',
+  'gx.p':'From the airport to the tee box, everything is arranged. You just show up and play.',
+  'gx.a':'Course of your choice','gx.ap':'Pick from the courses we recommend. We set the tee-time schedule for you.',
+  'gx.b':'Pick-up on arrival, drop-off on return','gx.bp':'From Soekarno-Hatta Airport, a Whoosh station or your hotel in Jakarta and Bandung.',
+  'gx.c':'Green fees &amp; hotel','gx.cp':'Green fees already cover the caddie, golf cart and clubhouse. Overnight packages include a 4-star hotel with breakfast.',
+  'gx.d':'Special visits','gx.dp':'Fancy karaoke or shopping outside the schedule? We will drive you there until 10 pm. The activity itself is paid separately.',
+  'cr.kick':'02 · Partner Courses','tv.teeH':'Just need a tee time?','tv.teeP':'Book a slot without a package','tv.teeB':'Book','tv.all':'All','tv.bogor':'Bogor','tv.bandung':'Bandung','pk.exH':'Not included','pk.ex':'Air tickets, visa, lunch and dinner, caddie tips, and transport after 10 pm. For meals, we drive you to the restaurant of your choice.','pk.addH':'Add-ons','pk.add':'Spa and dining can be arranged on request. Package and add-on prices are sent by our admin via WhatsApp.','fq.q6':'Are meals included in the package?','fq.a6':'Hotel breakfast is included. Lunch and dinner are not, but we will drive you to the restaurant of your choice. Spa and dining can also be added as add-ons.','tv.day':'1 Day','tv.stay':'Overnight','tv.corp':'Corporate','cr.h2':'Selected courses in <span class="hl">Bandung, Jakarta &amp; Johor</span>',
+  'cr.p':'From the Bandung highlands to the Jakarta seafront. Pick a course for a tee time, or take the full package.',
+  'pk.kick':'03 · Golf Packages','pk.h2':'Golf packages, <span class="hl">all arranged</span>',
+  'pk.p':'Three packages to Bogor and Bandung, plus a Corporate Golf Day. Minimum 4 golfers (1 flight), with the schedule built around your flights.',
   'pk.note':'Prices depend on the course, day of play, and number of golfers. Our team sends a full quote via WhatsApp.',
-  'gb.kick':'04 · Tee Times &amp; Booking','gb.h2':'Just need a tee time? <span class="hl">Book a flight directly</span>',
+  'gb.kick':'04 · Booking','gb.h2':'Just need a tee time? <span class="hl">Book a flight directly</span>',
   'gb.p':'One flight takes up to four golfers on the same tee time. Choose your course, date, and session, then add Cabin Trans transport as you need it.',
-  'gb.l1':'1 flight = up to 4 golfers','gb.l2':'Tee times at 6 selected courses','gb.l3':'Premium transport as an optional add-on','gb.l4':'Slot and price confirmed via WhatsApp',
+  'gb.l1':'1 flight = up to 4 golfers','gb.l2':'Tee-time slots at our selected courses','gb.l3':'Premium transport as an optional add-on','gb.l4':'Slot and price confirmed via WhatsApp',
   'gb.tFlight':'Tee Time Only','gb.tPkg':'Golf Package','gb.pkg':'Package','gb.course':'Course','gb.date':'Date of play','gb.session':'Tee time session',
   'gs.1':'Morning','gs.2':'Midday','gs.3':'Flexible','gb.golfers':'Number of golfers','gb.from':'Guests from','gf.other':'Other',
   'gb.transport':'Add Cabin Trans transport','gb.car':'Vehicle','gb.namePh':'As shown on your ID','gb.notePh':'e.g. club rental needed, average handicap, hotel pickup',
@@ -122,14 +122,14 @@ var EN = {
   'to.note':'Only need an airport transfer or a city tour?','to.noteLink':'See rental services',
   'hw.kick':'06 · How to Book','hw.h2':'Four steps <span class="hl">to the tee box</span>',
   'hw.p':'A clear booking process from the start. You always know your slot status and full costs before you pay.',
-  'hw.s1':'Choose a course','hw.s1p':'Pick your course, date, session, and group size via the form or WhatsApp.',
+  'hw.s1':'Pick a package or course','hw.s1p':'Choose a package or course, date and number of golfers through the form or WhatsApp.',
   'hw.s2':'Slot confirmed','hw.s2p':'Our team checks tee time availability and sends you the price details.',
   'hw.s3':'Lock it in','hw.s3p':'A down payment secures your slot, followed by written confirmation.',
   'hw.s4':'Play golf','hw.s4p':'Your chauffeur arrives on time. You focus on your game, we handle the rest.',
   'fq.kick':'FAQ','fq.h2':'Before you <span class="hl">tee off</span>','fq.p':'Can\'t find what you need? Ask our team directly on WhatsApp.',
   'fq.q1':'What does one flight mean?','fq.a1':'A flight is one playing group of up to four golfers sharing a tee time. For larger groups, you can book several flights at once.',
-  'fq.q2':'What is the difference between a tee time and a golf package?','fq.a2':'A tee time booking only secures your slot on the course. A golf package also covers transport, green fees, caddies, and meals, plus a hotel on overnight packages.',
-  'fq.q3':'Can you pick us up from the airport or the Whoosh station?','fq.a3':'Yes. Pickups from Soekarno-Hatta, Kertajati, or the Whoosh station are included in golf packages and available as an add-on for tee time bookings.',
+  'fq.q2':'What is the difference between a tee time and a golf package?','fq.a2':'A flight ticket only secures your tee time. A golf package includes green fees (with caddie, golf cart and clubhouse), hotel, and transport from arrival to return.',
+  'fq.q3':'Can you pick us up from the airport or the Whoosh station?','fq.a3':'Yes. We pick you up at Soekarno-Hatta Airport, a Whoosh station or your hotel in Jakarta and Bandung.',
   'fq.q4':'What if it rains or our plans change?','fq.a4':'Rescheduling follows each course\'s own policy. We will share the details when we confirm your booking.',
   'fq.q5':'Do you welcome international guests?','fq.a5':'Yes. We host guests from Malaysia, Singapore, and beyond, with communication in English.',
   'nav.contactUs':'Contact Us','nav.golf':'Golf','nav.tour2':'Tours','nav.seeTours':'View Packages',
@@ -219,9 +219,9 @@ var IC = {
 var TOURS = [
   {id:'golf', feat:true, name:'Golf Trip', ic:'golf', img:'assets/tour-golf.jpg',
    lead:{id:'Tee time beres, tamu tinggal main.',en:'Your tee time is sorted. All you do is play.'},
-   desc:{id:'Trip sehari ke lapangan golf pilihan di Bandung Raya, Jatinangor, Bogor dan Sentul, hingga Jakarta. Kami atur jadwal main, transportasi, dan makan, sehingga Anda bisa fokus di lapangan.',
-         en:'A day out at selected courses across Greater Bandung, Jatinangor, Bogor and Sentul, and Jakarta. We arrange your tee time, transport, and meals so you can focus on your game.'},
-   incl:{id:['Mobil dan chauffeur pulang-pergi','Green fee dan caddie','Makan selama trip','Untuk satu flight (4 golfer)'],en:['Return transport with chauffeur','Green fee and caddie','Meals during the trip','Sized for one flight of four golfers']},
+   desc:{id:'Trip sehari ke lapangan golf pilihan di Bandung Raya, Jatinangor, Bogor dan Sentul, hingga Jakarta. Kami atur jadwal main dan transportasi, sehingga Anda bisa fokus di lapangan.',
+         en:'A day out at selected courses across Greater Bandung, Jatinangor, Bogor and Sentul, and Jakarta. We arrange your tee time and transport so you can focus on your game.'},
+   incl:{id:['Mobil dan chauffeur pulang-pergi','Green fee (sudah termasuk caddie dan golf cart)','Antar ke restoran pilihan','Untuk satu flight (4 golfer)'],en:['Return transport with chauffeur','Green fee (caddie and golf cart included)','Rides to the restaurant of your choice','Sized for one flight of four golfers']},
    note:{id:'Belum termasuk tiket pesawat.',en:'Flights are not included.'}},
   {id:'fishing', feat:true, soon:true, fit:{id:'Komunitas mancing dan grup hingga 6 orang',en:'Fishing communities and groups of up to six'}, name:'Fishing Trip', ic:'fish', img:'assets/tour-fishing.jpg',
    lead:{id:'Mancing laut tanpa repot logistik.',en:'Deep-sea fishing, minus the logistics.'},
@@ -338,19 +338,28 @@ var COURSES = [
    hl:{id:['54 hole, 3 lapangan','Dekat Bandara Senai','Hotel di dalam resor'],en:['54 holes, 3 courses','Near Senai Airport','On-site resort hotel']}}
 ];
 var PKGS = [
-  {id:'daytrip', img:'assets/paket/golf-daytrip.jpg', ic:'car,flag,caddie,meal', sig:true, name:'Golf Day Trip', dur:{id:'1 hari',en:'1 day'},
-   desc:{id:'Main sehari di lapangan pilihan Anda, berangkat dan pulang dengan nyaman.',en:'A full day at the course of your choice, with a comfortable ride there and back.'},
-   incl:{id:['Transport pulang-pergi dengan chauffeur','Green fee dan caddie','Makan siang','Untuk 1 flight (maksimal 4 golfer)'],en:['Return transport with chauffeur','Green fee and caddie','Lunch','For one flight of up to four golfers']}},
-  {id:'weekend', img:'assets/paket/golf-weekend.jpg', ic:'car,flag,caddie,meal,hotel', name:'Golf Weekend', dur:{id:'2 hari 1 malam',en:'2 days, 1 night'},
-   desc:{id:'Dua lapangan berbeda dalam satu akhir pekan, dengan malam santai di Bandung.',en:'Two different courses in one weekend, with a relaxed evening in Bandung.'},
-   incl:{id:['2 lapangan pilihan','Hotel 1 malam','Transport selama trip','Green fee, caddie, dan makan'],en:['2 courses of your choice','1 hotel night','Transport throughout','Green fees, caddies, and meals']}},
-  {id:'getaway', img:'assets/paket/golf-getaway.jpg', ic:'pickup,flag,caddie,hotel', name:'Golf Getaway', dur:{id:'3 hari 2 malam',en:'3 days, 2 nights'},
-   desc:{id:'Paket liburan golf lengkap dari bandara sampai ke fairway, khusus untuk tamu luar kota.',en:'A complete golf holiday from the airport to the fairway, designed for out-of-town guests.'},
-   incl:{id:['Jemput di bandara atau stasiun Whoosh','3 lapangan pilihan','Hotel 2 malam','Sore bebas untuk kuliner dan belanja'],en:['Pickup at the airport or Whoosh station','3 courses of your choice','2 hotel nights','Free afternoons for dining and shopping']}},
-  {id:'corporate', img:'assets/paket/golf-corporate.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day', dur:{id:'Sesuai kebutuhan',en:'Tailored'},
-   desc:{id:'Hari bermain golf atau mini turnamen eksklusif yang dirancang khusus untuk perusahaan, klien, dan relasi bisnis dalam suasana yang santai namun tetap profesional.',en:'An exclusive golf day or mini tournament designed for companies, clients, and business partners, relaxed yet professional.'},
-   incl:{id:['Koordinasi lapangan dan tee time','Transport rombongan Hiace Premio Luxury','Beberapa flight sekaligus','Disusun per proposal'],en:['Course and tee time coordination','Group transport by Hiace Premio Luxury','Multiple flights at once','Tailored in a proposal']}}
+  {id:'bandung-heritage', sig:true, cat:'bandung', img:'assets/paket/golf-daytrip.jpg', ic:'car,flag,hotel,train,agent', name:'Bandung Heritage',
+   dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bandung',en:'Jakarta · Bandung'},
+   desc:{id:'Tiba di Jakarta, main di Sedayu, lalu naik Whoosh ke Bandung untuk dua ronde di dataran tinggi.',en:'Land in Jakarta, play Sedayu, then ride the Whoosh to Bandung for two highland rounds.'},
+   incl:{id:['Hari 1: Sedayu Indo Golf, lalu Whoosh ke Bandung','Hari 2: Dago Heritage 1917','Hari 3: Parahyangan Golf, Whoosh kembali ke Jakarta','Hotel bintang 4 dengan sarapan, Cabin Agent, tiket Whoosh pulang-pergi'],
+         en:['Day 1: Sedayu Indo Golf, then the Whoosh to Bandung','Day 2: Dago Heritage 1917','Day 3: Parahyangan Golf, Whoosh back to Jakarta','4-star hotel with breakfast, Cabin Agent, return Whoosh tickets']}},
+  {id:'bogor-express', cat:'bogor', img:'assets/paket/golf-weekend.jpg', ic:'car,flag,hotel', name:'Bogor Express',
+   dur:{id:'2 hari 1 malam · 2 ronde',en:'2 days 1 night · 2 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
+   desc:{id:'Dua ronde singkat: Jakarta saat tiba, Bogor keesokan paginya, lalu kembali ke bandara.',en:'Two quick rounds: Jakarta on arrival, Bogor the next morning, then back to the airport.'},
+   incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2: Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
+         en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Day 2: Riverside, Rancamaya, Sentul Highland or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
+  {id:'bogor-classic', cat:'bogor', img:'assets/paket/golf-getaway.jpg', ic:'car,flag,hotel', name:'Bogor Classic',
+   dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
+   desc:{id:'Satu ronde di Jakarta dan dua ronde di Bogor, dengan waktu santai di sela permainan.',en:'One round in Jakarta and two in Bogor, with free time between games.'},
+   incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 dan 3: Riverside, Rancamaya, Sentul Highland, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
+         en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 and 3: Riverside, Rancamaya, Sentul Highland or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
+  {id:'corporate', cat:'corp', img:'assets/paket/golf-corporate.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day',
+   dur:{id:'Sesuai kebutuhan',en:'Tailored'}, loc:{id:'Lapangan pilihan',en:'Course of your choice'},
+   desc:{id:'Hari golf atau mini turnamen untuk perusahaan, klien, dan relasi bisnis.',en:'A golf day or mini tournament for your company, clients and business partners.'},
+   incl:{id:['Koordinasi lapangan dan tee time','Transport rombongan Hiace Premio Luxury','Beberapa flight sekaligus','Disusun per proposal'],
+         en:['Course and tee-time coordination','Group transport by Hiace Premio Luxury','Several flights at once','Tailored by proposal']}}
 ];
+
 var GOLFERS = [['1','1'],['2','2'],['3','3'],['4','4'],['5-8','5–8'],['9-12','9–12'],['13+','13+']];
 var GT = 'flight', crRegion = 'all';
 var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
@@ -394,17 +403,19 @@ function renderPackages(){
     flag:[S+'<path d="M6 21V4l10 3-10 4"/></svg>',{id:'Green fee',en:'Green fee'}],
     caddie:[S+'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>',{id:'Caddie',en:'Caddie'}],
     meal:[S+'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 0-3 2.2-3 5s1.3 4 3 4v9"/></svg>',{id:'Makan',en:'Meals'}],
-    hotel:[S+'<path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.5"/></svg>',{id:'Hotel',en:'Hotel'}],
+    hotel:[S+'<path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.5"/></svg>',{id:'Hotel & Resort',en:'Hotel & Resort'}],
+    train:[S+'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/></svg>',{id:'Whoosh',en:'Whoosh'}],
+    agent:[S+'<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M5 12h14"/></svg>',{id:'Cabin Agent',en:'Cabin Agent'}],
     group:[S+'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg>',{id:'Multi flight',en:'Multiple flights'}],
     proposal:[S+'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',{id:'Proposal',en:'Proposal'}]};
   el.innerHTML = PKGS.map(function(p){
     var icons=(p.ic||'').split(',').filter(Boolean).map(function(k){return '<li>'+IC[k][0]+'<span>'+L(IC[k][1])+'</span></li>';}).join('');
-    var cat=p.id==='daytrip'?'day':(p.id==='corporate'?'corp':'stay');
+    var cat=p.cat||'all';
     return '<article class="gpk2'+(p.sig?' feat':'')+'" data-cat="'+cat+'">'+
       '<div class="gpk2-ph"><img src="'+p.img+'" alt="'+p.name+' Cabin Trans" loading="lazy" width="1200" height="800"><span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
-      '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>Bandung · Jakarta · Johor</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
+      '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>'+L(p.loc)+'</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
       '<ul class="gpk2-ic">'+icons+'</ul>'+
-      (p.sig?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
+      (p.incl?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
       '<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div><div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary btn-sm" onclick="golfPkg(\''+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button></div></div>'+
     '</article>';
   }).join('');
