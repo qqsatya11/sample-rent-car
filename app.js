@@ -94,7 +94,7 @@ var EN = {
   'lp.f1b':'Professional chauffeurs','lp.f1s':'Well-groomed, courteous, and expert on every route','lp.f2b':'Well-kept fleet','lp.f2s':'Clean, late-model, and checked before every trip','lp.f3b':'Always on time','lp.f3s':'Real-time coordination with a standby vehicle',
   'lp.gKick':'Partner Courses','lp.gH':'Selected courses, <span class="hl">tee times sorted</span>','lp.gBtn':'See all courses',
   'lp.fKick':'Our Fleet','lp.fH':'Arrive in style, <span class="hl">travel in comfort</span>','lp.fBtn':'View fleet &amp; rates',
-  'tr.eyebrow':'Golf · Cabin Trans','tr.h1':'Your round, <em>our arrangement</em>','tr.lead':'Golf in Indonesia, without thinking about the details.',
+  'tr.eyebrow':'Golf · Cabin Trans','tr.h1':'Your round, <em>our arrangement</em>','tr.lead':'A well-arranged golf trip, from arrival to return.',
   'tr.desc':'Tee times, a 4-star hotel and a private chauffeur in one arrangement. Choose a Bogor or Bandung package, or book a tee time only.',
   'tr.cta1':'Book a Tee Time','tr.cta2':'View Courses','tr.t1':'Course of your choice','tr.t2':'Premium transport','tr.t3':'Tee times or packages',
   'tr.badge':'Golf<br>Experience','tr.badgeSub':'From pickup to the final hole.',
