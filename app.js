@@ -468,7 +468,7 @@ function pkDetail(id){
   var p=PKGS.filter(function(x){return x.id===id;})[0]; if(!p) return;
   var h='<div class="dm-hero"><img src="'+p.img+'" alt="'+p.name+'"><span class="gpk2-dur">'+L(p.dur)+'</span></div>'+
     '<div class="dm-in"><span class="dm-kick">'+L(p.loc)+'</span><h3>'+p.name+'</h3><p class="dm-lead">'+L(p.desc)+'</p>'+
-    (p.price?'<div class="dm-price"><div><span>Twin sharing</span><b>USD '+p.price.twin+'</b><small>/ pax</small></div><div><span>Single</span><b>USD '+p.price.single+'</b><small>/ pax</small></div><p>'+L({id:'Paket weekday, minimal 4 golfer (1 flight). Berlaku hingga Januari 2027.',en:'Weekday package, minimum 4 golfers (1 flight). Valid through January 2027.'})+'</p></div>':'<div class="dm-price q"><b>'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</b><p>'+L({id:'Harga disesuaikan dengan jadwal dan jumlah golfer.',en:'Pricing depends on your dates and number of golfers.'})+'</p></div>');
+    (p.price?'<div class="dm-price"><div><span>Twin sharing</span><s class="was">USD '+(p.price.twin+20)+'</s><b>USD '+p.price.twin+'</b><small>/ pax</small></div><div><span>Single</span><s class="was">USD '+(p.price.single+20)+'</s><b>USD '+p.price.single+'</b><small>/ pax</small></div><p>'+L({id:'Paket weekday, minimal 4 golfer (1 flight). Berlaku hingga Januari 2027.',en:'Weekday package, minimum 4 golfers (1 flight). Valid through January 2027.'})+'</p></div>':'<div class="dm-price q"><b>'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</b><p>'+L({id:'Harga disesuaikan dengan jadwal dan jumlah golfer.',en:'Pricing depends on your dates and number of golfers.'})+'</p></div>');
   if(p.days){
     h+='<h4>'+L({id:'Itinerary',en:'Itinerary'})+'</h4><ol class="dm-days">'+p.days.map(function(d,i){return '<li><b>'+L({id:'Hari ',en:'Day '})+(i+1)+'</b>'+'<ul>'+L(d).map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></li>';}).join('')+'</ol>';
     h+='<h4>'+L({id:'Sudah termasuk',en:'Included'})+'</h4>'+dmList(L(p.inc));
@@ -504,7 +504,7 @@ function dmBind(el,kind){
 function pkFilter(c,btn){var g=$('pkgGrid');if(!g)return;[].forEach.call(g.children,function(x){x.hidden=c!=='all'&&x.getAttribute('data-cat')!==c;});if(btn){[].forEach.call(btn.parentNode.children,function(b){b.classList.toggle('on',b===btn);});}g.scrollLeft=0;}
 function pkPrice(p){
   if(!p.price) return '<div class="gpk2-price q"><b>'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</b></div>';
-  return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>USD '+p.price.twin+'</b><small>/ pax, twin sharing · weekday</small></div>';
+  return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><s class="was">USD '+(p.price.twin+20)+'</s><b>USD '+p.price.twin+'</b><small>/ pax, twin sharing · weekday</small></div>';
 }
 function renderPackages(){
   var el=$('pkgGrid'); if(!el) return; dmBind(el,'pk');

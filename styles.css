@@ -976,3 +976,6 @@ html.dm-lock{overflow:hidden}
 .soon-in h1{font-family:var(--fh);font-weight:700;text-transform:uppercase;font-size:clamp(56px,10vw,120px);line-height:.95;margin:14px 0 18px}
 .soon-in p{font-size:18px;line-height:1.6;color:var(--tx-dim);max-width:560px;margin:0 0 28px}
 .soon-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.gpk2-price .was,.dm-price .was{font-size:14px;font-weight:600;color:var(--tx-dim);text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.85}
+.dm-price .was{font-size:13px;margin-top:2px}
