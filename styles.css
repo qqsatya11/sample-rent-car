@@ -33,7 +33,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .tnum{font-variant-numeric:tabular-nums}
-.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{--g:clamp(20px,5vw,72px);width:100%;max-width:calc(1200px + var(--g) * 2);margin-inline:auto;padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px))}
 .view{display:none}.view.active{display:block}
 section[id]{scroll-margin-top:86px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
