@@ -325,7 +325,7 @@ var COURSES = [
    desc:{id:'Karya Michael Coates & Associates di ketinggian sekitar 900 mdpl. Terdiri dari dua sembilan hole: Giri yang rindang dengan fairway lebar, dan Gahana dengan kontur naik turun yang dramatis. Fairway dan green memakai rumput bent.',
          en:'A Michael Coates & Associates design at around 900 metres above sea level, with two nines: the tree-lined Giri with generous fairways, and the Gahana with dramatic elevation changes. Fairways and greens are bent grass.'},
    hl:{id:['7.176 yard dari tee championship','Rumput bent','Resort di puncak bukit'],en:['7,176 yards from the back tees','Bent grass','Hilltop resort']}},
-  {id:'riverside', name:'Riverside Golf Club', short:'RS', region:'bogor', holes:18, par:72, year:1994, yk:'opened', nophoto:true,
+  {id:'riverside', name:'Riverside Golf Club', short:'RS', region:'bogor', holes:18, par:72, year:1994, yk:'opened',
    area:{id:'Cimanggis, Bogor',en:'Cimanggis, Bogor'},
    dist:{id:'± 1 jam dari Jakarta',en:'About 1 hour from Jakarta'},
    desc:{id:'Lapangan pertama rancangan Greg Norman di Indonesia, dibuka 1994 dan membentang di sepanjang Sungai Cikeas. Dikenal menantang, dengan par 3 yang melintasi air dan beberapa dogleg panjang.',
