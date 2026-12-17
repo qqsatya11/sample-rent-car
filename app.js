@@ -628,14 +628,12 @@ function fillSelects(){
 /* ================= BAHASA ================= */
 var PAGE = document.body.getAttribute('data-page') || 'rental';
 var PAGE_META = {
-  landing:{id:['Cabin Trans: Golf Bandung, Tour & Rental Mobil Premium dengan Sopir','Cabin Trans Bandung: paket golf Bandung dan tee time, paket tour Bandung, serta rental mobil Bandung dengan sopir profesional. Sewa Alphard, Hiace Premio Luxury, Innova Zenix.'],
-           en:['Cabin Trans · Golf, Tours & Premium Car Rental','Cabin Trans (PT. Cakra Bintang Transindo) offers golf packages and tee times, tours, and premium car rental with professional chauffeurs. Alphard, Hiace Premio Luxury, Innova Zenix.']},
-  golf:{id:['Paket Golf Bandung & Tee Time, Transport Premium | Cabin Trans','Paket golf dan tiket flight di lapangan pilihan Bandung, Jakarta, dan Johor: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK, Palm Resort Johor. Lengkap dengan transport premium Cabin Trans.'],
-        en:['Golf Packages & Tee Times with Premium Transport · Cabin Trans','Golf packages and tee times at selected courses in Bandung, Jakarta and Johor: Parahyangan, Dago Heritage 1917, Mountain View, Poltak, Bandung Giri Gahana, Sedayu Indo Golf PIK, Palm Resort Johor. Complete with premium Cabin Trans transport.']},
-  tour:{id:['Paket Tour Bandung, Corporate Outing & MICE | Cabin Trans','Paket tour Bandung dan Jawa Barat dengan armada dan chauffeur Cabin Trans: private & family trip, open trip, corporate outing, study tour, MICE, dan fishing trip.'],
-        en:['Tour Packages, Corporate Outings & MICE · Cabin Trans','Tours and trips with the Cabin Trans fleet and chauffeurs: private & family trips, open trips, corporate outings, study tours, MICE, and fishing trips.']},
-  rental:{id:['Rental Mobil Bandung dengan Sopir: Alphard, Hiace, Innova | Cabin Trans','Rental mobil Bandung dengan sopir profesional: sewa Alphard, Hiace Premio Luxury, Hiace Commuter, Innova Zenix, Innova Reborn. Airport transfer, city tour, dan mobilitas korporat.'],
-          en:['Alphard & Premium Car Rental with Chauffeur · Cabin Trans','Premium car rental with professional chauffeurs: Alphard, Hiace Premio Luxury, Hiace Commuter, Innova Zenix, Innova Reborn. Airport transfers, city tours, and corporate mobility. Book online.']}
+  landing:{id:['Cabin Trans: Paket Golf Indonesia dengan Transport Premium','Cabin Trans (PT. Cakra Bintang Transindo): paket golf Bogor dan Bandung lengkap dengan green fee, hotel, dan transport premium, dari tiba sampai pulang.'],
+           en:['Cabin Trans · Indonesia Golf Packages with Premium Transport','Cabin Trans (PT. Cakra Bintang Transindo) offers Bogor and Bandung golf packages with green fees, hotel and premium transport, handled from arrival to return.']},
+  golf:{id:['Paket Golf Bogor & Bandung, Transport Premium | Cabin Trans','Paket golf Bogor Swing, Bogor Classic, dan Bandung Heritage dengan green fee, hotel, dan transport premium. Lapangan pilihan di Jakarta, Bogor, Bandung, dan Johor.'],
+        en:['Bogor & Bandung Golf Packages with Premium Transport · Cabin Trans','Bogor Swing, Bogor Classic and Bandung Heritage golf packages with green fees, hotel and premium transport. Selected courses in Jakarta, Bogor, Bandung and Johor.']},
+  tour:{id:['Paket Tour Segera Hadir | Cabin Trans','Paket tour Cabin Trans sedang kami siapkan. Sementara itu, lihat paket golf kami.'],
+        en:['Tours Coming Soon · Cabin Trans','Cabin Trans tour packages are on their way. In the meantime, see our golf packages.']}
 };
 function applyStatic(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -814,7 +812,7 @@ function fb(txt,done){var ta=document.createElement('textarea');ta.value=txt;doc
 var toastEl;function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);}toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastEl._t);toastEl._t=setTimeout(function(){toastEl.classList.remove('show');},2600);}
 
 /* ================= INIT ================= */
-(function(){var l='id';try{l=localStorage.getItem('ct-lang')||'id';}catch(e){}setLang(l,true);})();
+(function(){var l='en';try{l=localStorage.getItem('ct-lang')||'en';}catch(e){}setLang(l,true);})();
 if($('qDate')){$('qDate').value=today();$('qDate').min=today();}
 if($('gDate')){$('gDate').min=today();}
 if($('bStart')){$('bStart').addEventListener('change',updateDurNote);$('bEnd').addEventListener('change',updateDurNote);}
