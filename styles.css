@@ -951,3 +951,19 @@ html.dm-lock{overflow:hidden}
   .dm-cta .btn{min-width:0;padding-left:10px;padding-right:10px;font-size:14px}
   .dm-days ul{padding-left:18px}
 }
+
+/* package price */
+.gpk2-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--brand-soft)}
+.gpk2-price span{font-size:13px;color:var(--tx-dim);font-weight:600}
+.gpk2-price b{font-family:var(--fh);font-size:26px;font-weight:700;color:var(--brand);line-height:1}
+.gpk2-price small{font-size:12.5px;color:var(--tx-dim)}
+.gpk2-price.q b{font-family:var(--f);font-size:16px}
+.dm-price{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.dm-price>div{padding:12px 14px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.dm-price span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-dim)}
+.dm-price b{font-family:var(--fh);font-size:30px;font-weight:700;color:var(--brand);line-height:1.05}
+.dm-price small{font-size:12.5px;color:var(--tx-dim)}
+.dm-price p{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--tx-dim)}
+.dm-price.q{display:block;padding:12px 14px;border-radius:14px;background:var(--brand-soft)}
+.dm-price.q b{font-family:var(--f);font-size:17px}
+.dm-price.q p{margin-top:2px}

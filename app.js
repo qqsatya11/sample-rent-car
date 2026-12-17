@@ -104,10 +104,10 @@ var EN = {
   'gx.b':'Pick-up on arrival, drop-off on return','gx.bp':'From Soekarno-Hatta Airport, a Whoosh station or your hotel in Jakarta and Bandung.',
   'gx.c':'Green fees &amp; hotel','gx.cp':'Green fees at the course of your choice. Overnight packages include a 4-star hotel with breakfast.',
   'gx.d':'Special visits','gx.dp':'Fancy karaoke or shopping outside the schedule? We will drive you there until 10 pm. The activity itself is paid separately.',
-  'cr.kick':'03 · Partner Courses','tv.teeH':'Just need a tee time?','tv.teeP':'Book a slot without a package','tv.teeB':'Book','tv.all':'All','tv.bogor':'Bogor','tv.bandung':'Bandung','pk.exH':'Not included','pk.ex':'Air tickets, visa, lunch and dinner, caddie tips, and transport after 10 pm. For meals, we drive you to the restaurant of your choice.','pk.addH':'Add-ons','pk.add':'Spa and dining can be arranged on request. Package and add-on prices are sent by our admin via WhatsApp.','fq.q6':'Are meals included in the package?','fq.a6':'Hotel breakfast is included. Lunch and dinner are not, but we will drive you to the restaurant of your choice. Spa and dining can also be added as add-ons.','tv.day':'1 Day','tv.stay':'Overnight','tv.corp':'Corporate','cr.h2':'Selected courses in <span class="hl">Bandung, Bogor, Jakarta &amp; Johor</span>',
+  'cr.kick':'03 · Partner Courses','tv.teeH':'Just need a tee time?','tv.teeP':'Book a slot without a package','tv.teeB':'Book','tv.all':'All','tv.bogor':'Bogor','tv.bandung':'Bandung','pk.exH':'Not included','pk.ex':'Air tickets, visa, lunch and dinner, caddie tips, and transport after 10 pm. For meals, we drive you to the restaurant of your choice.','pk.addH':'Add-ons','pk.add':'Spa and dining can be arranged on request. Add-on prices are sent by our admin via WhatsApp.','fq.q6':'Are meals included in the package?','fq.a6':'Hotel breakfast is included. Lunch and dinner are not, but we will drive you to the restaurant of your choice. Spa and dining can also be added as add-ons.','tv.day':'1 Day','tv.stay':'Overnight','tv.corp':'Corporate','cr.h2':'Selected courses in <span class="hl">Bandung, Bogor, Jakarta &amp; Johor</span>',
   'cr.p':'The courses we use in every package, from Jakarta and Bogor to the Bandung highlands. Alternative courses can be arranged on request.',
   'pk.kick':'02 · Golf Packages','pk.h2':'Golf packages, <span class="hl">all arranged</span>',
-  'pk.p':'Four packages to Bogor and Bandung, plus a Corporate Golf Day. Minimum 4 golfers (1 flight), with the schedule built around your flights.',
+  'pk.p':'Three packages to Bogor and Bandung, plus a Corporate Golf Day. Minimum 4 golfers (1 flight), with the schedule built around your flights.',
   'pk.note':'Prices depend on the course, day of play, and number of golfers. Our team sends a full quote via WhatsApp.',
   'gb.kick':'04 · Booking','gb.h2':'Choose a package, <span class="hl">we send the quote</span>',
   'gb.p':'Fill in this short form. Our team sends a full quote on WhatsApp, with the itinerary built around your flights.',
@@ -154,7 +154,7 @@ var T = {
     tPick:'Pilih dulu satu armada.', tDates:'Lengkapi tanggal jemput dan selesai.', tOrder:'Tanggal selesai harus setelah tanggal jemput.', tName:'Lengkapi nama dan nomor WhatsApp yang valid.', copied:'Disalin', copiedBtn:'Tersalin',
     dur:'Durasi', sSvc:'Layanan', sUse:'Penggunaan', withDrv:'Dengan chauffeur', selfDrv:'Lepas kunci', sStart:'Jemput', sEnd:'Selesai', sLoc:'Titik jemput', sBy:'Pemesan', sPax:'Jumlah tamu', sNote:'Catatan', sUnit:'Unit', sDrv:'Chauffeur', total:'Total estimasi',
     waHi:'Halo Cabin Trans, saya mau konfirmasi reservasi:', waCode:'Kode', waCar:'Armada', waName:'Nama', waGeneral:'Halo Cabin Trans, saya mau konsultasi perjalanan.',
-    crAll:'Semua', holes:'hole', par:'par', since:'sejak', opened:'dibuka', bookTee:'Pesan Tee Time', askBtn:'Tanya', pkgSig:'Paling diminati', pkgBook:'Pesan paket', pkgAsk:'Tanya harga', anyCourse:'Belum tahu, minta rekomendasi', soon:'Segera hadir', viewCourse:'Lihat lapangan', fromP:'Mulai dari',
+    crAll:'Semua', holes:'hole', par:'par', since:'sejak', opened:'dibuka', bookTee:'Pesan Tee Time', askBtn:'Tanya', pkgSig:'Paling diminati', pkgBook:'Pesan paket', pkgAsk:'Tanya admin', anyCourse:'Belum tahu, minta rekomendasi', soon:'Segera hadir', viewCourse:'Lihat lapangan', fromP:'Mulai dari',
     golfer:'golfer', golfers:'golfer', flight:'flight', flights:'flight', group:'rombongan', gNeed:'Lengkapi tanggal main, nama, dan nomor WhatsApp yang valid.',
     waGolfHi:'Halo Cabin Trans, saya mau pesan golf:', gTFlight:'Tiket flight', gTPkg:'Paket golf', wType:'Jenis', wPkg:'Paket', wCourse:'Lapangan', wDate:'Tanggal main', wSession:'Sesi', wGolfers:'Jumlah golfer', wFrom:'Asal', wTransport:'Transport', wNo:'Tidak perlu', wNote:'Catatan',
     waAskCourse:'Halo Cabin Trans, saya ingin tanya tee time di {c}.', waAskPkg:'Halo Cabin Trans, saya ingin tanya harga paket {p}.',
@@ -167,7 +167,7 @@ var T = {
     tPick:'Please choose a vehicle first.', tDates:'Please fill in both the pickup and end dates.', tOrder:'The end date must be after the pickup date.', tName:'Please enter your name and a valid WhatsApp number.', copied:'Copied', copiedBtn:'Copied',
     dur:'Duration', sSvc:'Service', sUse:'Usage', withDrv:'With chauffeur', selfDrv:'Self-drive', sStart:'Pickup', sEnd:'Ends', sLoc:'Pickup point', sBy:'Booked by', sPax:'Guests', sNote:'Notes', sUnit:'Vehicle', sDrv:'Chauffeur', total:'Estimated total',
     waHi:'Hello Cabin Trans, I would like to confirm my booking:', waCode:'Code', waCar:'Vehicle', waName:'Name', waGeneral:'Hello Cabin Trans, I would like some help planning a trip.',
-    crAll:'All', holes:'holes', par:'par', since:'since', opened:'opened', bookTee:'Book Tee Time', askBtn:'Ask', pkgSig:'Most popular', pkgBook:'Book package', pkgAsk:'Ask for price', anyCourse:'Not sure yet, recommend one', soon:'Coming soon', viewCourse:'View course', fromP:'From',
+    crAll:'All', holes:'holes', par:'par', since:'since', opened:'opened', bookTee:'Book Tee Time', askBtn:'Ask', pkgSig:'Most popular', pkgBook:'Book package', pkgAsk:'Ask us', anyCourse:'Not sure yet, recommend one', soon:'Coming soon', viewCourse:'View course', fromP:'From',
     golfer:'golfer', golfers:'golfers', flight:'flight', flights:'flights', group:'group', gNeed:'Please fill in the date of play, your name, and a valid WhatsApp number.',
     waGolfHi:'Hello Cabin Trans, I would like to book golf:', gTFlight:'Tee time only', gTPkg:'Golf package', wType:'Type', wPkg:'Package', wCourse:'Course', wDate:'Date of play', wSession:'Session', wGolfers:'Golfers', wFrom:'From', wTransport:'Transport', wNo:'Not needed', wNote:'Notes',
     waAskCourse:'Hello Cabin Trans, I would like to ask about tee times at {c}.', waAskPkg:'Hello Cabin Trans, I would like a price for the {p} package.',
@@ -375,33 +375,7 @@ var COURSES = [
    hl:{id:['54 hole, 3 lapangan','Dekat Bandara Senai','Hotel di dalam resor'],en:['54 holes, 3 courses','Near Senai Airport','On-site resort hotel']}}
 ];
 var PKGS = [
-  {id:'bandung-heritage', sig:true, cat:'bandung', img:'assets/paket/bandung-heritage.jpg', ic:'car,flag,hotel,train', name:'Bandung Heritage',
-   dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bandung',en:'Jakarta · Bandung'},
-   desc:{id:'Tiba di Jakarta, main di Sedayu, lalu naik Whoosh ke Bandung untuk dua ronde di dataran tinggi.',en:'Land in Jakarta, play Sedayu, then ride the Whoosh to Bandung for two highland rounds.'},
-   days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf','Whoosh Halim ke Padalarang','Check-in hotel'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf','Whoosh from Halim to Padalarang','Hotel check-in']},
-         {id:['Sarapan di hotel','Tee off di Dago Heritage 1917','Kembali ke hotel, waktu bebas','Antar makan malam'],en:['Breakfast at the hotel','Tee off at Dago Heritage 1917','Back to the hotel, free time','Dinner transfer']},
-         {id:['Sarapan dan check-out','Tee off di Parahyangan Golf','Whoosh Padalarang ke Halim','Antar ke Bandara Soekarno-Hatta'],en:['Breakfast and check-out','Tee off at Parahyangan Golf','Whoosh from Padalarang to Halim','Transfer to Soekarno-Hatta Airport']}],
-   inc:{id:['Green fee 3 ronde','Hotel bintang 4 dengan sarapan, 2 malam','Transport dari tiba sampai pulang','Tiket Whoosh pulang-pergi'],en:['Green fees for 3 rounds','4-star hotel with breakfast, 2 nights','Transport from arrival to return','Return Whoosh tickets']},
-   incl:{id:['Hari 1: Sedayu Indo Golf, lalu Whoosh ke Bandung','Hari 2: Dago Heritage 1917','Hari 3: Parahyangan Golf, Whoosh kembali ke Jakarta','Hotel bintang 4 dengan sarapan dan tiket Whoosh pulang-pergi'],
-         en:['Day 1: Sedayu Indo Golf, then the Whoosh to Bandung','Day 2: Dago Heritage 1917','Day 3: Parahyangan Golf, Whoosh back to Jakarta','4-star hotel with breakfast and return Whoosh tickets']}},
-  {id:'bogor-express', cat:'bogor', img:'assets/paket/bogor-express.jpg', ic:'car,flag,hotel', name:'Bogor Express',
-   dur:{id:'2 hari 1 malam · 2 ronde',en:'2 days 1 night · 2 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
-   desc:{id:'Dua ronde singkat: Jakarta saat tiba, Bogor keesokan paginya, lalu kembali ke bandara.',en:'Two quick rounds: Jakarta on arrival, Bogor the next morning, then back to the airport.'},
-   days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
-         {id:['Sarapan dan check-out pagi','Tee off pagi di Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Antar ke Bandara Soekarno-Hatta setelah golf'],en:['Breakfast and early check-out','Morning tee off at Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','Transfer to Soekarno-Hatta Airport after golf']}],
-   inc:{id:['Green fee 2 ronde','Hotel Santika bintang 4 atau setara dengan sarapan, 1 malam','Transport dari tiba sampai pulang'],en:['Green fees for 2 rounds','4-star Santika hotel or similar with breakfast, 1 night','Transport from arrival to return']},
-   incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2: Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
-         en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Day 2: Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
-  {id:'bogor-classic', cat:'bogor', img:'assets/paket/bogor-classic.jpg', ic:'car,flag,hotel', name:'Bogor Classic',
-   dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
-   desc:{id:'Satu ronde di Jakarta dan dua ronde di Bogor, dengan waktu santai di sela permainan.',en:'One round in Jakarta and two in Bogor, with free time between games.'},
-   days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
-         {id:['Sarapan di hotel','Tee off pagi di Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Kembali ke hotel, waktu bebas','Antar makan malam (opsional)'],en:['Breakfast at the hotel','Morning tee off at Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','Back to the hotel, free time','Dinner transfer (optional)']},
-         {id:['Sarapan dan check-out pagi','Tee off pagi di Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Antar ke Bandara Soekarno-Hatta setelah golf (penerbangan malam)'],en:['Breakfast and early check-out','Morning tee off at Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','Transfer to Soekarno-Hatta Airport after golf (late flight)']}],
-   inc:{id:['Green fee 3 ronde','Hotel Santika bintang 4 atau setara dengan sarapan, 2 malam','Transport dari tiba sampai pulang'],en:['Green fees for 3 rounds','4-star Santika hotel or similar with breakfast, 2 nights','Transport from arrival to return']},
-   incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 dan 3: Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
-         en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 and 3: Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
-  {id:'bogor-swing', cat:'bogor', img:'assets/paket/golf-getaway.jpg', ic:'car,flag,hotel', name:'Bogor Swing',
+  {id:'bogor-swing', sig:true, price:{twin:528,single:641}, cat:'bogor', img:'assets/paket/golf-getaway.jpg', ic:'car,flag,hotel', name:'Bogor Swing',
    dur:{id:'4 hari 3 malam · 4 ronde',en:'4 days 3 nights · 4 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Satu ronde di Jakarta dan tiga ronde di lapangan Bogor, dengan waktu santai di antara jadwal golf.',en:'One round in Jakarta and three on Bogor courses, with free time between games.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
@@ -411,6 +385,24 @@ var PKGS = [
    inc:{id:['Green fee 4 ronde','Hotel Santika bintang 4 atau setara dengan sarapan, 3 malam','Transport dari tiba sampai pulang'],en:['Green fees for 4 rounds','4-star Santika hotel or similar with breakfast, 3 nights','Transport from arrival to return']},
    incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 sampai 4: Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
          en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 to 4: Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
+  {id:'bogor-classic', price:{twin:428,single:503}, cat:'bogor', img:'assets/paket/bogor-classic.jpg', ic:'car,flag,hotel', name:'Bogor Classic',
+   dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
+   desc:{id:'Satu ronde di Jakarta dan dua ronde di Bogor, dengan waktu santai di sela permainan.',en:'One round in Jakarta and two in Bogor, with free time between games.'},
+   days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
+         {id:['Sarapan di hotel','Tee off pagi di Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Kembali ke hotel, waktu bebas','Antar makan malam (opsional)'],en:['Breakfast at the hotel','Morning tee off at Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','Back to the hotel, free time','Dinner transfer (optional)']},
+         {id:['Sarapan dan check-out pagi','Tee off pagi di Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Antar ke Bandara Soekarno-Hatta setelah golf (penerbangan malam)'],en:['Breakfast and early check-out','Morning tee off at Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','Transfer to Soekarno-Hatta Airport after golf (late flight)']}],
+   inc:{id:['Green fee 3 ronde','Hotel Santika bintang 4 atau setara dengan sarapan, 2 malam','Transport dari tiba sampai pulang'],en:['Green fees for 3 rounds','4-star Santika hotel or similar with breakfast, 2 nights','Transport from arrival to return']},
+   incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 dan 3: Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
+         en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 and 3: Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
+  {id:'bandung-heritage', cat:'bandung', img:'assets/paket/bandung-heritage.jpg', ic:'car,flag,hotel,train', name:'Bandung Heritage',
+   dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bandung',en:'Jakarta · Bandung'},
+   desc:{id:'Tiba di Jakarta, main di Sedayu, lalu naik Whoosh ke Bandung untuk dua ronde di dataran tinggi.',en:'Land in Jakarta, play Sedayu, then ride the Whoosh to Bandung for two highland rounds.'},
+   days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf','Whoosh Halim ke Padalarang','Check-in hotel'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf','Whoosh from Halim to Padalarang','Hotel check-in']},
+         {id:['Sarapan di hotel','Tee off di Dago Heritage 1917','Kembali ke hotel, waktu bebas','Antar makan malam'],en:['Breakfast at the hotel','Tee off at Dago Heritage 1917','Back to the hotel, free time','Dinner transfer']},
+         {id:['Sarapan dan check-out','Tee off di Parahyangan Golf','Whoosh Padalarang ke Halim','Antar ke Bandara Soekarno-Hatta'],en:['Breakfast and check-out','Tee off at Parahyangan Golf','Whoosh from Padalarang to Halim','Transfer to Soekarno-Hatta Airport']}],
+   inc:{id:['Green fee 3 ronde','Hotel bintang 4 dengan sarapan, 2 malam','Transport dari tiba sampai pulang','Tiket Whoosh pulang-pergi'],en:['Green fees for 3 rounds','4-star hotel with breakfast, 2 nights','Transport from arrival to return','Return Whoosh tickets']},
+   incl:{id:['Hari 1: Sedayu Indo Golf, lalu Whoosh ke Bandung','Hari 2: Dago Heritage 1917','Hari 3: Parahyangan Golf, Whoosh kembali ke Jakarta','Hotel bintang 4 dengan sarapan dan tiket Whoosh pulang-pergi'],
+         en:['Day 1: Sedayu Indo Golf, then the Whoosh to Bandung','Day 2: Dago Heritage 1917','Day 3: Parahyangan Golf, Whoosh back to Jakarta','4-star hotel with breakfast and return Whoosh tickets']}},
   {id:'corporate', cat:'corp', img:'assets/paket/golf-corporate-day.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day',
    dur:{id:'Sesuai kebutuhan',en:'Tailored'}, loc:{id:'Lapangan pilihan',en:'Course of your choice'},
    desc:{id:'Hari golf atau mini turnamen untuk perusahaan, klien, dan relasi bisnis.',en:'A golf day or mini tournament for your company, clients and business partners.'},
@@ -475,7 +467,8 @@ function dmClose(){var d=$('dmodal');if(!d)return;d.classList.remove('on');docum
 function pkDetail(id){
   var p=PKGS.filter(function(x){return x.id===id;})[0]; if(!p) return;
   var h='<div class="dm-hero"><img src="'+p.img+'" alt="'+p.name+'"><span class="gpk2-dur">'+L(p.dur)+'</span></div>'+
-    '<div class="dm-in"><span class="dm-kick">'+L(p.loc)+'</span><h3>'+p.name+'</h3><p class="dm-lead">'+L(p.desc)+'</p>';
+    '<div class="dm-in"><span class="dm-kick">'+L(p.loc)+'</span><h3>'+p.name+'</h3><p class="dm-lead">'+L(p.desc)+'</p>'+
+    (p.price?'<div class="dm-price"><div><span>Twin sharing</span><b>USD '+p.price.twin+'</b><small>/ pax</small></div><div><span>Single</span><b>USD '+p.price.single+'</b><small>/ pax</small></div><p>'+L({id:'Paket weekday, minimal 4 golfer (1 flight). Berlaku hingga Januari 2027.',en:'Weekday package, minimum 4 golfers (1 flight). Valid through January 2027.'})+'</p></div>':'<div class="dm-price q"><b>'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</b><p>'+L({id:'Harga disesuaikan dengan jadwal dan jumlah golfer.',en:'Pricing depends on your dates and number of golfers.'})+'</p></div>');
   if(p.days){
     h+='<h4>'+L({id:'Itinerary',en:'Itinerary'})+'</h4><ol class="dm-days">'+p.days.map(function(d,i){return '<li><b>'+L({id:'Hari ',en:'Day '})+(i+1)+'</b>'+'<ul>'+L(d).map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></li>';}).join('')+'</ol>';
     h+='<h4>'+L({id:'Sudah termasuk',en:'Included'})+'</h4>'+dmList(L(p.inc));
@@ -509,6 +502,10 @@ function dmBind(el,kind){
   });
 }
 function pkFilter(c,btn){var g=$('pkgGrid');if(!g)return;[].forEach.call(g.children,function(x){x.hidden=c!=='all'&&x.getAttribute('data-cat')!==c;});if(btn){[].forEach.call(btn.parentNode.children,function(b){b.classList.toggle('on',b===btn);});}g.scrollLeft=0;}
+function pkPrice(p){
+  if(!p.price) return '<div class="gpk2-price q"><b>'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</b></div>';
+  return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>USD '+p.price.twin+'</b><small>/ pax, twin sharing · weekday</small></div>';
+}
 function renderPackages(){
   var el=$('pkgGrid'); if(!el) return; dmBind(el,'pk');
   var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -529,7 +526,7 @@ function renderPackages(){
       '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>'+L(p.loc)+'</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
       '<ul class="gpk2-ic">'+icons+'</ul>'+
       (p.incl?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
-      '<button type="button" class="dlink" data-detail>'+L({id:'Lihat detail paket',en:'See package details'})+' ›</button>'+'<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div><div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary btn-sm" onclick="golfPkg(\''+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button></div></div>'+
+      pkPrice(p)+'<button type="button" class="dlink" data-detail>'+L({id:'Lihat detail paket',en:'See package details'})+' ›</button>'+'<div class="gpk2-foot"><button class="btn btn-primary" onclick="golfPkg(\''+p.id+'\')">'+t('pkgBook')+'</button><button class="btn btn-out" onclick="pkgAsk(\''+p.id+'\')">'+t('pkgAsk')+'</button></div><div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary btn-sm" onclick="golfPkg(\''+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button></div></div>'+
     '</article>';
   }).join('');
 }
