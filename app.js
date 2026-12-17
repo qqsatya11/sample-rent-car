@@ -449,7 +449,7 @@ function renderCourses(){
         '<p class="crs-area">'+PIN+'<span>'+L(c.area)+' · '+L(c.dist)+'</span></p>'+
         crStats(c)+'<p class="m-only tv-feat">'+FLAGI+'<span>'+(c.holes?c.holes+' hole · Par '+c.par:L({id:'Lapangan dataran tinggi',en:'Highland course'}))+'</span></p>'+
         '<ul class="crs-hl">'+L(c.hl).map(function(h){return '<li>'+h+'</li>';}).join('')+'</ul>'+
-        '<div class="crs-foot"><button type="button" class="btn btn-primary btn-sm" data-detail>'+L({id:'Lihat detail',en:'View details'})+'</button><button class="btn btn-out btn-sm" onclick="golfAsk(\''+c.id+'\')">'+t('askBtn')+'</button></div>'+
+        '<div class="crs-foot"><button type="button" class="btn btn-primary btn-sm" data-detail>'+L({id:'Lihat detail',en:'View details'})+'</button></div>'+
       '<div class="m-only tv-ft"><span>'+L({id:'Detail lapangan',en:'Course details'})+'</span><button type="button" data-detail>'+L({id:'Lihat',en:'View'})+'</button></div>'+'</div></article>';
   }).join('');
 }
