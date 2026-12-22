@@ -873,37 +873,40 @@ function dMedia(d,cls){return '<div class="'+cls+'"><div class="crs-ph" aria-hid
 function dRegionLabel(id){var r=DREG.filter(function(x){return x.id===id;})[0];return r?L(r.label):'';}
 var TINC={id:['Kendaraan, sopir, BBM, dan parkir','Tiket masuk destinasi pilihan','Jemput dan antar di area Bandung'],en:['Vehicle, driver, fuel and parking','Entrance tickets to your chosen destinations','Pick-up and drop-off within Bandung']};
 var TEXC={id:'Makan, belanja pribadi, tiket destinasi tambahan di luar pilihan, dan tips.',en:'Meals, personal shopping, entrance to extra destinations beyond your picks, and tips.'};
-function tPriceTbd(){return '<div class="gpk2-price q"><b>'+L({id:'Harga menyusul',en:'Price coming soon'})+'</b><small>'+L({id:'Minta penawaran via WhatsApp',en:'Ask for a quote on WhatsApp'})+'</small></div>';}
+function tPriceTbd(){return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>USD –</b><small>'+L({id:'/ orang · sesuai jumlah peserta',en:'/ person · varies by group size'})+'</small></div>';}
 function renderTourPkgs(){
   var el=$('tpkGrid'); if(!el) return;
-  if(!el.getAttribute('data-dm')){el.setAttribute('data-dm','1');el.addEventListener('click',function(e){if(e.target.closest('button:not([data-detail]),a'))return;var c=e.target.closest('.gpk2');if(c)tourDetail(c.getAttribute('data-pid'));});}
+  if(!el.getAttribute('data-dm')){el.setAttribute('data-dm','1');el.addEventListener('click',function(e){if(e.target.closest('button:not([data-detail]),a'))return;var c=e.target.closest('.gpk2');if(c)location.href='tour-detail.html?p='+c.getAttribute('data-pid');});}
+  var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICS=[[S+'<path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',{id:'Transport',en:'Transport'}],[S+'<path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg>',{id:'Tiket masuk',en:'Entrance tickets'}],[S+'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>',{id:'Belanja',en:'Shopping'}],[S+'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',{id:'Maks. 12 jam',en:'Up to 12 hours'}]];
   el.innerHTML=TPKGS.map(function(p){
-    var chips=p.pick.map(function(id){var d=destById(id);return '<li>'+d.name+'</li>';}).join('');
-    return '<article class="gpk2'+(p.sig?' feat':'')+'" data-pid="'+p.id+'">'+
+    var names=p.pick.map(function(id){return destById(id).name;});
+    var incl=[L({id:'Pilih 2 dari '+p.pick.length+' destinasi: ',en:'Pick 2 of '+p.pick.length+': '})+names.slice(0,4).join(', ')+(names.length>4?L({id:', dan lainnya',en:' and more'}):''),
+      L({id:'Bonus: city tour, diantar belanja, dan oleh-oleh',en:'Extras: city tour, shopping stops and local treats'}),
+      L({id:'Transport, sopir, BBM, parkir, dan tiket masuk',en:'Transport, driver, fuel, parking and entrance tickets'})];
+    if(p.eat) incl.push(L({id:'Opsional: makan malam dengan pemandangan kota',en:'Optional: dinner with a city view'}));
+    return '<article class="gpk2 feat" data-pid="'+p.id+'">'+
       '<div class="gpk2-ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+L({id:'Paling diminati',en:'Most popular'})+'</span>':'')+'</div>'+
       '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>'+L(p.loc)+'</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
-      '<p class="tpick-h">'+L({id:'Pilih 2 dari '+p.pick.length+' destinasi:',en:'Pick 2 of '+p.pick.length+' destinations:'})+'</p><ul class="tpick">'+chips+'</ul>'+
+      '<ul class="gpk2-ic">'+ICS.map(function(c){return '<li>'+c[0]+'<span>'+L(c[1])+'</span></li>';}).join('')+'</ul>'+
+      '<ul class="gpk2-incl">'+incl.map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>'+
       tPriceTbd()+
       '<button type="button" class="dlink" data-detail>'+L({id:'Lihat detail paket',en:'See package details'})+' ›</button>'+
-      '<div class="gpk2-foot"><button class="btn btn-primary" onclick="tourPick(\'pkg:'+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button><button class="btn btn-out" data-detail>'+L({id:'Detail',en:'Details'})+'</button></div>'+
-      '<div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary" onclick="tourPick(\'pkg:'+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button></div>'+
+      '<div class="gpk2-foot"><button class="btn btn-primary" data-detail>'+L({id:'Pesan paket',en:'Book package'})+'</button><button class="btn btn-out" onclick="tourAsk(\''+p.name+'\')">'+L({id:'Tanya admin',en:'Ask us'})+'</button></div>'+
+      '<div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary" data-detail>'+L({id:'Lihat & Pesan',en:'View & Book'})+'</button></div>'+
       '</div></article>';
   }).join('');
 }
 function renderDestFilters(){var el=$('destFilters');if(!el)return;el.innerHTML=DREG.map(function(r){return '<button class="chip'+(r.id===dRegion?' on':'')+'" onclick="dRegion=\''+r.id+'\';renderDestFilters();renderDests()">'+L(r.label)+'</button>';}).join('');}
 function renderDests(){
   var el=$('destGrid'); if(!el) return;
-  if(!el.getAttribute('data-dm')){el.setAttribute('data-dm','1');el.addEventListener('click',function(e){if(e.target.closest('button:not([data-detail]),a'))return;var c=e.target.closest('.crs');if(c)destDetail(c.id.replace(/^dst-/,''));});}
   var list=dRegion==='all'?DESTS:DESTS.filter(function(d){return d.region===dRegion;});
   el.innerHTML=list.map(function(d){
-    return '<article class="crs" id="dst-'+d.id+'">'+dMedia(d,'crs-media').replace(/<\/div>$/,'<span class="m-only tv-reg">'+dRegionLabel(d.region)+'</span></div>')+
-      '<div class="crs-body"><span class="crs-region">'+dRegionLabel(d.region)+'</span><h3>'+d.name+'</h3>'+
-      '<p class="crs-area">'+PIN+'<span>'+L(d.time)+' '+L({id:'di lokasi',en:'on site'})+'</span></p>'+
-      '<p class="tdesc">'+L(d.desc)+'</p>'+
-      '<ul class="crs-hl tinc-hl"><li>'+L({id:'Transport PP',en:'Return transport'})+'</li><li>'+L({id:'Tiket masuk',en:'Entrance ticket'})+'</li><li>'+L({id:'Sopir & BBM',en:'Driver & fuel'})+'</li></ul>'+
-      '<div class="crs-foot"><button type="button" class="btn btn-primary btn-sm" data-detail>'+L({id:'Lihat detail',en:'View details'})+'</button><button type="button" class="btn btn-out btn-sm" onclick="tourPick(\'dst:'+d.id+'\')">'+L({id:'Pesan',en:'Book'})+'</button></div>'+
-      '<div class="m-only tv-ft"><span>'+L({id:'Termasuk transport & tiket',en:'Transport & ticket included'})+'</span><button type="button" data-detail>'+L({id:'Lihat',en:'View'})+'</button></div>'+
-      '</div></article>';
+    return '<a class="tdc" href="tour-detail.html?d='+d.id+'">'+
+      '<div class="tdc-ph">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="'+d.name+'" loading="lazy">':'<span class="tdc-in">'+d.short+'</span>')+'</div>'+
+      '<div class="tdc-bd"><span class="tdc-loc">'+PIN+dRegionLabel(d.region)+', Bandung</span><h3>'+d.name+'</h3>'+
+      '<p class="tdc-sub">'+L(d.time)+' · '+L({id:'Termasuk transport & tiket',en:'Transport & ticket included'})+'</p>'+
+      '<div class="tdc-pr"><span>'+L({id:'mulai',en:'from'})+' <b>USD –</b></span><small>'+L({id:'Harga sesuai jumlah peserta',en:'Price varies by group size'})+'</small></div></div></a>';
   }).join('');
 }
 function tourDetail(id){
@@ -952,7 +955,91 @@ function tourSubmit(ev){
   M.push('','*'+L({id:'Nama',en:'Name'})+':* '+n.value.trim(),'*WhatsApp:* '+p.value.trim());
   try{window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(M.join('\n')),'_blank','noopener');}catch(e){}
 }
-function renderTourPage(){renderTourPkgs();renderDestFilters();renderDests();fillTour();}
+function renderTourPage(){renderTourPkgs();renderDestFilters();renderDests();fillTour();renderTourDetail();}
+/* ===== TOUR DETAIL PAGE (draft, Viator-style) ===== */
+var TPX={lembang:{gal:['assets/tour/pkg-lembang.jpg','assets/tour/tangkuban.jpg','assets/tour/floating-market.jpg','assets/tour/dusun-bambu.jpg','assets/tour/great-asia-africa.jpg','assets/tour/gedung-sate.jpg','assets/tour/cihampelas.jpg'],
+  hl:{id:['Kawah gunung api Tangkuban Parahu dari bibir kawah','Pilih 2 dari 9 destinasi favorit Lembang','City tour, belanja, dan oleh-oleh tanpa biaya tambahan','Dijemput dan diantar kembali di area Bandung'],en:['Look into the Tangkuban Parahu volcano crater from its rim','Pick 2 of 9 favourite Lembang destinations','City tour, shopping and local treats at no extra cost','Pick-up and drop-off anywhere in Bandung']},
+  bring:{id:['Jaket tipis, udara Lembang sejuk','Sepatu nyaman untuk berjalan','Uang tunai untuk makan dan jajan'],en:['A light jacket, Lembang is cool','Comfortable walking shoes','Cash for meals and snacks']}},
+ city:{gal:['assets/tour/pkg-city.jpg','assets/tour/trans-studio.jpg','assets/tour/udjo.jpg','assets/tour/paskal.jpg','assets/tour/braga.jpg','assets/tour/gedung-sate.jpg','assets/tour/cihampelas.jpg'],
+  hl:{id:['Wahana seru Trans Studio atau Skyward Project','Pertunjukan angklung interaktif di Saung Udjo','Makan malam dengan pemandangan lampu kota (opsional)','City tour, belanja, dan oleh-oleh tanpa biaya tambahan'],en:['Thrill rides at Trans Studio or Skyward Project','Interactive angklung show at Saung Udjo','Dinner with a city-lights view (optional)','City tour, shopping and local treats at no extra cost']},
+  bring:{id:['Pakaian santai dan nyaman','Uang tunai untuk makan dan belanja','Kamera atau ponsel untuk foto'],en:['Comfortable casual clothes','Cash for meals and shopping','A camera or phone for photos']}}};
+var TDS={pax:2,kid:0,sel:[]};
+function tdq(k){var m=new RegExp('[?&]'+k+'=([^&]+)').exec(location.search);return m?decodeURIComponent(m[1]):'';}
+function tdItem(){var p=tdq('p'),d=tdq('d');
+  if(p){var x=TPKGS.filter(function(z){return z.id===p;})[0];if(x)return {kind:'pkg',o:x,x:TPX[x.id]};}
+  if(d){var y=destById(d);if(y)return {kind:'dst',o:y,x:{gal:[y.img?'assets/tour/'+y.img+'.jpg':'' ,'assets/tour/pkg-lembang.jpg'].filter(Boolean),hl:y.hl,bring:{id:['Pakaian dan sepatu nyaman','Uang tunai untuk makan dan jajan'],en:['Comfortable clothes and shoes','Cash for meals and snacks']}}};}
+  return {kind:'pkg',o:TPKGS[0],x:TPX[TPKGS[0].id]};}
+var IC_={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
+ tix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg>',
+ grp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
+var tdGi=0;
+function tdGal(g){var el=$('tdGal');if(!el)return;
+  el.innerHTML='<div class="tdg-thumbs">'+g.map(function(s,i){return '<button type="button" class="tdg-t'+(i===tdGi?' on':'')+'" onclick="tdGo('+i+')"><img src="'+s+'" alt=""></button>';}).join('')+'</div>'+
+   '<div class="tdg-main"><img src="'+g[tdGi]+'" alt=""><button type="button" class="tdg-nav prev" aria-label="Sebelumnya" onclick="tdGo('+((tdGi-1+g.length)%g.length)+')">‹</button><button type="button" class="tdg-nav next" aria-label="Berikutnya" onclick="tdGo('+((tdGi+1)%g.length)+')">›</button><span class="tdg-n">'+(tdGi+1)+' / '+g.length+'</span></div>';}
+function tdGo(i){tdGi=i;tdGal(tdItem().x.gal);}
+function tdTab(t){document.querySelectorAll('.tdp-tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});document.querySelectorAll('.tdp-pane').forEach(function(p){p.hidden=p.getAttribute('data-t')!==t;});}
+function tdToggle(id){var it=tdItem();if(it.kind!=='pkg')return;var i=TDS.sel.indexOf(id);if(i>-1)TDS.sel.splice(i,1);else{if(TDS.sel.length>=2){toast(L({id:'Maksimal 2 destinasi. Hapus salah satu dulu.',en:'Up to 2 destinations. Remove one first.'}));return;}TDS.sel.push(id);}tdBook();}
+function tdStep(k,d){TDS[k]=Math.max(k==='pax'?1:0,Math.min(40,TDS[k]+d));tdBook();}
+function tdBook(){var el=$('tdBook');if(!el)return;var it=tdItem(),o=it.o,isP=it.kind==='pkg';
+  var dv=($('tdDate')||{}).value||'',pu=($('tdPick')||{}).value||'',nm=($('tdName')||{}).value||'',ph=($('tdPhone')||{}).value||'';
+  var tomorrow=new Date(Date.now()+864e5).toISOString().slice(0,10);
+  var h='<div class="tdb-price"><span>'+L({id:'Harga mulai',en:'From'})+'</span><b>USD –</b><small>'+L({id:'per orang · sesuai jumlah peserta',en:'per person · varies by group size'})+'</small></div>'+
+   '<div class="tdb-row"><label class="tdb-f"><span>'+L({id:'Tanggal',en:'Date'})+'</span><input type="date" id="tdDate" min="'+tomorrow+'" value="'+dv+'"></label>'+
+   '<div class="tdb-f"><span>'+L({id:'Peserta',en:'Travellers'})+'</span><div class="tdb-step"><button type="button" onclick="tdStep(\'pax\',-1)" aria-label="-">−</button><b>'+TDS.pax+' '+L({id:'dewasa',en:'adults'})+'</b><button type="button" onclick="tdStep(\'pax\',1)" aria-label="+">+</button></div>'+
+   '<div class="tdb-step sm"><button type="button" onclick="tdStep(\'kid\',-1)" aria-label="-">−</button><b>'+TDS.kid+' '+L({id:'anak',en:'children'})+'</b><button type="button" onclick="tdStep(\'kid\',1)" aria-label="+">+</button></div></div></div>';
+  if(isP){h+='<div class="tdb-f"><span>'+L({id:'Pilih 2 destinasi',en:'Choose 2 destinations'})+' <em>('+TDS.sel.length+'/2)</em></span><div class="tdb-picks">'+o.pick.map(function(id){var d=destById(id),on=TDS.sel.indexOf(id)>-1;return '<button type="button" class="tdb-pk'+(on?' on':'')+'" onclick="tdToggle(\''+id+'\')">'+(on?'✓ ':'')+d.name+'</button>';}).join('')+'</div></div>';}
+  h+='<label class="tdb-f"><span>'+L({id:'Titik jemput di Bandung',en:'Pick-up point in Bandung'})+'</span><input id="tdPick" value="'+pu.replace(/"/g,'&quot;')+'" placeholder="'+L({id:'Nama hotel / stasiun / alamat',en:'Hotel / station / address'})+'"></label>'+
+   '<div class="tdb-row"><label class="tdb-f"><span>'+L({id:'Nama',en:'Name'})+'</span><input id="tdName" value="'+nm.replace(/"/g,'&quot;')+'" autocomplete="name"></label><label class="tdb-f"><span>WhatsApp</span><input id="tdPhone" value="'+ph.replace(/"/g,'&quot;')+'" inputmode="tel" placeholder="+62 / +65 / +60"></label></div>'+
+   '<button type="button" class="btn btn-primary btn-lg tdb-go" onclick="tdOrder()">'+L({id:'Pesan Sekarang',en:'Book Now'})+'</button>'+
+   '<ul class="tdb-ok"><li>'+I.check+'<span>'+L({id:'Pesan sekarang, bayar setelah dikonfirmasi admin',en:'Book now, pay once our team confirms'})+'</span></li><li>'+I.check+'<span>'+L({id:'Konfirmasi ketersediaan via WhatsApp',en:'Availability confirmed on WhatsApp'})+'</span></li></ul>'+
+   '<button type="button" class="tdb-ask" onclick="tourAsk(\''+o.name.replace(/'/g,"\\'")+'\')">'+IC_.wa+L({id:'Tanya dulu via WhatsApp',en:'Ask us first on WhatsApp'})+'</button>';
+  el.innerHTML=h;
+  var bar=$('tdBar');if(bar)bar.innerHTML='<div><small>'+L({id:'Harga mulai',en:'From'})+'</small><b>USD –</b></div><button type="button" class="btn btn-primary" onclick="document.getElementById(\'tdBook\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+L({id:'Pesan',en:'Book'})+'</button>';
+}
+function tdOrder(){var it=tdItem(),o=it.o,d=$('tdDate'),n=$('tdName'),p=$('tdPhone'),okp=p.value.replace(/[^0-9]/g,'').length>=9;
+  if(!d.value){toast(L({id:'Pilih tanggal tur dulu',en:'Please choose a tour date'}));d.focus();return;}
+  if(it.kind==='pkg'&&TDS.sel.length<2){toast(L({id:'Pilih 2 destinasi dulu',en:'Please choose 2 destinations'}));return;}
+  if(!n.value.trim()||!okp){toast(L({id:'Isi nama dan nomor WhatsApp',en:'Please fill in your name and WhatsApp number'}));return;}
+  var M=[L({id:'Halo Cabin Trans, saya ingin memesan:',en:'Hello Cabin Trans, I would like to book:'}),'','*'+o.name+'*',
+   '*'+L({id:'Tanggal',en:'Date'})+':* '+fmtDate(d.value),'*'+L({id:'Peserta',en:'Travellers'})+':* '+TDS.pax+' '+L({id:'dewasa',en:'adults'})+(TDS.kid?', '+TDS.kid+' '+L({id:'anak',en:'children'}):'')];
+  if(it.kind==='pkg')M.push('*'+L({id:'Destinasi',en:'Destinations'})+':* '+TDS.sel.map(function(id){return destById(id).name;}).join(' + '));
+  M.push('*'+L({id:'Titik jemput',en:'Pick-up'})+':* '+($('tdPick').value.trim()||'-'),'','*'+L({id:'Nama',en:'Name'})+':* '+n.value.trim(),'*WhatsApp:* '+p.value.trim());
+  ctTrack('Lead',{content_name:'Tour '+o.name,content_category:'tour'});
+  window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(M.join('\n')),'_blank','noopener');}
+function renderTourDetail(){
+  if(!$('tdp'))return; var it=tdItem(),o=it.o,x=it.x,isP=it.kind==='pkg';
+  document.title=o.name+' · Cabin Trans';
+  $('tdCrumb').innerHTML='<a href="index.html">'+L({id:'Beranda',en:'Home'})+'</a> / <a href="tour.html">Tour</a> / <a href="tour.html#'+(isP?'paket':'destinasi')+'">'+(isP?L({id:'Paket Tour',en:'Tour Packages'}):L({id:'Destinasi Satuan',en:'Single Destinations'}))+'</a> / <span>'+o.name+'</span>';
+  $('tdTitle').textContent=o.name;
+  $('tdMeta').innerHTML='<span>'+IC_.pin+(isP?L(o.loc):dRegionLabel(o.region))+'</span><span class="tdm-b">'+L({id:'Tiket masuk termasuk',en:'Entrance tickets included'})+'</span><span class="tdm-b">'+L({id:'Jemput di hotel',en:'Hotel pick-up'})+'</span>';
+  tdGal(x.gal);
+  var facts=[[IC_.clock,isP?L({id:'Maks. 12 jam',en:'Up to 12 hours'}):L(o.time)+' '+L({id:'di lokasi',en:'on site'})],[IC_.car,L({id:'Jemput & antar di Bandung',en:'Bandung pick-up & drop-off'})],[IC_.tix,L({id:'Tiket masuk termasuk',en:'Entrance tickets included'})],[IC_.grp,L({id:'Satu kendaraan untuk grup Anda',en:'One vehicle for your group'})]];
+  $('tdFacts').innerHTML=facts.map(function(f){return '<li>'+f[0]+'<span>'+f[1]+'</span></li>';}).join('');
+  var picks=isP?o.pick.map(function(id){var d=destById(id);return '<li class="tpk-o" onclick="location.href=\'tour-detail.html?d='+d.id+'\'">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b><small>'+L(d.time)+'</small></span></li>';}).join(''):'';
+  var itin=isP?[[ '08.00',L({id:'Penjemputan',en:'Pick-up'}),L({id:'Dijemput di hotel, stasiun, atau alamat Anda di area Bandung.',en:'Pick-up at your hotel, station or address in Bandung.'})],
+    ['',L({id:'Destinasi pilihan 1',en:'Your destination 1'}),L({id:'Destinasi pertama dari 2 pilihan Anda. Tiket masuk sudah termasuk.',en:'The first of your 2 picks. Entrance ticket included.'})],
+    ['',L({id:'Makan siang',en:'Lunch'}),L({id:'Kami antar ke restoran pilihan Anda (biaya makan sendiri).',en:'We drive you to the restaurant of your choice (meals at your own cost).'})],
+    ['',L({id:'Destinasi pilihan 2',en:'Your destination 2'}),L({id:'Destinasi kedua dari pilihan Anda. Tiket masuk sudah termasuk.',en:'The second of your picks. Entrance ticket included.'})],
+    ['',L({id:'Bonus bila waktu tersedia',en:'Extras if time allows'}),L({id:'City tour (Gedung Sate, Alun-Alun, Braga), belanja di factory outlet atau Cihampelas, dan oleh-oleh.',en:'City tour (Gedung Sate, Alun-Alun, Braga), shopping at factory outlets or Cihampelas, and local treats.'})+(o.eat?' '+L({id:'Opsional makan malam dengan pemandangan kota.',en:'Optional dinner with a city view.'}):'')],
+    ['20.00',L({id:'Diantar kembali',en:'Drop-off'}),L({id:'Diantar ke titik mana pun di area Bandung. Maksimal 12 jam sejak penjemputan.',en:'Dropped anywhere in Bandung. Up to 12 hours from pick-up.'})]]
+   :[['',L({id:'Penjemputan',en:'Pick-up'}),L({id:'Dijemput di hotel, stasiun, atau alamat Anda di area Bandung.',en:'Pick-up at your hotel, station or address in Bandung.'})],['',o.name,L(o.desc)],['',L({id:'Diantar kembali',en:'Drop-off'}),L({id:'Diantar kembali ke titik mana pun di area Bandung.',en:'Dropped back anywhere in Bandung.'})]];
+  var tiers=['1–3','4–6','7–10','11–14'];
+  var b='<div class="tdp-tabs"><button type="button" class="on" data-t="ov" onclick="tdTab(\'ov\')">'+L({id:'Deskripsi',en:'Overview'})+'</button><button type="button" data-t="it" onclick="tdTab(\'it\')">Itinerary</button><button type="button" data-t="pr" onclick="tdTab(\'pr\')">'+L({id:'Harga',en:'Prices'})+'</button><button type="button" data-t="ga" onclick="tdTab(\'ga\')">'+L({id:'Galeri',en:'Gallery'})+'</button></div>'+
+   '<div class="tdp-pane" data-t="ov"><p class="tdp-lead">'+L(o.desc)+'</p><h3>'+L({id:'Sorotan',en:'Highlights'})+'</h3>'+dmList(L(x.hl))+
+   (isP?'<h3>'+L({id:'Pilih 2 dari destinasi berikut',en:'Choose 2 of these destinations'})+'</h3><ul class="tpk-opts">'+picks+'</ul>':'')+
+   (o.eat?'<h3>'+L({id:'Makan dengan pemandangan (opsional)',en:'Dinner with a view (optional)'})+'</h3>'+dmList(o.eat):'')+
+   '<div class="tdp-two"><div><h3>'+L({id:'Sudah termasuk',en:"What's included"})+'</h3>'+dmList(L(TINC))+'</div><div><h3>'+L({id:'Tidak termasuk',en:'Not included'})+'</h3><ul class="dm-list tdx">'+L({id:['Makan dan minum','Belanja pribadi','Tiket destinasi tambahan','Tips sopir (sukarela)'],en:['Meals and drinks','Personal shopping','Extra destination tickets','Driver tips (optional)']}).map(function(s){return '<li><span class="tdx-i">×</span><span>'+s+'</span></li>';}).join('')+'</ul></div></div>'+
+   '<h3>'+L({id:'Yang perlu dibawa',en:'What to bring'})+'</h3>'+dmList(L(x.bring))+
+   '<h3>'+L({id:'Informasi tambahan',en:'Additional info'})+'</h3>'+dmList(L({id:['Konfirmasi dan harga final dikirim admin via WhatsApp','Durasi maksimal 12 jam sejak penjemputan','Urutan kunjungan menyesuaikan waktu dan jarak antar lokasi','Kebijakan pembatalan dan pembayaran disampaikan saat konfirmasi'],en:['Confirmation and final price sent by our team on WhatsApp','Up to 12 hours from pick-up','The order of stops follows time and distance between places','Cancellation and payment terms are shared at confirmation']}))+'</div>'+
+   '<div class="tdp-pane" data-t="it" hidden><p class="tdp-note">'+L({id:'Contoh itinerary. Urutan dan jam menyesuaikan pilihan Anda, bukan jadwal tetap.',en:'Sample itinerary. Order and times follow your choices; it is not a fixed schedule.'})+'</p><ol class="tdp-tl">'+itin.map(function(s){return '<li><span class="tl-t">'+s[0]+'</span><div><b>'+s[1]+'</b><p>'+s[2]+'</p></div></li>';}).join('')+'</ol></div>'+
+   '<div class="tdp-pane" data-t="pr" hidden><p class="tdp-note">'+L({id:'Harga per orang berdasarkan jumlah peserta. Harga sedang disusun.',en:'Per-person price by group size. Pricing is being finalised.'})+'</p><table class="tdp-tbl"><thead><tr><th>'+L({id:'Jumlah peserta',en:'Group size'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+tiers.map(function(t){return '<tr><td>'+t+' '+L({id:'orang',en:'people'})+'</td><td class="tbd">'+L({id:'Menyusul',en:'Coming soon'})+'</td></tr>';}).join('')+'</tbody></table></div>'+
+   '<div class="tdp-pane" data-t="ga" hidden><div class="tdp-galgrid">'+x.gal.map(function(s,i){return '<button type="button" onclick="tdGo('+i+');window.scrollTo({top:0,behavior:\'smooth\'})"><img src="'+s+'" alt="" loading="lazy"></button>';}).join('')+'</div></div>';
+  $('tdBody').innerHTML=b;
+  tdBook();
+}
 (function(){var l='en';try{l=localStorage.getItem('ct-lang')||'en';}catch(e){}setLang(l,true);})();
 if($('qDate')){$('qDate').value=today();$('qDate').min=today();}
 if($('gDate')){$('gDate').min=today();}
