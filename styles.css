@@ -1083,3 +1083,4 @@ html.dm-lock{overflow:hidden}
 @media (max-width:1100px){#destGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:820px){#destGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){#destGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tdc h3{font-size:14.5px}.tdc-sub{font-size:12px}.tdc-bd{padding:10px 12px 12px}.tdc-pr b{font-size:15px}}
+.tdc-rk{position:absolute;top:10px;left:10px;z-index:2;background:#003dc5;color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.02em;box-shadow:0 4px 12px rgba(0,61,197,.3)}
