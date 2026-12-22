@@ -981,7 +981,7 @@ html.dm-lock{overflow:hidden}
 .dm-price .was{font-size:13px;margin-top:2px}
 
 /* ===== tour draft ===== */
-#paket #tpkGrid{grid-template-columns:1fr;gap:24px}
+@media (min-width:641px){#paket #tpkGrid{grid-template-columns:1fr 1fr;gap:24px}#tpkGrid .gpk2-ph{aspect-ratio:16/10}#tpkGrid .gpk2-bd{padding:24px 26px}#tpkGrid .gpk2 h3{font-size:30px}#tpkGrid .gpk2-incl{grid-template-columns:1fr}#tpkGrid .gpk2.tpk{border-color:rgba(0,61,197,.22)}}
 .tpick-h{margin:12px 0 6px;font-size:13px;font-weight:700;color:var(--tx)}
 .tpick{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .tpick li{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}

@@ -885,7 +885,7 @@ function renderTourPkgs(){
       L({id:'Bonus: city tour, diantar belanja, dan oleh-oleh',en:'Extras: city tour, shopping stops and local treats'}),
       L({id:'Transport, sopir, BBM, parkir, dan tiket masuk',en:'Transport, driver, fuel, parking and entrance tickets'})];
     if(p.eat) incl.push(L({id:'Opsional: makan malam dengan pemandangan kota',en:'Optional: dinner with a city view'}));
-    return '<article class="gpk2 feat" data-pid="'+p.id+'">'+
+    return '<article class="gpk2 tpk" data-pid="'+p.id+'">'+
       '<div class="gpk2-ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+L({id:'Paling diminati',en:'Most popular'})+'</span>':'')+'</div>'+
       '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>'+L(p.loc)+'</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
       '<ul class="gpk2-ic">'+ICS.map(function(c){return '<li>'+c[0]+'<span>'+L(c[1])+'</span></li>';}).join('')+'</ul>'+
