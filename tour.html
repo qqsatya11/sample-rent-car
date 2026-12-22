@@ -41,7 +41,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["AutoRental","TravelAgency"],"@id":"https://cabintrans.id/#business","name":"Cabin Trans","legalName":"PT. Cakra Bintang Transindo","url":"https://cabintrans.id/","logo":"https://cabintrans.id/assets/logo.png","image":"https://cabintrans.id/assets/og-cover.jpg","description":"Paket golf dan tee time, tour, serta rental mobil premium dengan chauffeur profesional.","telephone":"+62-811-1002-8375","email":"contact@cabintrans.id","address":{"@type":"PostalAddress","streetAddress":"Jl. Pangkur No. 11, RT 001 RW 09, Kel. Turangga, Kec. Lengkong","addressLocality":"Kota Bandung","addressRegion":"Jawa Barat","postalCode":"40264","addressCountry":"ID"},"geo":{"@type":"GeoCoordinates","latitude":-6.9349692,"longitude":107.6280775},"hasMap":"https://www.google.com/maps?cid=7367283721135948422","sameAs":["https://www.google.com/maps?cid=7367283721135948422"],"areaServed":{"@type":"Country","name":"Indonesia"},"priceRange":"Rp950.000 - Rp5.500.000","currenciesAccepted":"IDR","knowsLanguage":["id","en"],"contactPoint":{"@type":"ContactPoint","contactType":"reservations","telephone":"+62-811-1002-8375","email":"contact@cabintrans.id","availableLanguage":["Indonesian","English"],"url":"https://wa.me/6281110028375"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://cabintrans.id/"},{"@type":"ListItem","position":2,"name":"Tour","item":"https://cabintrans.id/tour"}]},{"@type":"Service","name":"Paket Tour & Perjalanan","serviceType":"Tour","provider":{"@id":"https://cabintrans.id/#business"},"url":"https://cabintrans.id/tour","description":"Paket tour Bandung dan Jawa Barat dengan armada dan chauffeur Cabin Trans: private & family trip, open trip, corporate outing, study tour, MICE, dan fishing trip.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Paket Tour","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Private & Family Trip"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Open Trip"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Corporate Outing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Study Tour"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"MICE"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fishing Trip"}}]}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261217k">
+<link rel="stylesheet" href="styles.css?v=20261222a">
 <script>try{var l=localStorage.getItem('ct-lang');if(l==='en')document.documentElement.lang='en';}catch(e){}</script>
 
 </head>
@@ -88,12 +88,118 @@
 </header>
 
 <main>
-  <section class="soon-page">
-    <div class="wrap soon-in">
-      <span class="kick" data-i18n="soon.kick">Tour · Cabin Trans</span>
-      <h1 data-i18n="soon.h">Coming <span class="hl">Soon</span></h1>
-      <p data-i18n="soon.p">Paket tour Cabin Trans sedang kami siapkan. Sementara itu, lihat paket golf kami atau hubungi tim kami via WhatsApp.</p>
-      <div class="soon-cta"><a class="btn btn-primary btn-lg" href="golf.html" data-i18n="soon.golf">Lihat Paket Golf</a><a class="btn btn-out btn-lg" href="#" onclick="return waGeneral()" data-i18n="nav.contactUs">Hubungi Kami</a></div>
+  <section class="hero tour-hero" id="beranda">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="tt.eyebrow">Tour · Cabin Trans</span>
+        <h1 data-i18n="tt.h1">Bandung, <em>your way</em></h1>
+        <p class="lead" data-i18n="tt.lead">Tur harian dengan transport, sopir, BBM, parkir, dan tiket masuk sudah termasuk.</p>
+        <p class="hero-desc" data-i18n="tt.desc">Pilih paket Lembang atau Kota Bandung, atau pesan satu destinasi saja. Kami jemput di area Bandung dan antar kembali sesuai permintaan.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#paket" onclick="return nav('paket')"><span data-i18n="tt.cta1">Lihat Paket</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-out btn-lg" href="#destinasi" onclick="return nav('destinasi')" data-i18n="tt.cta2">Lihat Destinasi</a>
+        </div>
+        <ul class="hero-trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tt.t1">Tiket masuk termasuk</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tt.t2">Jemput di area Bandung</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tt.t3">Maksimal 12 jam</span></li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src="assets/tour/hero.jpg" alt="Pemandu Cabin Trans bersama keluarga wisatawan di Bandung" width="1122" height="1402">
+        <div class="hero-badge">
+          <b data-i18n="tt.badge">Day<br>Tour</b>
+          <span data-i18n="tt.badgeSub">Pilih tujuan Anda, kami yang antar.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tur">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kick" data-i18n="tx.kick">01 · Tour Experience</span><h2 data-i18n="tx.h2">Satu harga, <span class="hl">semua sudah termasuk</span></h2></div>
+        <p data-i18n="tx.p">Anda cukup memilih tujuan. Kendaraan, sopir, BBM, parkir, dan tiket masuk sudah kami siapkan.</p>
+      </div>
+      <div class="gx-grid">
+        <div class="gx"><span class="gx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5.5A3 3 0 0 1 7.8 5.5h8.4A3 3 0 0 1 19 7.5L21 13v5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-11v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></svg></span><h3 data-i18n="tx.a">Transport &amp; sopir</h3><p data-i18n="tx.ap">Kendaraan, sopir, BBM, dan parkir sudah termasuk, dari penjemputan sampai kembali.</p></div>
+        <div class="gx"><span class="gx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span><h3 data-i18n="tx.b">Tiket masuk</h3><p data-i18n="tx.bp">Tiket masuk tempat wisata yang Anda pilih sudah termasuk dalam harga.</p></div>
+        <div class="gx"><span class="gx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><h3 data-i18n="tx.c">City tour &amp; belanja</h3><p data-i18n="tx.cp">Mampir ke Gedung Sate, Braga, factory outlet, atau toko oleh-oleh, tanpa biaya tambahan.</p></div>
+        <div class="gx"><span class="gx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 data-i18n="tx.d">Maksimal 12 jam</h3><p data-i18n="tx.dp">Satu hari penuh untuk Anda. Setelah selesai, kami antar kembali ke titik mana pun di area Bandung.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="paket">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kick" data-i18n="tp.kick">02 · Paket Tour</span><h2 data-i18n="tp.h2">Pilih 2 destinasi, <span class="hl">sisanya bonus</span></h2></div>
+        <p data-i18n="tp.p">Setiap paket berisi pilihan destinasi. Pilih 2, dan bila waktu masih tersedia, lanjut ke city tour, belanja, dan oleh-oleh.</p>
+      </div>
+      <div class="pk-grid tpk-grid" id="tpkGrid"></div>
+      <div class="tbonus">
+        <h3 data-i18n="tb.h">Bonus di setiap paket <span>(fleksibel, sesuai waktu)</span></h3>
+        <div class="tbonus-grid">
+          <div class="tbonus-c"><img src="assets/tour/gedung-sate.jpg" alt="Gedung Sate Bandung" loading="lazy"><div><b data-i18n="tb.a">City tour gratis</b><p data-i18n="tb.ap">Gedung Sate, Alun-Alun Bandung, Braga, dan spot lain sesuai permintaan.</p></div></div>
+          <div class="tbonus-c"><img src="assets/tour/cihampelas.jpg" alt="Cihampelas Walk Bandung" loading="lazy"><div><b data-i18n="tb.b">Diantar belanja</b><p data-i18n="tb.bp">Factory outlet, Jl. Cihampelas, Jl. Riau, Rumah Mode, PVJ, dan lainnya.</p></div></div>
+          <div class="tbonus-c"><img src="assets/tour/braga.jpg" alt="Jalan Braga Bandung" loading="lazy"><div><b data-i18n="tb.c">Tempat oleh-oleh</b><p data-i18n="tb.cp">Kartika Sari, Brownies Amanda, Bolu Susu Lembang, dan lainnya.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="destinasi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="kick" data-i18n="td.kick">03 · Destinasi Satuan</span><h2 data-i18n="td.h2">Cukup satu tujuan? <span class="hl">Bisa juga</span></h2></div>
+        <p data-i18n="td.p">Pesan satu destinasi saja, sudah termasuk transport pulang-pergi dari area Bandung, sopir, BBM, parkir, dan tiket masuk.</p>
+      </div>
+      <div class="filters" id="destFilters"></div>
+      <div class="crs-grid" id="destGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="pesan-tour">
+    <div class="wrap gbook">
+      <div class="gbook-info">
+        <span class="kick" data-i18n="tf.kick">04 · Pemesanan</span>
+        <h2 data-i18n="tf.h2">Pilih tur Anda, <span class="hl">kami kirim penawarannya</span></h2>
+        <p data-i18n="tf.p">Isi form singkat ini. Admin kami membalas via WhatsApp dengan harga dan ketersediaan untuk tanggal Anda.</p>
+        <ul class="gb-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tf.l1">Transport, sopir, BBM, parkir, tiket masuk</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tf.l2">Jemput di hotel atau stasiun di area Bandung</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tf.l3">Durasi maksimal 12 jam</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tf.l4">Makan tidak termasuk, kami antar ke restoran pilihan</span></li>
+        </ul>
+      </div>
+      <form class="gform panel" id="tForm" onsubmit="tourSubmit(event)" novalidate>
+        <div class="ff"><label for="tPick" data-i18n="tf.pick">Paket atau destinasi</label><select id="tPick"></select></div>
+        <div class="frow">
+          <div class="ff"><label for="tDate" data-i18n="tf.date">Tanggal tur</label><input type="date" id="tDate"></div>
+          <div class="ff"><label for="tPax" data-i18n="tf.pax">Jumlah peserta</label><select id="tPax"><option>1–3</option><option selected>4–6</option><option>7–10</option><option>11–14</option><option>15+</option></select></div>
+        </div>
+        <div class="ff"><label for="tPickup" data-i18n="tf.pickup">Titik jemput</label><input id="tPickup" placeholder="Nama hotel atau stasiun di Bandung" data-i18n-ph="tf.pickupPh"></div>
+        <div class="frow">
+          <div class="ff"><label for="tName" data-i18n="bk.name">Nama lengkap</label><input id="tName" autocomplete="name"></div>
+          <div class="ff"><label for="tPhone" data-i18n="bk.phone">Nomor WhatsApp</label><input id="tPhone" inputmode="tel" autocomplete="tel" placeholder="+62 / +65 / +60"></div>
+        </div>
+        <div class="ff"><label for="tNote" data-i18n="bk.note">Catatan tambahan <span class="hint">(opsional)</span></label><textarea id="tNote" rows="2" placeholder="Contoh: ada anak kecil, ingin mampir ke restoran dengan pemandangan" data-i18n-ph="tf.notePh"></textarea></div>
+        <button class="btn btn-wa btn-lg gsubmit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="gb.submit">Kirim via WhatsApp</span></button>
+        <p class="note" data-i18n="tf.note">Admin akan mengirim harga dan konfirmasi ketersediaan melalui WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap faq-wrap">
+      <div><span class="kick" data-i18n="tq.kick">Pertanyaan Umum</span><h2 data-i18n="tq.h2">Sebelum <span class="hl">berangkat</span></h2></div>
+      <div class="faq">
+        <details><summary data-i18n="tq.q1">Apa saja yang sudah termasuk?</summary><p data-i18n="tq.a1">Kendaraan, sopir, BBM, parkir, dan tiket masuk destinasi yang Anda pilih. Makan dan belanja pribadi tidak termasuk.</p></details>
+        <details><summary data-i18n="tq.q2">Berapa lama durasi tur?</summary><p data-i18n="tq.a2">Maksimal 12 jam sejak penjemputan. Urutan dan jumlah tempat yang dikunjungi menyesuaikan waktu dan jarak antar lokasi.</p></details>
+        <details><summary data-i18n="tq.q3">Di mana titik penjemputan?</summary><p data-i18n="tq.a3">Di hotel, stasiun, atau alamat Anda di area Kota Bandung. Setelah tur selesai, kami antar kembali ke titik mana pun di area Bandung.</p></details>
+        <details><summary data-i18n="tq.q4">Bagaimana dengan makan?</summary><p data-i18n="tq.a4">Makan tidak termasuk dalam harga. Kami antar ke restoran pilihan Anda, termasuk restoran dengan pemandangan kota dan pegunungan.</p></details>
+        <details><summary data-i18n="tq.q5">Bisakah menambah destinasi di luar 2 pilihan?</summary><p data-i18n="tq.a5">Bisa, selama waktunya masih cukup. Tiket masuk destinasi tambahan dibayar terpisah.</p></details>
+      </div>
     </div>
   </section>
 </main>
@@ -126,6 +232,6 @@
   <div class="foot-bot"><div class="wrap">© 2026 Cabin Trans · PT. Cakra Bintang Transindo. <span data-i18n="ft.note">Harga final dikonfirmasi admin.</span></div></div>
 </footer>
 
-<script src="app.js?v=20261217k"></script>
+<script src="app.js?v=20261222a"></script>
 </body>
 </html>

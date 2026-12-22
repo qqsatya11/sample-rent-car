@@ -6,7 +6,13 @@ var LANG = 'id';
 /* ================= TEKS (ID / EN) =================
    EN ditulis ulang per kalimat agar alami, bukan terjemahan kata per kata. */
 var EN = {
-  'soon':'Coming soon','soon.golf2':'Choose a Golf Package','ct.pg':'Tell us your dates, number of golfers and flight schedule. Our team will put together the right golf trip, from airport pickup to your last round.','soon.kick':'Tours · Cabin Trans','soon.h':'Coming <span class="hl">Soon</span>','soon.p':'Cabin Trans tour packages are on their way. In the meantime, see our golf packages or reach our team on WhatsApp.','soon.golf':'View Golf Packages','lps.e1':'01 · Golf','lps.e2':'02 · Tours','lps.e3':'03 · Car Rental','lps.h1':'Your Golf Tour<br>Specialist','lps.h2':'Coming<br>Soon','lps.h3':'Every Detail<br>Attended To','lps.p1':'We handle everything, from your arrival to your return.','lps.p2':'Cabin Trans tour packages are on their way.','lps.p3':'From Alphard to Hiace Premio Luxury, with professional chauffeurs who are punctual and experienced.',
+  'soon':'Coming soon','soon.golf2':'Choose a Golf Package','ct.pg':'Tell us your dates, number of golfers and flight schedule. Our team will put together the right golf trip, from airport pickup to your last round.','soon.kick':'Tours · Cabin Trans','soon.h':'Coming <span class="hl">Soon</span>','soon.p':'Cabin Trans tour packages are on their way. In the meantime, see our golf packages or reach our team on WhatsApp.','soon.golf':'View Golf Packages','tt.eyebrow':'Tours · Cabin Trans','tt.h1':'Bandung, <em>your way</em>','tt.lead':'Day tours with transport, driver, fuel, parking and entrance tickets included.','tt.desc':'Choose a Lembang or Bandung City package, or book a single destination. We pick you up anywhere in Bandung and drop you back wherever you like.','tt.cta1':'View Packages','tt.cta2':'View Destinations','tt.t1':'Entrance tickets included','tt.t2':'Pick-up within Bandung','tt.t3':'Up to 12 hours','tt.badge':'Day<br>Tour','tt.badgeSub':'You choose where, we drive you there.',
+  'tx.kick':'01 · Tour Experience','tx.h2':'One price, <span class="hl">everything included</span>','tx.p':'All you do is pick where to go. The vehicle, driver, fuel, parking and entrance tickets are taken care of.','tx.a':'Transport &amp; driver','tx.ap':'Vehicle, driver, fuel and parking included, from pick-up until you are back.','tx.b':'Entrance tickets','tx.bp':'Entrance tickets to the places you choose are included in the price.','tx.c':'City tour &amp; shopping','tx.cp':'Stop by Gedung Sate, Braga, factory outlets or local treat shops at no extra cost.','tx.d':'Up to 12 hours','tx.dp':'A full day for you. When you are done, we drop you anywhere in Bandung.',
+  'tp.kick':'02 · Tour Packages','tp.h2':'Pick 2 destinations, <span class="hl">the rest is a bonus</span>','tp.p':'Each package comes with a list of destinations. Pick 2, and if there is time left, carry on with a city tour, shopping and local treats.','tb.h':'Extras in every package <span>(flexible, time permitting)</span>','tb.a':'Free city tour','tb.ap':'Gedung Sate, Alun-Alun Bandung, Braga and other spots on request.','tb.b':'Shopping stops','tb.bp':'Factory outlets, Jl. Cihampelas, Jl. Riau, Rumah Mode, PVJ and more.','tb.c':'Local treats','tb.cp':'Kartika Sari, Brownies Amanda, Bolu Susu Lembang and more.',
+  'td.kick':'03 · Single Destinations','td.h2':'Just one place? <span class="hl">That works too</span>','td.p':'Book a single destination with return transport from Bandung, driver, fuel, parking and entrance ticket included.',
+  'tf.kick':'04 · Booking','tf.h2':'Choose your tour, <span class="hl">we send the quote</span>','tf.p':'Fill in this short form. Our team replies on WhatsApp with the price and availability for your date.','tf.l1':'Transport, driver, fuel, parking, entrance tickets','tf.l2':'Pick-up at your hotel or station in Bandung','tf.l3':'Up to 12 hours','tf.l4':'Meals not included, we drive you to the restaurant of your choice','tf.pick':'Package or destination','tf.date':'Tour date','tf.pax':'Number of travellers','tf.pickup':'Pick-up point','tf.pickupPh':'Hotel or station name in Bandung','tf.notePh':'e.g. travelling with young kids, would like a restaurant with a view','tf.note':'Our team will send the price and confirm availability on WhatsApp.',
+  'tq.kick':'FAQ','tq.h2':'Before <span class="hl">you go</span>','tq.q1':'What is included?','tq.a1':'Vehicle, driver, fuel, parking and entrance tickets to the destinations you choose. Meals and personal shopping are not included.','tq.q2':'How long is the tour?','tq.a2':'Up to 12 hours from pick-up. The order and number of stops depend on time and distance between places.','tq.q3':'Where do you pick us up?','tq.a3':'At your hotel, station or address within Bandung City. When the tour ends, we drop you anywhere in Bandung.','tq.q4':'What about meals?','tq.a4':'Meals are not included. We drive you to the restaurant of your choice, including restaurants with city and mountain views.','tq.q5':'Can we add more than 2 destinations?','tq.a5':'Yes, as long as there is time. Entrance to extra destinations is paid separately.',
+  'lps.e1':'01 · Golf','lps.e2':'02 · Tours','lps.e3':'03 · Car Rental','lps.h1':'Your Golf Tour<br>Specialist','lps.h2':'Coming<br>Soon','lps.h3':'Every Detail<br>Attended To','lps.p1':'We handle everything, from your arrival to your return.','lps.p2':'Cabin Trans tour packages are on their way.','lps.p3':'From Alphard to Hiace Premio Luxury, with professional chauffeurs who are punctual and experienced.',
   'nav.home':'Home','nav.tour':'Tours','nav.tourFull':'Tours &amp; Travel','nav.about':'About','nav.services':'Services','nav.fleet':'Fleet','nav.why':'Why Us','nav.contact':'Contact',
   'nav.book':'Book Now','nav.bookOnline':'Book Online',
   'hero.desc':'Luxury car rental and city tours, delivered with precise, professional, premium service. For VIP guests, executives, business travel, and city sightseeing.',
@@ -632,8 +638,8 @@ var PAGE_META = {
            en:['Cabin Trans · Indonesia Golf Packages with Premium Transport','Cabin Trans (PT. Cakra Bintang Transindo) offers Bogor and Bandung golf packages with green fees, hotel and premium transport, handled from arrival to return.']},
   golf:{id:['Paket Golf Bogor & Bandung, Transport Premium | Cabin Trans','Paket golf Bogor Swing, Bogor Classic, dan Bandung Heritage dengan green fee, hotel, dan transport premium. Lapangan pilihan di Jakarta, Bogor, Bandung, dan Johor.'],
         en:['Bogor & Bandung Golf Packages with Premium Transport · Cabin Trans','Bogor Swing, Bogor Classic and Bandung Heritage golf packages with green fees, hotel and premium transport. Selected courses in Jakarta, Bogor, Bandung and Johor.']},
-  tour:{id:['Paket Tour Segera Hadir | Cabin Trans','Paket tour Cabin Trans sedang kami siapkan. Sementara itu, lihat paket golf kami.'],
-        en:['Tours Coming Soon · Cabin Trans','Cabin Trans tour packages are on their way. In the meantime, see our golf packages.']}
+  tour:{id:['Day Tour Bandung & Lembang | Cabin Trans','Tur harian Lembang dan Kota Bandung dengan transport, sopir, BBM, parkir, dan tiket masuk sudah termasuk.'],
+        en:['Bandung & Lembang Day Tours · Cabin Trans','Lembang and Bandung City day tours with transport, driver, fuel, parking and entrance tickets included.']}
 };
 function applyStatic(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -657,7 +663,7 @@ function setLang(l, silent){
   document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-lang')===LANG);});
   applyStatic();
   if($('svcGrid')) renderServices();
-  renderTours(); renderCrFilters(); renderCourses(); renderPackages(); fillGolf(); renderLanding();
+  renderTours(); renderCrFilters(); renderCourses(); renderPackages(); fillGolf(); renderLanding(); renderTourPage();
   if($('cars')){ renderFilters(); renderCars(); }
   if($('qSvc')) fillSelects();
   if($('chooseCars')) renderChoose();
@@ -812,6 +818,141 @@ function fb(txt,done){var ta=document.createElement('textarea');ta.value=txt;doc
 var toastEl;function toast(msg){if(!toastEl){toastEl=document.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');document.body.appendChild(toastEl);}toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastEl._t);toastEl._t=setTimeout(function(){toastEl.classList.remove('show');},2600);}
 
 /* ================= INIT ================= */
+/* ===== TOUR (draft) ===== */
+var DREG=[{id:'all',label:{id:'Semua',en:'All'}},{id:'lembang',label:{id:'Lembang',en:'Lembang'}},{id:'ciater',label:{id:'Ciater, Subang',en:'Ciater, Subang'}},{id:'kota',label:{id:'Kota Bandung',en:'Bandung City'}}];
+var DESTS=[
+ {id:'tangkuban',name:'Tangkuban Parahu',short:'TP',region:'lembang',img:'tangkuban',time:{id:'± 2 jam',en:'About 2 hours'},
+  desc:{id:'Gunung api aktif dengan Kawah Ratu yang bisa dilihat langsung dari bibir kawah. Udara pegunungan yang sejuk, paling cerah dikunjungi pagi hari sebelum kabut turun.',en:'An active volcano where you can look straight into the Ratu Crater from its rim. Cool mountain air, clearest in the morning before the afternoon fog rolls in.'},
+  hl:{id:['Kawah Ratu','Udara sejuk','Terbaik pagi hari'],en:['Ratu Crater','Cool air','Best in the morning']}},
+ {id:'farmhouse',name:'Farmhouse Lembang',short:'FH',region:'lembang',time:{id:'± 2 jam',en:'About 2 hours'},
+  desc:{id:'Taman wisata bergaya pedesaan Eropa, lengkap dengan rumah hobbit dan peternakan kecil. Tiket masuk bisa ditukar segelas susu segar.',en:'A European countryside-style park with a hobbit house and a small farm. Your entrance ticket can be exchanged for a glass of fresh milk.'},
+  hl:{id:['Rumah hobbit','Susu segar','Ramah anak'],en:['Hobbit house','Fresh milk','Kid-friendly']}},
+ {id:'floating-market',name:'Floating Market Lembang',short:'FM',region:'lembang',img:'floating-market',time:{id:'± 2 jam',en:'About 2 hours'},
+  desc:{id:'Jajanan khas Nusantara dijual dari perahu di tepi danau, dikelilingi taman dan wahana keluarga. Cocok untuk makan ringan sambil santai.',en:'Indonesian street food sold from boats along a lakeside, surrounded by gardens and family rides. Perfect for a light bite and a slow afternoon.'},
+  hl:{id:['Kuliner di atas perahu','Taman danau','Wahana keluarga'],en:['Food on boats','Lakeside gardens','Family rides']}},
+ {id:'castello',name:"D'Castello Ciater",short:'DC',region:'ciater',time:{id:'± 2 jam',en:'About 2 hours'},
+  desc:{id:'Taman wisata bernuansa kastil Eropa di kawasan sejuk Ciater, Subang. Banyak spot foto dan area bermain keluarga.',en:'A European castle-themed park in the cool highlands of Ciater, Subang, with plenty of photo spots and family areas.'},
+  hl:{id:['Nuansa kastil Eropa','Spot foto','Udara sejuk'],en:['Castle theme','Photo spots','Cool air']}},
+ {id:'ranch',name:'The Ranch',short:'TR',region:'lembang',time:{id:'± 1,5 jam',en:'About 1.5 hours'},
+  desc:{id:'Wisata bertema koboi di Lembang. Anak-anak bisa berkuda, memberi makan hewan, dan berfoto dengan kostum koboi.',en:'A cowboy-themed park in Lembang where kids can ride horses, feed animals and dress up as cowboys.'},
+  hl:{id:['Berkuda','Kostum koboi','Ramah anak'],en:['Horse riding','Cowboy outfits','Kid-friendly']}},
+ {id:'dusun-bambu',name:'Dusun Bambu',short:'DB',region:'lembang',img:'dusun-bambu',time:{id:'± 2–3 jam',en:'About 2 to 3 hours'},
+  desc:{id:'Kawasan wisata keluarga di kaki pegunungan dengan danau, taman bunga, dan restoran saung bambu. Tempat yang tenang untuk bersantai.',en:'A family retreat at the foot of the mountains, with a lake, flower gardens and bamboo hut restaurants. A calm place to unwind.'},
+  hl:{id:['Danau & taman bunga','Restoran saung','Suasana tenang'],en:['Lake & flower gardens','Bamboo hut dining','Calm setting']}},
+ {id:'lodge-maribaya',name:'The Lodge Maribaya',short:'LM',region:'lembang',time:{id:'± 2 jam',en:'About 2 hours'},
+  desc:{id:'Diapit hutan pinus, The Lodge Maribaya terkenal dengan spot foto di ketinggian dan kafe dengan pemandangan lembah.',en:'Set among pine forests, The Lodge Maribaya is known for its high-up photo spots and cafés overlooking the valley.'},
+  hl:{id:['Hutan pinus','Spot foto ketinggian','Kafe pemandangan'],en:['Pine forest','High-up photo spots','View café']}},
+ {id:'great-asia-africa',name:'The Great Asia Africa',short:'GA',region:'lembang',img:'great-asia-africa',time:{id:'± 2 jam',en:'About 2 hours'},
+  desc:{id:'Miniatur arsitektur dan budaya berbagai negara Asia dan Afrika dalam satu kawasan, dari Asia Timur, India, sampai Timur Tengah.',en:'Miniature architecture and culture from across Asia and Africa in one park, from East Asia and India to the Middle East.'},
+  hl:{id:['Keliling Asia & Afrika','Sewa kostum','Spot foto'],en:['Asia & Africa in a day','Costume rental','Photo spots']}},
+ {id:'autopia',name:'Autopia Museum & Park',short:'AU',region:'lembang',time:{id:'± 1,5 jam',en:'About 1.5 hours'},
+  desc:{id:'Museum dan taman bertema otomotif. (Detail lokasi dan koleksi masih perlu dicek tim.)',en:'An automotive-themed museum and park. (Location and collection details still to be confirmed.)'},
+  hl:{id:['Tema otomotif','Edukasi anak','Spot foto'],en:['Automotive theme','Kids learning','Photo spots']}},
+ {id:'trans-studio',name:'Trans Studio Bandung',short:'TS',region:'kota',img:'trans-studio',time:{id:'± 4–5 jam',en:'About 4 to 5 hours'},
+  desc:{id:'Taman hiburan indoor di Trans Studio Mall dengan 20 wahana di 3 zona. Tetap seru meski hujan.',en:'An indoor theme park inside Trans Studio Mall, with 20 rides across 3 zones. Fun whatever the weather.'},
+  hl:{id:['20 wahana','Indoor, aman saat hujan','Satu kawasan dengan mall'],en:['20 rides','Indoor, rain-proof','Next to the mall']}},
+ {id:'udjo',name:'Saung Angklung Udjo',short:'SU',region:'kota',img:'udjo',time:{id:'± 2 jam',en:'About 2 hours'},
+  desc:{id:'Pertunjukan angklung dan budaya Sunda yang interaktif. Penonton ikut memainkan angklung di akhir pertunjukan.',en:'An interactive show of angklung music and Sundanese culture, where the audience plays along at the end.'},
+  hl:{id:['Pertunjukan interaktif','Budaya Sunda','Cocok semua usia'],en:['Interactive show','Sundanese culture','For all ages']}},
+ {id:'skyward',name:'Skyward Project · 23 Paskal',short:'SP',region:'kota',img:'paskal',time:{id:'± 2–3 jam',en:'About 2 to 3 hours'},
+  desc:{id:'Theme park di rooftop mall 23 Paskal dengan konsep stasiun kereta lama Bandung. Wahana edukatif dan seru untuk keluarga.',en:'A rooftop theme park at 23 Paskal mall, themed around Bandung’s old railway station, with fun and educational rides for families.'},
+  hl:{id:['Theme park rooftop','Konsep stasiun lama','Satu kawasan dengan mall'],en:['Rooftop theme park','Old-station theme','Inside the mall']}}
+];
+var TPKGS=[
+ {id:'lembang',sig:true,name:'Lembang Highlands Tour',img:'assets/tour/pkg-lembang.jpg',dur:{id:'1 hari · maks. 12 jam',en:'1 day · up to 12 hours'},loc:{id:'Lembang · Bandung Utara',en:'Lembang · North Bandung'},
+  desc:{id:'Udara pegunungan, kawah gunung api, dan taman wisata keluarga di Lembang. Pilih 2 destinasi, lalu lanjut city tour dan belanja bila waktu masih ada.',en:'Mountain air, a volcano crater and family parks in Lembang. Pick 2 destinations, then carry on with a city tour and shopping if time allows.'},
+  pick:['tangkuban','farmhouse','floating-market','castello','ranch','dusun-bambu','lodge-maribaya','great-asia-africa','autopia']},
+ {id:'city',name:'Bandung City Tour',img:'assets/tour/pkg-city.jpg',dur:{id:'1 hari · maks. 12 jam',en:'1 day · up to 12 hours'},loc:{id:'Kota Bandung',en:'Bandung City'},
+  desc:{id:'Wahana hiburan, budaya Sunda, dan makan dengan pemandangan kota. Pilih 2 destinasi, lalu lanjut city tour, belanja, dan oleh-oleh.',en:'Theme parks, Sundanese culture and dinner with a city view. Pick 2 destinations, then carry on with a city tour, shopping and local treats.'},
+  pick:['trans-studio','udjo','skyward'],
+  eat:['Skyline Best View Resto (Dago Pakar)','Imago Hills','The Valley Bistro Café','Lawangwangi Creative Space','Karbon, rooftop Hotel Indigo Dago Pakar','Cocorico Café & Resto']}
+];
+var dRegion='all';
+function destById(id){return DESTS.filter(function(d){return d.id===id;})[0];}
+function dMedia(d,cls){return '<div class="'+cls+'"><div class="crs-ph" aria-hidden="true"><span>'+d.short+'</span></div>'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="'+d.name+'" loading="lazy" onerror="this.remove()">':'')+'</div>';}
+function dRegionLabel(id){var r=DREG.filter(function(x){return x.id===id;})[0];return r?L(r.label):'';}
+var TINC={id:['Kendaraan, sopir, BBM, dan parkir','Tiket masuk destinasi pilihan','Jemput dan antar di area Bandung'],en:['Vehicle, driver, fuel and parking','Entrance tickets to your chosen destinations','Pick-up and drop-off within Bandung']};
+var TEXC={id:'Makan, belanja pribadi, tiket destinasi tambahan di luar pilihan, dan tips.',en:'Meals, personal shopping, entrance to extra destinations beyond your picks, and tips.'};
+function tPriceTbd(){return '<div class="gpk2-price q"><b>'+L({id:'Harga menyusul',en:'Price coming soon'})+'</b><small>'+L({id:'Minta penawaran via WhatsApp',en:'Ask for a quote on WhatsApp'})+'</small></div>';}
+function renderTourPkgs(){
+  var el=$('tpkGrid'); if(!el) return;
+  if(!el.getAttribute('data-dm')){el.setAttribute('data-dm','1');el.addEventListener('click',function(e){if(e.target.closest('button:not([data-detail]),a'))return;var c=e.target.closest('.gpk2');if(c)tourDetail(c.getAttribute('data-pid'));});}
+  el.innerHTML=TPKGS.map(function(p){
+    var chips=p.pick.map(function(id){var d=destById(id);return '<li>'+d.name+'</li>';}).join('');
+    return '<article class="gpk2'+(p.sig?' feat':'')+'" data-pid="'+p.id+'">'+
+      '<div class="gpk2-ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+L({id:'Paling diminati',en:'Most popular'})+'</span>':'')+'</div>'+
+      '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>'+L(p.loc)+'</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
+      '<p class="tpick-h">'+L({id:'Pilih 2 dari '+p.pick.length+' destinasi:',en:'Pick 2 of '+p.pick.length+' destinations:'})+'</p><ul class="tpick">'+chips+'</ul>'+
+      tPriceTbd()+
+      '<button type="button" class="dlink" data-detail>'+L({id:'Lihat detail paket',en:'See package details'})+' ›</button>'+
+      '<div class="gpk2-foot"><button class="btn btn-primary" onclick="tourPick(\'pkg:'+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button><button class="btn btn-out" data-detail>'+L({id:'Detail',en:'Details'})+'</button></div>'+
+      '<div class="m-only tv-ft tv-ft-q"><button type="button" class="btn btn-primary" onclick="tourPick(\'pkg:'+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button></div>'+
+      '</div></article>';
+  }).join('');
+}
+function renderDestFilters(){var el=$('destFilters');if(!el)return;el.innerHTML=DREG.map(function(r){return '<button class="chip'+(r.id===dRegion?' on':'')+'" onclick="dRegion=\''+r.id+'\';renderDestFilters();renderDests()">'+L(r.label)+'</button>';}).join('');}
+function renderDests(){
+  var el=$('destGrid'); if(!el) return;
+  if(!el.getAttribute('data-dm')){el.setAttribute('data-dm','1');el.addEventListener('click',function(e){if(e.target.closest('button:not([data-detail]),a'))return;var c=e.target.closest('.crs');if(c)destDetail(c.id.replace(/^dst-/,''));});}
+  var list=dRegion==='all'?DESTS:DESTS.filter(function(d){return d.region===dRegion;});
+  el.innerHTML=list.map(function(d){
+    return '<article class="crs" id="dst-'+d.id+'">'+dMedia(d,'crs-media').replace(/<\/div>$/,'<span class="m-only tv-reg">'+dRegionLabel(d.region)+'</span></div>')+
+      '<div class="crs-body"><span class="crs-region">'+dRegionLabel(d.region)+'</span><h3>'+d.name+'</h3>'+
+      '<p class="crs-area">'+PIN+'<span>'+L(d.time)+' '+L({id:'di lokasi',en:'on site'})+'</span></p>'+
+      '<p class="tdesc">'+L(d.desc)+'</p>'+
+      '<ul class="crs-hl tinc-hl"><li>'+L({id:'Transport PP',en:'Return transport'})+'</li><li>'+L({id:'Tiket masuk',en:'Entrance ticket'})+'</li><li>'+L({id:'Sopir & BBM',en:'Driver & fuel'})+'</li></ul>'+
+      '<div class="crs-foot"><button type="button" class="btn btn-primary btn-sm" data-detail>'+L({id:'Lihat detail',en:'View details'})+'</button><button type="button" class="btn btn-out btn-sm" onclick="tourPick(\'dst:'+d.id+'\')">'+L({id:'Pesan',en:'Book'})+'</button></div>'+
+      '<div class="m-only tv-ft"><span>'+L({id:'Termasuk transport & tiket',en:'Transport & ticket included'})+'</span><button type="button" data-detail>'+L({id:'Lihat',en:'View'})+'</button></div>'+
+      '</div></article>';
+  }).join('');
+}
+function tourDetail(id){
+  var p=TPKGS.filter(function(x){return x.id===id;})[0]; if(!p) return;
+  var picks=p.pick.map(function(k){var d=destById(k);return '<li class="tpk-o" onclick="dmClose();destDetail(\''+d.id+'\')">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b><small>'+L(d.time)+'</small></span></li>';}).join('');
+  var h='<div class="dm-hero"><img src="'+p.img+'" alt="'+p.name+'"><span class="gpk2-dur">'+L(p.dur)+'</span></div>'+
+   '<div class="dm-in"><span class="dm-kick">'+L(p.loc)+'</span><h3>'+p.name+'</h3><p class="dm-lead">'+L(p.desc)+'</p>'+
+   '<div class="dm-price q"><b>'+L({id:'Harga menyusul',en:'Price coming soon'})+'</b><p>'+L({id:'Harga per orang akan diumumkan. Minta penawaran untuk tanggal dan jumlah peserta Anda.',en:'Per-person pricing will be announced. Ask for a quote for your dates and group size.'})+'</p></div>'+
+   '<h4>'+L({id:'1. Pilih 2 destinasi',en:'1. Pick 2 destinations'})+'</h4><ul class="tpk-opts">'+picks+'</ul>'+
+   '<h4>'+L({id:'2. Bonus bila waktu masih tersedia',en:'2. Extras if time allows'})+'</h4>'+dmList(L({id:['City tour gratis: Gedung Sate, Alun-Alun Bandung, Braga, sesuai permintaan','Diantar belanja: factory outlet, Jl. Cihampelas, Jl. Riau, Rumah Mode, PVJ','Tempat oleh-oleh: Kartika Sari, Brownies Amanda, Bolu Susu Lembang'],en:['Free city tour: Gedung Sate, Alun-Alun Bandung, Braga, on request','Shopping stops: factory outlets, Jl. Cihampelas, Jl. Riau, Rumah Mode, PVJ','Local treats: Kartika Sari, Brownies Amanda, Bolu Susu Lembang']}))+
+   (p.eat?'<h4>'+L({id:'3. Makan dengan pemandangan (opsional)',en:'3. Dinner with a view (optional)'})+'</h4><p class="dm-sub">'+L({id:'Kami antar ke restoran pilihan Anda. Biaya makan tidak termasuk.',en:'We drive you to the restaurant of your choice. Meals are not included.'})+'</p>'+dmList(p.eat):'')+
+   '<h4>'+L({id:'Sudah termasuk',en:'Included'})+'</h4>'+dmList(L(TINC))+
+   '<div class="dm-two"><div><h4>'+L({id:'Tidak termasuk',en:'Not included'})+'</h4><p>'+L(TEXC)+'</p></div><div><h4>'+L({id:'Durasi',en:'Duration'})+'</h4><p>'+L({id:'Maksimal 12 jam sejak penjemputan. Setelah tur selesai, Anda diantar kembali ke area Bandung sesuai permintaan.',en:'Up to 12 hours from pick-up. When the tour ends, we drop you anywhere in Bandung you like.'})+'</p></div></div>'+
+   '<p class="dm-note">'+L({id:'Urutan kunjungan menyesuaikan waktu dan jarak antar lokasi, karena waktu tugas sopir maksimal 12 jam per hari.',en:'The order of stops follows time and distance between places, as our driver’s working day is limited to 12 hours.'})+'</p>'+
+   '<div class="dm-cta"><button type="button" class="btn btn-primary" onclick="dmClose();tourPick(\'pkg:'+p.id+'\')">'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</button><button type="button" class="btn btn-out" onclick="tourAsk(\''+p.name+'\')">'+L({id:'Tanya via WhatsApp',en:'Ask on WhatsApp'})+'</button></div></div>';
+  dmOpen(h,p.name);
+}
+function destDetail(id){
+  var d=destById(id); if(!d) return;
+  var pk=TPKGS.filter(function(p){return p.pick.indexOf(id)>-1;})[0];
+  var h='<div class="dm-hero crs-ph-bg"><span class="dm-ph">'+d.short+'</span>'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="'+d.name+'" onerror="this.remove()">':'')+'<span class="gpk2-dur">'+dRegionLabel(d.region)+'</span></div>'+
+   '<div class="dm-in"><span class="dm-kick">'+L({id:'Destinasi satuan',en:'Single destination'})+' · '+L(d.time)+'</span><h3>'+d.name+'</h3><p class="dm-lead">'+L(d.desc)+'</p>'+
+   '<h4>'+L({id:'Sorotan',en:'Highlights'})+'</h4>'+dmList(L(d.hl))+
+   '<div class="dm-price q"><b>'+L({id:'Harga menyusul',en:'Price coming soon'})+'</b><p>'+L({id:'Sudah termasuk transport pulang-pergi dari area Bandung dan tiket masuk.',en:'Includes return transport from Bandung and the entrance ticket.'})+'</p></div>'+
+   '<h4>'+L({id:'Sudah termasuk',en:'Included'})+'</h4>'+dmList(L({id:['Kendaraan, sopir, BBM, dan parkir','Tiket masuk '+d.name,'Jemput dan antar di area Bandung'],en:['Vehicle, driver, fuel and parking','Entrance ticket to '+d.name,'Pick-up and drop-off within Bandung']}))+
+   (pk?'<p class="dm-note">'+L({id:'Ingin 2 destinasi sekaligus? Destinasi ini juga ada di paket ',en:'Want 2 destinations in one day? This place is also part of the '})+'<a href="#paket" onclick="dmClose();tourDetail(\''+pk.id+'\');return false">'+pk.name+'</a>.</p>':'')+
+   '<div class="dm-cta"><button type="button" class="btn btn-primary" onclick="dmClose();tourPick(\'dst:'+d.id+'\')">'+L({id:'Pesan destinasi ini',en:'Book this destination'})+'</button><button type="button" class="btn btn-out" onclick="tourAsk(\''+d.name.replace(/'/g,"\\'")+'\')">'+L({id:'Tanya via WhatsApp',en:'Ask on WhatsApp'})+'</button></div></div>';
+  dmOpen(h,d.name);
+}
+function fillTour(){
+  var s=$('tPick'); if(!s) return; var v=s.value;
+  s.innerHTML='<optgroup label="'+L({id:'Paket tour',en:'Tour packages'})+'">'+TPKGS.map(function(p){return opt('pkg:'+p.id,p.name,v==='pkg:'+p.id);}).join('')+'</optgroup>'+
+   '<optgroup label="'+L({id:'Destinasi satuan',en:'Single destinations'})+'">'+DESTS.map(function(d){return opt('dst:'+d.id,d.name,v==='dst:'+d.id);}).join('')+'</optgroup>';
+}
+function tourPick(v){var s=$('tPick');if(!s)return;s.value=v;nav('pesan-tour');}
+function tourAsk(name){window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(L({id:'Halo Cabin Trans, saya ingin tanya tentang tur ',en:'Hello Cabin Trans, I would like to ask about the tour '})+name+'.'),'_blank','noopener');return false;}
+function tourSubmit(ev){
+  ev.preventDefault();
+  var d=$('tDate'),n=$('tName'),p=$('tPhone'),okp=p.value.replace(/[^0-9]/g,'').length>=9;
+  d.parentNode.classList.toggle('err',!d.value);n.parentNode.classList.toggle('err',!n.value.trim());p.parentNode.classList.toggle('err',!okp);
+  if(!d.value||!n.value.trim()||!okp){toast(L({id:'Lengkapi tanggal, nama, dan nomor WhatsApp',en:'Please fill in the date, name and WhatsApp number'}));return;}
+  var M=[L({id:'Halo Cabin Trans, saya ingin memesan tur:',en:'Hello Cabin Trans, I would like to book a tour:'}),'',
+   '*'+L({id:'Pilihan',en:'Choice'})+':* '+selText('tPick'),'*'+L({id:'Tanggal',en:'Date'})+':* '+fmtDate(d.value),'*'+L({id:'Peserta',en:'Travellers'})+':* '+selText('tPax'),
+   '*'+L({id:'Titik jemput',en:'Pick-up'})+':* '+($('tPickup').value.trim()||'-')];
+  var note=$('tNote').value.trim(); if(note) M.push('*'+L({id:'Catatan',en:'Note'})+':* '+note);
+  M.push('','*'+L({id:'Nama',en:'Name'})+':* '+n.value.trim(),'*WhatsApp:* '+p.value.trim());
+  try{window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(M.join('\n')),'_blank','noopener');}catch(e){}
+}
+function renderTourPage(){renderTourPkgs();renderDestFilters();renderDests();fillTour();}
 (function(){var l='en';try{l=localStorage.getItem('ct-lang')||'en';}catch(e){}setLang(l,true);})();
 if($('qDate')){$('qDate').value=today();$('qDate').min=today();}
 if($('gDate')){$('gDate').min=today();}
