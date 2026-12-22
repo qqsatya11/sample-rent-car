@@ -858,6 +858,8 @@ var DESTS=[
   desc:{id:'Theme park di rooftop mall 23 Paskal dengan konsep stasiun kereta lama Bandung. Wahana edukatif dan seru untuk keluarga.',en:'A rooftop theme park at 23 Paskal mall, themed around Bandung’s old railway station, with fun and educational rides for families.'},
   hl:{id:['Theme park rooftop','Konsep stasiun lama','Satu kawasan dengan mall'],en:['Rooftop theme park','Old-station theme','Inside the mall']}}
 ];
+var DGAL={"castello": 5, "dusun-bambu": 7, "farmhouse": 6, "floating-market": 7, "great-asia-africa": 7, "lodge-maribaya": 5, "ranch": 7, "skyward": 7, "tangkuban": 7, "trans-studio": 7, "udjo": 7};
+DESTS.forEach(function(d){var n=DGAL[d.id]||0,g=[];if(d.img)g.push('assets/tour/'+d.img+'.jpg');for(var i=1;i<=n;i++)g.push('assets/tour/d/'+d.id+'/'+i+'.jpg');d.gal=g;if(!d.img&&n)d.img='d/'+d.id+'/1';});
 var TPKGS=[
  {id:'lembang',sig:true,name:'Lembang Highlands Tour',img:'assets/tour/pkg-lembang.jpg',dur:{id:'1 hari · maks. 12 jam',en:'1 day · up to 12 hours'},loc:{id:'Lembang · Bandung Utara',en:'Lembang · North Bandung'},
   desc:{id:'Udara pegunungan, kawah gunung api, dan taman wisata keluarga di Lembang. Pilih 2 destinasi, lalu lanjut city tour dan belanja bila waktu masih ada.',en:'Mountain air, a volcano crater and family parks in Lembang. Pick 2 destinations, then carry on with a city tour and shopping if time allows.'},
@@ -968,7 +970,7 @@ function tdq(k){var m=new RegExp('[?&#]'+k+'=([^&]+)').exec(location.hash+'&'+lo
 window.addEventListener('hashchange',function(){if($('tdp')){tdGi=0;TDS.sel=[];renderTourDetail();window.scrollTo(0,0);}});
 function tdItem(){var p=tdq('p'),d=tdq('d');
   if(p){var x=TPKGS.filter(function(z){return z.id===p;})[0];if(x)return {kind:'pkg',o:x,x:TPX[x.id]};}
-  if(d){var y=destById(d);if(y)return {kind:'dst',o:y,x:{gal:[y.img?'assets/tour/'+y.img+'.jpg':'' ,'assets/tour/pkg-lembang.jpg'].filter(Boolean),hl:y.hl,bring:{id:['Pakaian dan sepatu nyaman','Uang tunai untuk makan dan jajan'],en:['Comfortable clothes and shoes','Cash for meals and snacks']}}};}
+  if(d){var y=destById(d);if(y)return {kind:'dst',o:y,x:{gal:(y.gal&&y.gal.length?y.gal:['assets/tour/pkg-lembang.jpg']),hl:y.hl,bring:{id:['Pakaian dan sepatu nyaman','Uang tunai untuk makan dan jajan'],en:['Comfortable clothes and shoes','Cash for meals and snacks']}}};}
   return {kind:'pkg',o:TPKGS[0],x:TPX[TPKGS[0].id]};}
 var IC_={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
