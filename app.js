@@ -876,7 +876,7 @@ var TEXC={id:'Makan, belanja pribadi, tiket destinasi tambahan di luar pilihan, 
 function tPriceTbd(){return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>USD –</b><small>'+L({id:'/ orang · sesuai jumlah peserta',en:'/ person · varies by group size'})+'</small></div>';}
 function renderTourPkgs(){
   var el=$('tpkGrid'); if(!el) return;
-  if(!el.getAttribute('data-dm')){el.setAttribute('data-dm','1');el.addEventListener('click',function(e){if(e.target.closest('button:not([data-detail]),a'))return;var c=e.target.closest('.gpk2');if(c)location.href='tour-detail.html?p='+c.getAttribute('data-pid');});}
+  if(!el.getAttribute('data-dm')){el.setAttribute('data-dm','1');el.addEventListener('click',function(e){if(e.target.closest('button:not([data-detail]),a'))return;var c=e.target.closest('.gpk2');if(c)location.href='tour-detail.html#p='+c.getAttribute('data-pid');});}
   var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var ICS=[[S+'<path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',{id:'Transport',en:'Transport'}],[S+'<path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg>',{id:'Tiket masuk',en:'Entrance tickets'}],[S+'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>',{id:'Belanja',en:'Shopping'}],[S+'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',{id:'Maks. 12 jam',en:'Up to 12 hours'}]];
   el.innerHTML=TPKGS.map(function(p){
@@ -902,7 +902,7 @@ function renderDests(){
   var el=$('destGrid'); if(!el) return;
   var list=dRegion==='all'?DESTS:DESTS.filter(function(d){return d.region===dRegion;});
   el.innerHTML=list.map(function(d){
-    return '<a class="tdc" href="tour-detail.html?d='+d.id+'">'+
+    return '<a class="tdc" href="tour-detail.html#d='+d.id+'">'+
       '<div class="tdc-ph">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="'+d.name+'" loading="lazy">':'<span class="tdc-in">'+d.short+'</span>')+'</div>'+
       '<div class="tdc-bd"><span class="tdc-loc">'+PIN+dRegionLabel(d.region)+', Bandung</span><h3>'+d.name+'</h3>'+
       '<p class="tdc-sub">'+L(d.time)+' · '+L({id:'Termasuk transport & tiket',en:'Transport & ticket included'})+'</p>'+
@@ -964,7 +964,8 @@ var TPX={lembang:{gal:['assets/tour/pkg-lembang.jpg','assets/tour/tangkuban.jpg'
   hl:{id:['Wahana seru Trans Studio atau Skyward Project','Pertunjukan angklung interaktif di Saung Udjo','Makan malam dengan pemandangan lampu kota (opsional)','City tour, belanja, dan oleh-oleh tanpa biaya tambahan'],en:['Thrill rides at Trans Studio or Skyward Project','Interactive angklung show at Saung Udjo','Dinner with a city-lights view (optional)','City tour, shopping and local treats at no extra cost']},
   bring:{id:['Pakaian santai dan nyaman','Uang tunai untuk makan dan belanja','Kamera atau ponsel untuk foto'],en:['Comfortable casual clothes','Cash for meals and shopping','A camera or phone for photos']}}};
 var TDS={pax:2,kid:0,sel:[]};
-function tdq(k){var m=new RegExp('[?&]'+k+'=([^&]+)').exec(location.search);return m?decodeURIComponent(m[1]):'';}
+function tdq(k){var m=new RegExp('[?&#]'+k+'=([^&]+)').exec(location.hash+'&'+location.search);return m?decodeURIComponent(m[1]):'';}
+window.addEventListener('hashchange',function(){if($('tdp')){tdGi=0;TDS.sel=[];renderTourDetail();window.scrollTo(0,0);}});
 function tdItem(){var p=tdq('p'),d=tdq('d');
   if(p){var x=TPKGS.filter(function(z){return z.id===p;})[0];if(x)return {kind:'pkg',o:x,x:TPX[x.id]};}
   if(d){var y=destById(d);if(y)return {kind:'dst',o:y,x:{gal:[y.img?'assets/tour/'+y.img+'.jpg':'' ,'assets/tour/pkg-lembang.jpg'].filter(Boolean),hl:y.hl,bring:{id:['Pakaian dan sepatu nyaman','Uang tunai untuk makan dan jajan'],en:['Comfortable clothes and shoes','Cash for meals and snacks']}}};}
@@ -1018,7 +1019,7 @@ function renderTourDetail(){
   tdGal(x.gal);
   var facts=[[IC_.clock,isP?L({id:'Maks. 12 jam',en:'Up to 12 hours'}):L(o.time)+' '+L({id:'di lokasi',en:'on site'})],[IC_.car,L({id:'Jemput & antar di Bandung',en:'Bandung pick-up & drop-off'})],[IC_.tix,L({id:'Tiket masuk termasuk',en:'Entrance tickets included'})],[IC_.grp,L({id:'Satu kendaraan untuk grup Anda',en:'One vehicle for your group'})]];
   $('tdFacts').innerHTML=facts.map(function(f){return '<li>'+f[0]+'<span>'+f[1]+'</span></li>';}).join('');
-  var picks=isP?o.pick.map(function(id){var d=destById(id);return '<li class="tpk-o" onclick="location.href=\'tour-detail.html?d='+d.id+'\'">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b><small>'+L(d.time)+'</small></span></li>';}).join(''):'';
+  var picks=isP?o.pick.map(function(id){var d=destById(id);return '<li class="tpk-o" onclick="location.href=\'tour-detail.html#d='+d.id+'\'">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b><small>'+L(d.time)+'</small></span></li>';}).join(''):'';
   var itin=isP?[[ '08.00',L({id:'Penjemputan',en:'Pick-up'}),L({id:'Dijemput di hotel, stasiun, atau alamat Anda di area Bandung.',en:'Pick-up at your hotel, station or address in Bandung.'})],
     ['',L({id:'Destinasi pilihan 1',en:'Your destination 1'}),L({id:'Destinasi pertama dari 2 pilihan Anda. Tiket masuk sudah termasuk.',en:'The first of your 2 picks. Entrance ticket included.'})],
     ['',L({id:'Makan siang',en:'Lunch'}),L({id:'Kami antar ke restoran pilihan Anda (biaya makan sendiri).',en:'We drive you to the restaurant of your choice (meals at your own cost).'})],
