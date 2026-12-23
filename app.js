@@ -1046,6 +1046,21 @@ function tdItinD(o){var st=8*60,dr=o.drive||60,end=st+DHRS*60;return [
  [tdHM(st+dr),o.name,L(o.desc)+' ('+L(dOnsite(o))+')'],
  [tdHM(end-dr),L({id:'Perjalanan pulang',en:'Head back'}),L({id:'Kembali ke Bandung. Bisa mampir oleh-oleh bila searah.',en:'Back to Bandung, with a quick stop for local treats if it is on the way.'})],
  [tdHM(end),L({id:'Diantar kembali',en:'Drop-off'}),L({id:'Diantar ke titik mana pun di area Bandung, '+DHRS+' jam sejak penjemputan.',en:'Dropped anywhere in Bandung, '+DHRS+' hours after pick-up.'})]];}
+var TLB={id:'',i:0};
+function tdLb(id){var d=destById(id);if(!d)return;TLB.id=id;TLB.i=0;var el=$('tdLb');
+ if(!el){el=document.createElement('div');el.id='tdLb';el.className='tdlb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  el.innerHTML='<div class="tdlb-bg" onclick="tdLbX()"></div><div class="tdlb-in"><div class="tdlb-top"><div><b id="tdLbT"></b><small id="tdLbS"></small></div><button type="button" class="tdlb-x" onclick="tdLbX()" aria-label="Close">&times;</button></div><div class="tdlb-stage"><button type="button" class="tdlb-nav p" onclick="tdLbGo(-1)" aria-label="Previous">&#8249;</button><img id="tdLbI" alt=""><button type="button" class="tdlb-nav n" onclick="tdLbGo(1)" aria-label="Next">&#8250;</button><span class="tdlb-c" id="tdLbC"></span></div><div class="tdlb-th" id="tdLbTh"></div></div>';
+  document.body.appendChild(el);
+  var sx=0;el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)tdLbGo(dx<0?1:-1);});
+  document.addEventListener('keydown',function(e){if(!$('tdLb')||!$('tdLb').classList.contains('on'))return;if(e.key==='Escape')tdLbX();if(e.key==='ArrowRight')tdLbGo(1);if(e.key==='ArrowLeft')tdLbGo(-1);});}
+ $('tdLbT').textContent=d.name;$('tdLbS').textContent=dLoc(d);
+ var g=d.gal&&d.gal.length?d.gal:['assets/tour/pkg-lembang.jpg'];
+ $('tdLbTh').innerHTML=g.map(function(s,i){return '<button type="button" onclick="tdLbShow('+i+')"><img src="'+s+'" alt="" loading="lazy"></button>';}).join('');
+ tdLbShow(0);el.classList.add('on');document.documentElement.style.overflow='hidden';}
+function tdLbShow(i){var d=destById(TLB.id),g=d.gal&&d.gal.length?d.gal:['assets/tour/pkg-lembang.jpg'];TLB.i=(i+g.length)%g.length;$('tdLbI').src=g[TLB.i];$('tdLbI').alt=d.name;$('tdLbC').textContent=(TLB.i+1)+' / '+g.length;
+ [].forEach.call($('tdLbTh').children,function(b,k){b.classList.toggle('on',k===TLB.i);if(k===TLB.i&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});});}
+function tdLbGo(n){tdLbShow(TLB.i+n);}
+function tdLbX(){var el=$('tdLb');if(el)el.classList.remove('on');document.documentElement.style.overflow='';}
 function renderTourDetail(){
   if(!$('tdp'))return; var it=tdItem(),o=it.o,x=it.x,isP=it.kind==='pkg';
   document.title=o.name+' · Cabin Trans';
@@ -1055,7 +1070,7 @@ function renderTourDetail(){
   tdGal(x.gal);
   var facts=[[IC_.clock,isP?L({id:'Maks. 12 jam',en:'Up to 12 hours'}):L(dDurLbl())]].concat(isP?[]:[[IC_.pin,L(dOnsite(o))]]).concat([[IC_.car,L({id:'Jemput & antar di Bandung',en:'Bandung pick-up & drop-off'})],[IC_.tix,L({id:'Tiket masuk termasuk',en:'Entrance tickets included'})],[IC_.grp,L({id:'Satu kendaraan untuk grup Anda',en:'One vehicle for your group'})]]);
   $('tdFacts').innerHTML=facts.map(function(f){return '<li>'+f[0]+'<span>'+f[1]+'</span></li>';}).join('');
-  var picks=isP?o.pick.map(function(id){var d=destById(id);return '<li class="tpk-o" onclick="location.href=\'tour-detail.html#d='+d.id+'\'">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b><small>'+L(d.time)+'</small></span></li>';}).join(''):'';
+  var picks=isP?o.pick.map(function(id){var d=destById(id);return '<li class="tpk-o" onclick="tdLb(\''+d.id+'\')" role="button" tabindex="0">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b><small>'+L(d.time)+'</small></span></li>';}).join(''):'';
   var itin=isP?[[ '08.00',L({id:'Penjemputan',en:'Pick-up'}),L({id:'Dijemput di hotel, stasiun, atau alamat Anda di area Bandung.',en:'Pick-up at your hotel, station or address in Bandung.'})],
     ['',L({id:'Destinasi pilihan 1',en:'Your destination 1'}),L({id:'Destinasi pertama dari 2 pilihan Anda. Tiket masuk sudah termasuk.',en:'The first of your 2 picks. Entrance ticket included.'})],
     ['',L({id:'Makan siang',en:'Lunch'}),L({id:'Kami antar ke restoran pilihan Anda (biaya makan sendiri).',en:'We drive you to the restaurant of your choice (meals at your own cost).'})],
