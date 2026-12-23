@@ -1103,3 +1103,5 @@ html.dm-lock{overflow:hidden}
 .tdlb-th img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:640px){.tdlb{padding:12px}.tdlb-nav{width:38px;height:38px;font-size:24px}.tdlb-th button{flex-basis:64px;height:46px}}
 .tpk-opts .tpk-o{cursor:pointer}
+.tdb-est{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--ink,#1b2440);background:rgba(0,61,197,.06);padding:8px 10px;border-radius:10px}.tdb-est b{color:#003dc5}
+.tdb-price .tdb-est b{display:inline;font-size:14px;line-height:1.4;font-family:inherit;letter-spacing:0}
