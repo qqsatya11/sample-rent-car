@@ -1106,3 +1106,4 @@ html.dm-lock{overflow:hidden}
 .tdb-est{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--ink,#1b2440);background:rgba(0,61,197,.06);padding:8px 10px;border-radius:10px}.tdb-est b{color:#003dc5}
 .tdb-price .tdb-est b{display:inline;font-size:14px;line-height:1.4;font-family:inherit;letter-spacing:0}
 .tdb-kid{grid-column:1/-1;margin:4px 0 0;font-size:11.5px;color:#6b7280;line-height:1.4}
+.tdb-step.sm b{white-space:nowrap;font-size:13px}
