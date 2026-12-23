@@ -885,8 +885,9 @@ function dDrive(d){var m=d.drive||60;return m<60?{id:'± '+m+' menit',en:'About 
 function dOnsite(d){var h=Math.max(1,Math.floor((DHRS*60-2*(d.drive||60))/30)/2);return {id:'± '+String(h).replace('.',',')+' jam di lokasi',en:'About '+h+' h on site'};}
 function dDurLbl(){return {id:DHRS+' jam, termasuk perjalanan',en:DHRS+' hours, travel included'};}
 DESTS.forEach(function(d){if(!d.time)d.time=dOnsite(d);});
-var DGAL={"castello": 5, "dusun-bambu": 7, "farmhouse": 6, "floating-market": 7, "great-asia-africa": 7, "kawah-putih": 8, "lembang-park-zoo": 4, "lodge-maribaya": 5, "nimo": 8, "orchid-forest": 4, "ranca-upas": 4, "ranch": 7, "situ-cileunca": 7, "situ-patenggang": 9, "skyward": 7, "tangkuban": 7, "trans-studio": 7, "udjo": 7};
-DESTS.forEach(function(d){var n=DGAL[d.id]||0,g=[];if(d.img)g.push('assets/tour/'+d.img+'.jpg');for(var i=1;i<=n;i++)g.push('assets/tour/d/'+d.id+'/'+i+'.jpg');d.gal=g;if(!d.img&&n)d.img='d/'+d.id+'/1';});
+var DGAL={"autopia": 7, "castello": 8, "dusun-bambu": 8, "farmhouse": 8, "floating-market": 6, "great-asia-africa": 8, "kawah-putih": 5, "lembang-park-zoo": 9, "lodge-maribaya": 9, "nimo": 9, "orchid-forest": 9, "ranca-upas": 9, "ranch": 7, "situ-cileunca": 5, "situ-patenggang": 7, "skyward": 6, "tangkuban": 5, "trans-studio": 8, "udjo": 8};
+// Foto destinasi dari tim (Drive HOOK, 23 Des 2026): cover = poster berteks, galeri = foto tanpa teks
+DESTS.forEach(function(d){var n=DGAL[d.id]||0,g=[];for(var i=1;i<=n;i++)g.push('assets/tour/dd/'+d.id+'/'+i+'.jpg');d.gal=g;if(n){d.img='dd/'+d.id+'/cover-sm';d.cover='assets/tour/dd/'+d.id+'/cover.jpg';}});
 var TPKGS=[
  {id:'lembang',sig:true,name:'Lembang Highlands Tour',img:'assets/tour/pkg-lembang.jpg',dur:{id:'1 hari · maks. 12 jam',en:'1 day · up to 12 hours'},loc:{id:'Lembang · Bandung Utara',en:'Lembang · North Bandung'},
   desc:{id:'Udara pegunungan, kawah gunung api, dan taman wisata keluarga di Lembang. Pilih 2 destinasi, lalu lanjut city tour dan belanja bila waktu masih ada.',en:'Mountain air, a volcano crater and family parks in Lembang. Pick 2 destinations, then carry on with a city tour and shopping if time allows.'},
