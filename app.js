@@ -381,7 +381,7 @@ var COURSES = [
    hl:{id:['54 hole, 3 lapangan','Dekat Bandara Senai','Hotel di dalam resor'],en:['54 holes, 3 courses','Near Senai Airport','On-site resort hotel']}}
 ];
 var PKGS = [
-  {id:'bogor-swing', sig:true, price:{twin:528,single:641}, cat:'bogor', img:'assets/paket/bogor-swing-cover.jpg', poster:true, imgM:'assets/paket/bogor-swing-mobile.jpg', ic:'car,flag,hotel', name:'Bogor Swing',
+  {id:'bogor-swing', sig:true, price:{twin:528,single:641}, cat:'bogor', img:'assets/paket/bogor-swing-cover.jpg', poster:true, imgM:'assets/paket/bogor-swing-mobile.jpg', imgF:'assets/paket/bogor-swing-feature.jpg', ic:'car,flag,hotel', name:'Bogor Swing',
    dur:{id:'4 hari 3 malam · 4 ronde',en:'4 days 3 nights · 4 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Satu ronde di Jakarta dan tiga ronde di lapangan Bogor, dengan waktu santai di antara jadwal golf.',en:'One round in Jakarta and three on Bogor courses, with free time between games.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
@@ -530,7 +530,7 @@ function renderPackages(){
     var icons=(p.ic||'').split(',').filter(Boolean).map(function(k){return '<li>'+IC[k][0]+'<span>'+L(IC[k][1])+'</span></li>';}).join('');
     var cat=p.cat||'all';
     return '<article class="gpk2'+(p.sig?' feat':'')+'" data-cat="'+cat+'" data-pid="'+p.id+'">'+
-      '<div class="gpk2-ph'+(p.poster?' is-poster':'')+'">'+(p.imgM?'<picture><source media="(max-width:640px)" srcset="'+p.imgM+'">':'')+'<img src="'+(p.sig&&p.imgM?p.imgM:p.img)+'" alt="'+p.name+' Cabin Trans" loading="lazy" width="1536" height="1024">'+(p.imgM?'</picture>':'')+'<span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
+      '<div class="gpk2-ph'+(p.poster?' is-poster':'')+'">'+(p.imgM?'<picture><source media="(max-width:640px)" srcset="'+p.imgM+'">':'')+'<img src="'+(p.sig?(p.imgF||p.imgM||p.img):p.img)+'" alt="'+p.name+' Cabin Trans" loading="lazy" width="1536" height="1024">'+(p.imgM?'</picture>':'')+'<span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
       '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>'+L(p.loc)+'</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
       '<ul class="gpk2-ic">'+icons+'</ul>'+
       (p.incl?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
