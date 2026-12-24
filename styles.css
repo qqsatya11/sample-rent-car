@@ -1107,3 +1107,8 @@ html.dm-lock{overflow:hidden}
 .tdb-price .tdb-est b{display:inline;font-size:14px;line-height:1.4;font-family:inherit;letter-spacing:0}
 .tdb-kid{grid-column:1/-1;margin:4px 0 0;font-size:11.5px;color:#6b7280;line-height:1.4}
 .tdb-step.sm b{white-space:nowrap;font-size:13px}
+.tdp-tl.no-t li{display:block;padding-left:0}
+.tdp-tl.no-t li::before{left:0}
+.tdp-tl.no-t .tl-t{display:none}
+.tdp-tl.no-t::before,.tdp-tl.no-t li::after{left:5px!important}
+.tdp-tl.no-t li>div{padding-left:28px}
