@@ -886,7 +886,7 @@ function dOnsite(d){var h=Math.max(1,Math.floor((DHRS*60-2*(d.drive||60))/30)/2)
 function dDurLbl(){return {id:DHRS+' jam, termasuk perjalanan',en:DHRS+' hours, travel included'};}
 DESTS.forEach(function(d){if(!d.time)d.time=dOnsite(d);});
 var DGAL={"autopia": 7, "castello": 8, "dusun-bambu": 8, "farmhouse": 8, "floating-market": 6, "great-asia-africa": 8, "kawah-putih": 5, "lembang-park-zoo": 9, "lodge-maribaya": 9, "nimo": 9, "orchid-forest": 9, "ranca-upas": 9, "ranch": 7, "situ-cileunca": 5, "situ-patenggang": 7, "skyward": 6, "tangkuban": 5, "trans-studio": 8, "udjo": 8};
-// Foto destinasi dari tim (Drive HOOK, 23 Des 2026): cover = poster berteks, galeri = foto tanpa teks
+// Foto destinasi dari tim (Drive HOOK). Sampul kartu = salah satu foto galeri (tanpa teks), dipilih yang paling natural
 DESTS.forEach(function(d){var n=DGAL[d.id]||0,g=[];for(var i=1;i<=n;i++)g.push('assets/tour/dd/'+d.id+'/'+i+'.jpg');d.gal=g;if(n){d.img='dd/'+d.id+'/cover-sm';d.cover='assets/tour/dd/'+d.id+'/cover.jpg';}});
 var TPKGS=[
  {id:'lembang',sig:true,name:'Lembang Highlands Tour',img:'assets/tour/pkg-lembang.jpg',dur:{id:'1 hari · maks. 12 jam',en:'1 day · up to 12 hours'},loc:{id:'Lembang · Bandung Utara',en:'Lembang · North Bandung'},
