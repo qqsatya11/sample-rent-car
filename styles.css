@@ -1120,3 +1120,6 @@ html:not([lang="en"]) .seo-page .i-en{display:none}
 .gpk2-ph.is-poster .gpk2-badge{top:auto!important;bottom:10px!important;right:10px!important;left:auto!important;height:auto!important;width:auto!important}
 .dm-hero.is-poster{aspect-ratio:3/2}
 @media (max-width:640px){.gpk2-ph.is-poster .gpk2-badge{font-size:10.5px!important;padding:4px 9px!important;bottom:8px!important;right:8px!important;border-radius:999px!important}}
+.gpk2-ph picture,.dm-hero picture{display:contents}
+@media (max-width:640px){.gpk2-ph.is-poster img,.dm-hero.is-poster img{object-position:center}.dm-hero.is-poster{aspect-ratio:4/3}}
+.gpk2.feat .gpk2-ph.is-poster img{object-position:center}

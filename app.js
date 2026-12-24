@@ -381,7 +381,7 @@ var COURSES = [
    hl:{id:['54 hole, 3 lapangan','Dekat Bandara Senai','Hotel di dalam resor'],en:['54 holes, 3 courses','Near Senai Airport','On-site resort hotel']}}
 ];
 var PKGS = [
-  {id:'bogor-swing', sig:true, price:{twin:528,single:641}, cat:'bogor', img:'assets/paket/bogor-swing-cover.jpg', poster:true, ic:'car,flag,hotel', name:'Bogor Swing',
+  {id:'bogor-swing', sig:true, price:{twin:528,single:641}, cat:'bogor', img:'assets/paket/bogor-swing-cover.jpg', poster:true, imgM:'assets/paket/bogor-swing-mobile.jpg', ic:'car,flag,hotel', name:'Bogor Swing',
    dur:{id:'4 hari 3 malam · 4 ronde',en:'4 days 3 nights · 4 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Satu ronde di Jakarta dan tiga ronde di lapangan Bogor, dengan waktu santai di antara jadwal golf.',en:'One round in Jakarta and three on Bogor courses, with free time between games.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
@@ -391,7 +391,7 @@ var PKGS = [
    inc:{id:['Green fee 4 ronde','Hotel Santika bintang 4 atau setara dengan sarapan, 3 malam','Transport dari tiba sampai pulang'],en:['Green fees for 4 rounds','4-star Santika hotel or similar with breakfast, 3 nights','Transport from arrival to return']},
    incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 sampai 4: Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
          en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 to 4: Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
-  {id:'bogor-classic', price:{twin:428,single:503}, cat:'bogor', img:'assets/paket/bogor-classic-cover.jpg', poster:true, ic:'car,flag,hotel', name:'Bogor Classic',
+  {id:'bogor-classic', price:{twin:428,single:503}, cat:'bogor', img:'assets/paket/bogor-classic-cover.jpg', poster:true, imgM:'assets/paket/bogor-classic-mobile.jpg', ic:'car,flag,hotel', name:'Bogor Classic',
    dur:{id:'3 hari 2 malam · 3 ronde',en:'3 days 2 nights · 3 rounds'}, loc:{id:'Jakarta · Bogor',en:'Jakarta · Bogor'},
    desc:{id:'Satu ronde di Jakarta dan dua ronde di Bogor, dengan waktu santai di sela permainan.',en:'One round in Jakarta and two in Bogor, with free time between games.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta','Tee off di Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Antar ke Bogor setelah golf','Antar makan malam (opsional)','Check-in Hotel Santika bintang 4 atau setara'],en:['Arrive at Soekarno-Hatta Airport','Tee off at Sedayu Indo Golf, Royale Jakarta or Gading Raya','Transfer to Bogor after golf','Dinner transfer (optional)','Check in at a 4-star Santika hotel or similar']},
@@ -400,7 +400,7 @@ var PKGS = [
    inc:{id:['Green fee 3 ronde','Hotel Santika bintang 4 atau setara dengan sarapan, 2 malam','Transport dari tiba sampai pulang'],en:['Green fees for 3 rounds','4-star Santika hotel or similar with breakfast, 2 nights','Transport from arrival to return']},
    incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 dan 3: Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
          en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 and 3: Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
-  {id:'bandung-heritage', price:{twin:924,single:1153,cur:'SGD',surch:80,nowas:true}, cat:'bandung', img:'assets/paket/bandung-heritage-cover.jpg', poster:true, ic:'car,flag,hotel,train', name:'Bandung Heritage',
+  {id:'bandung-heritage', price:{twin:924,single:1153,cur:'SGD',surch:80,nowas:true}, cat:'bandung', img:'assets/paket/bandung-heritage-cover.jpg', poster:true, imgM:'assets/paket/bandung-heritage-mobile.jpg', ic:'car,flag,hotel,train', name:'Bandung Heritage',
    dur:{id:'4 hari 3 malam · 4 ronde',en:'4 days 3 nights · 4 rounds'}, loc:{id:'Jakarta · Bandung',en:'Jakarta · Bandung'},
    desc:{id:'Satu ronde di Jakarta, lalu naik Whoosh ke Bandung untuk tiga ronde di lapangan bersejarah dan dataran tinggi.',en:'One round in Jakarta, then the Whoosh to Bandung for three rounds on heritage and highland courses.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta, tee off di Sedayu Indo Golf atau Royale Jakarta Golf Club','Naik Whoosh ke Bandung setelah golf','Antar ke Swiss-Belresort Dago Heritage (Bandung) atau setara, lalu antar makan malam (opsional)'],en:['Arrive at Soekarno-Hatta Airport and tee off at Sedayu Indo Golf or Royale Jakarta Golf Club','Transfer to Bandung by Whoosh after golf','Transfer to Swiss-Belresort Dago Heritage (Bandung) or equivalent, then to dinner (optional)']},
@@ -473,7 +473,7 @@ var dmLast=null;
 function dmClose(){var d=$('dmodal');if(!d)return;d.classList.remove('on');document.documentElement.classList.remove('dm-lock');if(dmLast&&dmLast.focus)dmLast.focus();}
 function pkDetail(id){
   var p=PKGS.filter(function(x){return x.id===id;})[0]; if(!p) return;
-  var h='<div class="dm-hero'+(p.poster?' is-poster':'')+'"><img src="'+p.img+'" alt="'+p.name+'"><span class="gpk2-dur">'+L(p.dur)+'</span></div>'+
+  var h='<div class="dm-hero'+(p.poster?' is-poster':'')+'">'+(p.imgM?'<picture><source media="(max-width:640px)" srcset="'+p.imgM+'">':'')+'<img src="'+p.img+'" alt="'+p.name+'">'+(p.imgM?'</picture>':'')+'<span class="gpk2-dur">'+L(p.dur)+'</span></div>'+
     '<div class="dm-in"><span class="dm-kick">'+L(p.loc)+'</span><h3>'+p.name+'</h3><p class="dm-lead">'+L(p.desc)+'</p>'+
     (p.price?(function(c,w){return '<div class="dm-price"><div><span>Twin sharing</span>'+(w?'':'<s class="was">'+c+' '+(p.price.twin+20)+'</s>')+'<b>'+c+' '+p.price.twin.toLocaleString('en-US')+'</b><small>/ pax</small></div><div><span>Single</span>'+(w?'':'<s class="was">'+c+' '+(p.price.single+20)+'</s>')+'<b>'+c+' '+p.price.single.toLocaleString('en-US')+'</b><small>/ pax</small></div><p>'+L({id:'Paket weekday, minimal 4 golfer (1 flight).'+(p.price.surch?' Tambahan weekend '+c+' '+p.price.surch+'.':'')+' Berlaku hingga Januari 2027.',en:'Weekday package, minimum 4 golfers (1 flight).'+(p.price.surch?' Weekend surcharge '+c+' '+p.price.surch+'.':'')+' Valid through January 2027.'})+'</p></div>';})(p.price.cur||'USD',p.price.nowas):'<div class="dm-price q"><b>'+L({id:'Dapatkan Penawaran',en:'Get a Quote'})+'</b><p>'+L({id:'Harga disesuaikan dengan jadwal dan jumlah golfer.',en:'Pricing depends on your dates and number of golfers.'})+'</p></div>');
   if(p.days){
@@ -530,7 +530,7 @@ function renderPackages(){
     var icons=(p.ic||'').split(',').filter(Boolean).map(function(k){return '<li>'+IC[k][0]+'<span>'+L(IC[k][1])+'</span></li>';}).join('');
     var cat=p.cat||'all';
     return '<article class="gpk2'+(p.sig?' feat':'')+'" data-cat="'+cat+'" data-pid="'+p.id+'">'+
-      '<div class="gpk2-ph'+(p.poster?' is-poster':'')+'"><img src="'+p.img+'" alt="'+p.name+' Cabin Trans" loading="lazy" width="1536" height="1024"><span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
+      '<div class="gpk2-ph'+(p.poster?' is-poster':'')+'">'+(p.imgM?'<picture><source media="(max-width:640px)" srcset="'+p.imgM+'">':'')+'<img src="'+(p.sig&&p.imgM?p.imgM:p.img)+'" alt="'+p.name+' Cabin Trans" loading="lazy" width="1536" height="1024">'+(p.imgM?'</picture>':'')+'<span class="gpk2-dur">'+L(p.dur)+'</span>'+(p.sig?'<span class="gpk2-badge">'+t('pkgSig')+'</span>':'')+'</div>'+
       '<div class="gpk2-bd"><h3>'+p.name+'</h3><p class="m-only tv-loc">'+PIN+'<span>'+L(p.loc)+'</span></p><p class="pk-desc">'+L(p.desc)+'</p>'+
       '<ul class="gpk2-ic">'+icons+'</ul>'+
       (p.incl?'<ul class="gpk2-incl">'+L(p.incl).map(function(i){return '<li>'+I.check+'<span>'+i+'</span></li>';}).join('')+'</ul>':'')+
