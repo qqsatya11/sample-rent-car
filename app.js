@@ -661,6 +661,11 @@ function setLang(l, silent){
   if(PAGE_META[PAGE]){var pm=PAGE_META[PAGE][LANG];
   document.title = pm[0];
   var md=document.querySelector('meta[name=description]'); if(md) md.setAttribute('content',pm[1]);}
+  var te=document.querySelector('meta[name=ct-title-en]');
+  if(!PAGE_META[PAGE]&&te){var md2=document.querySelector('meta[name=description]'),de=document.querySelector('meta[name=ct-desc-en]');
+    if(!window.__ctIdT){window.__ctIdT=document.title;window.__ctIdD=md2?md2.getAttribute('content'):'';}
+    document.title=LANG==='en'?te.getAttribute('content'):window.__ctIdT;
+    if(md2)md2.setAttribute('content',LANG==='en'&&de?de.getAttribute('content'):window.__ctIdD);}
   document.documentElement.lang=LANG;
   document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-lang')===LANG);});
   applyStatic();

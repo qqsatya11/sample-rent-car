@@ -750,7 +750,7 @@ span.lp-eyebrow.lp-rot{display:grid;width:max-content}
 @media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.foot{grid-template-columns:1fr}}
 /* ===== halaman SEO ===== */
-body[data-page="seo"] .lang{display:none}
+/* seo pages are bilingual now */
 .seo-hero{padding:calc(var(--nav-h,76px) + 36px) 0 40px;background:linear-gradient(180deg,var(--bg-soft,#f4f6fb),transparent)}
 .seo-hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .seo-crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--tx-dim);margin-bottom:18px}
@@ -1112,3 +1112,5 @@ html.dm-lock{overflow:hidden}
 .tdp-tl.no-t .tl-t{display:none}
 .tdp-tl.no-t::before,.tdp-tl.no-t li::after{left:5px!important}
 .tdp-tl.no-t li>div{padding-left:28px}
+html[lang="en"] .seo-page .i-id{display:none}
+html:not([lang="en"]) .seo-page .i-en{display:none}
