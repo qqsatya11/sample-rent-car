@@ -1114,3 +1114,9 @@ html.dm-lock{overflow:hidden}
 .tdp-tl.no-t li>div{padding-left:28px}
 html[lang="en"] .seo-page .i-id{display:none}
 html:not([lang="en"]) .seo-page .i-en{display:none}
+/* golf package covers are finished posters: no overlay pills, keep left text visible */
+.gpk2-ph.is-poster .gpk2-dur,.dm-hero.is-poster .gpk2-dur{display:none}
+.gpk2-ph.is-poster img,.dm-hero.is-poster img{object-position:left center}
+.gpk2-ph.is-poster .gpk2-badge{top:auto!important;bottom:10px!important;right:10px!important;left:auto!important;height:auto!important;width:auto!important}
+.dm-hero.is-poster{aspect-ratio:3/2}
+@media (max-width:640px){.gpk2-ph.is-poster .gpk2-badge{font-size:10.5px!important;padding:4px 9px!important;bottom:8px!important;right:8px!important;border-radius:999px!important}}
