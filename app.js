@@ -418,7 +418,7 @@ var PKGS = [
          en:['Course and tee-time coordination','Group transport by Hiace Premio Luxury','Several flights at once','Tailored by proposal']}}
 ];
 
-var GOLFERS = [['1','1'],['2','2'],['3','3'],['4','4'],['5-8','5–8'],['9-12','9–12'],['13+','13+']];
+var GOLFERS = [['4','4'],['5-8','5–8'],['9-12','9–12'],['13+','13+']];
 var GT = 'package', crRegion = 'all';
 var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
 var FLAGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4l10 3-10 4"/></svg>';
