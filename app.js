@@ -11,7 +11,7 @@ var EN = {
   'tp.kick':'02 · Tour Packages','tp.h2':'Tour packages, <span class="hl">all arranged</span>','tp.p':'Ready-to-go packages with transport, driver and entrance tickets included. Routes and timing follow your schedule.','tb.h':'Extras in every package <span>(flexible, time permitting)</span>','tb.a':'Free city tour','tb.ap':'Gedung Sate, Alun-Alun Bandung, Braga and other spots on request.','tb.b':'Shopping stops','tb.bp':'Factory outlets, Jl. Cihampelas, Jl. Riau, Rumah Mode, PVJ and more.','tb.c':'Local treats','tb.cp':'Kartika Sari, Brownies Amanda, Bolu Susu Lembang and more.',
   'td.kick':'03 · Single Destinations','td.h2':'Just one place? <span class="hl">That works too</span>','td.p':'Book a single destination with return transport from Bandung, driver, fuel, parking and entrance ticket included.',
   'tf.kick':'04 · Booking','tf.h2':'Choose your tour, <span class="hl">we send the quote</span>','tf.p':'Fill in this short form. Our team replies on WhatsApp with the price and availability for your date.','tf.l1':'Transport, driver, fuel, parking, entrance tickets','tf.l2':'Pick-up at your hotel or station in Bandung','tf.l3':'Up to 12 hours','tf.l4':'Meals not included, we drive you to the restaurant of your choice','tf.pick':'Package or destination','tf.date':'Tour date','tf.pax':'Number of travellers','tf.pickup':'Pick-up point','tf.pickupPh':'Hotel or station name in Bandung','tf.notePh':'e.g. travelling with young kids, would like a restaurant with a view','tf.note':'Our team will send the price and confirm availability on WhatsApp.',
-  'tq.kick':'FAQ','tq.h2':'Before <span class="hl">you go</span>','tq.q1':'What is included?','tq.a1':'Vehicle, driver, fuel, parking and entrance tickets to the destinations you choose. Meals and personal shopping are not included.','tq.q2':'How long is the tour?','tq.a2':'Up to 12 hours from pick-up. The order and number of stops depend on time and distance between places.','tq.q3':'Where do you pick us up?','tq.a3':'At your hotel, station or address within Bandung City. When the tour ends, we drop you anywhere in Bandung.','tq.q4':'What about meals?','tq.a4':'Meals are not included. We drive you to the restaurant of your choice, including restaurants with city and mountain views.','tq.q5':'Can we add more than 2 destinations?','tq.a5':'Yes, as long as there is time. Entrance to extra destinations is paid separately.',
+  'tq.kick':'FAQ','tq.h2':'Before <span class="hl">you go</span>','tq.q1':'What is included?','tq.a1':'Vehicle, driver, fuel, parking and entrance tickets to the destinations you choose. Meals and personal shopping are not included.','tq.q2':'How long is the tour?','tq.a2':'Tour packages run up to 12 hours from pick-up. A single destination takes 6 hours, or 8 hours for Pangalengan rafting, travel included.','tq.q3':'Where do you pick us up?','tq.a3':'At your hotel, station or address within Bandung City. When the tour ends, we drop you anywhere in Bandung.','tq.q4':'What about meals?','tq.a4':'Meals are not included. We drive you to the restaurant of your choice, including restaurants with city and mountain views.','tq.q5':'Can we add more than 2 destinations?','tq.a5':'Yes, as long as there is time. Entrance to extra destinations is paid separately.',
   'lps.e1':'01 · Golf','lps.e2':'02 · Tours','lps.e3':'03 · Car Rental','lps.h1':'Your Golf Tour<br>Specialist','lps.h2':'Your Journey,<br>Our Arrangement','lps.h3':'Every Detail<br>Attended To','lps.p1':'We handle everything, from your arrival to your return.','lps.p2':'A well-arranged trip, from pick-up to drop-off.','lps.p3':'From Alphard to Hiace Premio Luxury, with professional chauffeurs who are punctual and experienced.',
   'nav.home':'Home','nav.tour':'Tours','nav.tourFull':'Tours &amp; Travel','nav.about':'About','nav.services':'Services','nav.fleet':'Fleet','nav.why':'Why Us','nav.contact':'Contact',
   'nav.book':'Book Now','nav.bookOnline':'Book Online',
@@ -126,7 +126,7 @@ var EN = {
   'to.kick':'05 · More Tours','to.h2':'Private tours <span class="hl">with an exclusive fleet</span>',
   'to.p':'Plan family holidays, company outings, and school visits beyond golf. With clean Cabin Trans vehicles and experienced chauffeurs, every destination is a chance to be inspired and come back refreshed for the daily routine and pressures of work.',
   'to.note':'Only need an airport transfer or a city tour?','to.noteLink':'See rental services',
-  'hw.kick':'06 · How to Book','hw.h2':'Four steps <span class="hl">to the tee box</span>',
+  'hw.kick':'05 · How to Book','hw.h2':'Four steps <span class="hl">to the tee box</span>',
   'hw.p':'A clear booking process from the start. You always know your slot status and full costs before you pay.',
   'hw.s1':'Pick a package','hw.s1p':'Choose a package, arrival date and number of golfers through the form or WhatsApp.',
   'hw.s2':'Receive your quote','hw.s2p':'Our team checks tee time and hotel availability, then sends a full quote.',
@@ -693,7 +693,7 @@ function nav(target){
   }
   var home=$('view-home'), wasHidden = home ? !home.classList.contains('active') : false;
   if(home) showView('home');
-  var el = $(target);
+  var el = $(target) || (target==='kontak' ? document.querySelector('footer') : null);
   if(!el){ if(['tentang','layanan','armada','keunggulan','alur'].indexOf(target)>-1) location.href='rental.html#'+target; return false; }
   if(target==='beranda') window.scrollTo({top:0,behavior: wasHidden?'auto':'smooth'});
   else el.scrollIntoView({behavior: wasHidden?'auto':'smooth', block:'start'});
@@ -881,7 +881,7 @@ var DESTS=[
   desc:{id:'Bumi perkemahan di hutan Ciwidey dengan penangkaran rusa. Anak-anak bisa memberi makan rusa langsung, lalu berendam di kolam air panas alami.',en:'A forest campground in Ciwidey with a deer sanctuary. Kids can feed the deer by hand, then soak in the natural hot-spring pool.'},
   hl:{id:['Memberi makan rusa','Kolam air panas','Ramah anak'],en:['Feed the deer','Hot-spring pool','Kid-friendly']}},
  {id:'situ-cileunca',drive:100,time:{id:'± 1,5 jam',en:'About 1.5 hours'},name:'Situ Cileunca',short:'SC',region:'selatan',area:'Pangalengan',
-  desc:{id:'Danau ikonik Pangalengan dengan jembatan merah di tengah danau dan perahu wisata. Bisa ditambah rafting di Sungai Palayangan (biaya terpisah).',en:'Pangalengan’s signature lake, with a red bridge across the water and boat rides. Rafting on the Palayangan River can be added (extra cost).'},
+  desc:{id:'Danau ikonik Pangalengan dengan jembatan merah di tengah danau dan perahu wisata. Ingin rafting? Pilih Pangalengan River Rafting.',en:'Pangalengan’s signature lake, with a red bridge across the water and boat rides. Want to go rafting? See Pangalengan River Rafting.'},
   hl:{id:['Jembatan di atas danau','Naik perahu','Opsi rafting'],en:['Bridge over the lake','Boat rides','Rafting option']}},
  {id:'skyward',drive:20,name:'Skyward Project · 23 Paskal',short:'SP',region:'kota',img:'paskal',time:{id:'± 2–3 jam',en:'About 2 to 3 hours'},
   desc:{id:'Theme park di rooftop mall 23 Paskal dengan konsep stasiun kereta lama Bandung. Wahana edukatif dan seru untuk keluarga.',en:'A rooftop theme park at 23 Paskal mall, themed around Bandung’s old railway station, with fun and educational rides for families.'},
@@ -893,8 +893,8 @@ var DESTS=[
   desc:{id:'Wisata bertema koboi di Lembang. Anak-anak bisa berkuda, memberi makan hewan, dan berfoto dengan kostum koboi.',en:'A cowboy-themed park in Lembang where kids can ride horses, feed animals and dress up as cowboys.'},
   hl:{id:['Berkuda','Kostum koboi','Ramah anak'],en:['Horse riding','Cowboy outfits','Kid-friendly']}},
  {id:'autopia',drive:45,name:'Autopia Museum & Park',short:'AU',region:'lembang',time:{id:'± 1,5 jam',en:'About 1.5 hours'},
-  desc:{id:'Museum dan taman bertema otomotif. (Detail lokasi dan koleksi masih perlu dicek tim.)',en:'An automotive-themed museum and park. (Location and collection details still to be confirmed.)'},
-  hl:{id:['Tema otomotif','Edukasi anak','Spot foto'],en:['Automotive theme','Kids learning','Photo spots']}}
+  desc:{id:'Museum mobil modern di Jl. Raya Lembang, dengan koleksi dari mitra internasional, science center interaktif, dan area taman. Go-kart, racing simulator, dan wahana lain dibayar terpisah di lokasi.',en:'A modern car museum on Jl. Raya Lembang, with cars from international partners, a hands-on science center and a park. Go-karts, racing simulators and other rides are paid separately on site.'},
+  hl:{id:['Museum mobil','Science center interaktif','Area taman dan kuliner'],en:['Car museum','Hands-on science center','Park and food area']}}
 ];
 var DHRS=6;function dHrs(d){return (d&&d.hrs)||DHRS;}
 function dDrive(d){var m=d.drive||60;return m<60?{id:'± '+m+' menit',en:'About '+m+' min'}:{id:'± '+Math.floor(m/60)+' jam'+(m%60?' '+(m%60)+' menit':''),en:'About '+Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'')};}
@@ -928,7 +928,9 @@ var TPR={pkg:{lembang:{wd:{usd:40,sgd:52,idr:737750},we:{usd:50,sgd:65,idr:91975
  dst:{'tangkuban':{wd:29,we:36},'kawah-putih':{wd:21,we:21},'floating-market':{wd:18,we:18},'great-asia-africa':{wd:18,we:18},'farmhouse':{wd:18,we:18},'trans-studio':{wd:41,we:48},'udjo':{wd:23,we:23},'dusun-bambu':{wd:18,we:18},'situ-patenggang':{wd:24,we:28},'orchid-forest':{wd:22,we:22},'lembang-park-zoo':{wd:24,we:27},'lodge-maribaya':{wd:20,we:20},'nimo':{wd:19,we:19},'ranca-upas':{wd:18,we:18},'situ-cileunca':{wd:17,we:17},'rafting-pangalengan':{wd:27,we:27},'rafting-ciater':{wd:27,we:27},'skyward':{wd:18,we:18},'castello':{wd:17,we:18},'ranch':{wd:18,we:18},'autopia':{wd:43,we:49}}};
 function rp(n){return 'Rp'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function tPrFrom(kind,id){if(kind==='pkg'){var p=TPR.pkg[id];return p?p.wd.usd:null;}var d=TPR.dst[id];return d?d.wd:null;}
-function tPrDay(kind,id,dateStr){var we=false;if(dateStr){var g=new Date(dateStr+'T00:00:00').getDay();we=(g===0||g===6);}
+// Tanggal merah + cuti bersama 2027 di hari kerja (SKB 3 Menteri 15 Sep 2026). Tambah daftar tahun berikutnya di sini.
+var HOLI=['2027-01-01','2027-01-05','2027-02-05','2027-03-08','2027-03-09','2027-03-10','2027-03-11','2027-03-12','2027-03-15','2027-03-25','2027-03-26','2027-05-06','2027-05-17','2027-05-18','2027-05-19','2027-05-20','2027-06-01','2027-08-17','2027-12-24'];
+function tPrDay(kind,id,dateStr){var we=false;if(dateStr){var g=new Date(dateStr+'T00:00:00').getDay();we=(g===0||g===6||HOLI.indexOf(dateStr)>-1);}
  if(kind==='pkg'){var p=TPR.pkg[id];if(!p)return null;return {usd:(we?p.we:p.wd).usd,we:we};}var d=TPR.dst[id];return d?{usd:we?d.we:d.wd,we:we}:null;}
 function tPriceTbd(id){var p=TPR.pkg[id];if(!p)return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>USD –</b></div>';return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>USD '+p.wd.usd+'</b><small>'+L({id:'/ orang',en:'/ person'})+'</small></div>';}
 function renderTourPkgs(){
@@ -1041,7 +1043,7 @@ function tdGo(i){tdGi=i;tdGal(tdItem().x.gal);}
 function tdTab(t){document.querySelectorAll('.tdp-tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});document.querySelectorAll('.tdp-pane').forEach(function(p){p.hidden=p.getAttribute('data-t')!==t;});}
 function tdToggle(id){var it=tdItem();if(it.kind!=='pkg')return;var i=TDS.sel.indexOf(id);if(i>-1)TDS.sel.splice(i,1);else{if(TDS.sel.length>=2){toast(L({id:'Maksimal 2 destinasi. Hapus salah satu dulu.',en:'Up to 2 destinations. Remove one first.'}));return;}TDS.sel.push(id);}tdBook();}
 function tdMin(){var o=tdItem().o;return o.min||1;}
-function kidLbl(o){return o.raft?{id:'anak '+o.age+'–17 th',en:'kids '+o.age+'–17 yo'}:{id:'anak >3 th',en:'kids >3 yo'};}
+function kidLbl(o){return o.raft?{id:'anak '+o.age+'–17 th',en:''+(TDS.kid===1?'kid':'kids')+' '+o.age+'–17 yo'}:{id:'anak >3 th',en:(TDS.kid===1?'kid':'kids')+' >3 yo'};}
 function tdStep(k,d){if(d<0&&tdItem().o.raft&&TDS.pax+TDS.kid<=tdMin()){toast(L({id:'Minimal '+tdMin()+' peserta untuk rafting',en:'Rafting needs at least '+tdMin()+' people'}));return;}TDS[k]=Math.max(k==='pax'?1:0,Math.min(40,TDS[k]+d));tdBook();}
 function tdBook(){var el=$('tdBook');if(!el)return;var it=tdItem(),o=it.o,isP=it.kind==='pkg';
   if(TDS.pax+TDS.kid<tdMin())TDS.pax=tdMin()-TDS.kid;
@@ -1050,7 +1052,7 @@ function tdBook(){var el=$('tdBook');if(!el)return;var it=tdItem(),o=it.o,isP=it
   var pd=tPrDay(it.kind,o.id,dv),ppl=TDS.pax+TDS.kid;
   var h='<div class="tdb-price"><span>'+L({id:'Harga',en:'Price'})+'</span><b>USD '+(pd?pd.usd:'–')+'</b><small>'+L({id:'per orang',en:'per person'})+(dv&&pd&&pd.we?' · '+L({id:'akhir pekan & libur',en:'weekends & holidays'}):'')+'</small>'+(pd?'<em class="tdb-est">'+L({id:'Estimasi',en:'Estimate'})+': USD '+pd.usd+' × '+ppl+' = <b>USD '+(pd.usd*ppl)+'</b></em>':'')+'</div>'+
    '<div class="tdb-row"><label class="tdb-f"><span>'+L({id:'Tanggal',en:'Date'})+'</span><input type="date" id="tdDate" min="'+tomorrow+'" value="'+dv+'" onchange="tdBook()"></label>'+
-   '<div class="tdb-f"><span>'+L({id:'Peserta',en:'Travellers'})+'</span><div class="tdb-step"><button type="button" onclick="tdStep(\'pax\',-1)" aria-label="-">−</button><b>'+TDS.pax+' '+L({id:'dewasa',en:'adults'})+'</b><button type="button" onclick="tdStep(\'pax\',1)" aria-label="+">+</button></div>'+
+   '<div class="tdb-f"><span>'+L({id:'Peserta',en:'Travellers'})+'</span><div class="tdb-step"><button type="button" onclick="tdStep(\'pax\',-1)" aria-label="-">−</button><b>'+TDS.pax+' '+L({id:'dewasa',en:TDS.pax===1?'adult':'adults'})+'</b><button type="button" onclick="tdStep(\'pax\',1)" aria-label="+">+</button></div>'+
    '<div class="tdb-step sm"><button type="button" onclick="tdStep(\'kid\',-1)" aria-label="-">−</button><b>'+TDS.kid+' '+L(kidLbl(o))+'</b><button type="button" onclick="tdStep(\'kid\',1)" aria-label="+">+</button></div>'+'</div></div>';
   if(isP){h+='<div class="tdb-f"><span>'+L({id:'Pilih 2 destinasi',en:'Choose 2 destinations'})+' <em>('+TDS.sel.length+'/2)</em></span><div class="tdb-picks">'+o.pick.map(function(id){var d=destById(id),on=TDS.sel.indexOf(id)>-1;return '<button type="button" class="tdb-pk'+(on?' on':'')+'" onclick="tdToggle(\''+id+'\')">'+(on?'✓ ':'')+d.name+'</button>';}).join('')+'</div></div>';}
   h+='<label class="tdb-f"><span>'+L({id:'Titik jemput di Bandung',en:'Pick-up point in Bandung'})+'</span><input id="tdPick" value="'+pu.replace(/"/g,'&quot;')+'" placeholder="'+L({id:'Nama hotel / stasiun / alamat',en:'Hotel / station / address'})+'"></label>'+
@@ -1066,7 +1068,7 @@ function tdOrder(){var it=tdItem(),o=it.o,d=$('tdDate'),n=$('tdName'),p=$('tdPho
   if(it.kind==='pkg'&&TDS.sel.length<2){toast(L({id:'Pilih 2 destinasi dulu',en:'Please choose 2 destinations'}));return;}
   if(!n.value.trim()||!okp){toast(L({id:'Isi nama dan nomor WhatsApp',en:'Please fill in your name and WhatsApp number'}));return;}
   var M=[L({id:'Halo Cabin Trans, saya ingin memesan:',en:'Hello Cabin Trans, I would like to book:'}),'','*'+o.name+'*',
-   '*'+L({id:'Tanggal',en:'Date'})+':* '+fmtDate(d.value),'*'+L({id:'Peserta',en:'Travellers'})+':* '+TDS.pax+' '+L({id:'dewasa',en:'adults'})+(TDS.kid?', '+TDS.kid+' '+L(o.raft?kidLbl(o):{id:'anak > 3 th',en:'children > 3 yo'}):'')];
+   '*'+L({id:'Tanggal',en:'Date'})+':* '+fmtDate(d.value),'*'+L({id:'Peserta',en:'Travellers'})+':* '+TDS.pax+' '+L({id:'dewasa',en:TDS.pax===1?'adult':'adults'})+(TDS.kid?', '+TDS.kid+' '+L(o.raft?kidLbl(o):{id:'anak > 3 th',en:(TDS.kid===1?'child':'children')+' > 3 yo'}):'')];
   if(it.kind==='pkg')M.push('*'+L({id:'Destinasi',en:'Destinations'})+':* '+TDS.sel.map(function(id){return destById(id).name;}).join(' + '));
   var pe=tPrDay(it.kind,o.id,d.value);if(pe)M.push('*'+L({id:'Estimasi harga',en:'Estimated price'})+':* USD '+pe.usd+' × '+(TDS.pax+TDS.kid)+' = USD '+(pe.usd*(TDS.pax+TDS.kid))+' ('+L({id:'final dikonfirmasi admin',en:'final price confirmed by our team'})+')');
   M.push('*'+L({id:'Titik jemput',en:'Pick-up'})+':* '+($('tdPick').value.trim()||'-'),'','*'+L({id:'Nama',en:'Name'})+':* '+n.value.trim(),'*WhatsApp:* '+p.value.trim());

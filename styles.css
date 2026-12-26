@@ -780,7 +780,7 @@ span.lp-eyebrow.lp-rot{display:grid;width:max-content}
 .seo-note{font-size:14px!important}
 .seo-inline{width:100%;border-radius:16px;margin:4px 0 16px;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--card)}
 .seo-faq{margin-top:6px}
-.seo-faq summary{cursor:pointer;padding:16px 0;font-weight:600;color:var(--tx);font-size:16px}
+.seo-faq summary{cursor:pointer;padding:16px 32px 16px 0;font-weight:600;color:var(--tx);font-size:16px}
 .seo-faq details p{margin:0 0 16px}
 .seo-ctabox{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:48px 0 8px;padding:24px 26px;border-radius:18px;background:linear-gradient(120deg,#003dc5,#0b2a72);color:#fff}
 .seo-ctabox b{display:block;font-size:20px;margin-bottom:4px}
@@ -1123,3 +1123,8 @@ html:not([lang="en"]) .seo-page .i-en{display:none}
 .gpk2-ph picture,.dm-hero picture{display:contents}
 @media (max-width:640px){.gpk2-ph.is-poster img,.dm-hero.is-poster img{object-position:center}.dm-hero.is-poster{aspect-ratio:4/3}}
 .gpk2.feat .gpk2-ph.is-poster img{object-position:center}
+/* HP: tombol melayang tidak menutupi bar Pesan; input 16px agar iOS tidak zoom */
+@media (max-width:640px){body.has-bar .fabs{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:980px){.ff input,.ff select,.ff textarea,.tdb-f input{font-size:16px}}
+@media (min-width:981px){.hero.tour-hero h1{font-size:clamp(40px,5vw,66px)}.hero.tour-hero h1 em{white-space:nowrap}}
+#tdBook{scroll-margin-top:96px}
