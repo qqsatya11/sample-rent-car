@@ -970,7 +970,7 @@ function renderDests(){
 }
 function tourDetail(id){
   var p=TPKGS.filter(function(x){return x.id===id;})[0]; if(!p) return;
-  var picks=p.pick.map(function(k){var d=destById(k);return '<li class="tpk-o" onclick="dmClose();destDetail(\''+d.id+'\')">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b><small>'+L(d.time)+'</small></span></li>';}).join('');
+  var picks=p.pick.map(function(k){var d=destById(k);return '<li class="tpk-o" onclick="dmClose();destDetail(\''+d.id+'\')">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b></span></li>';}).join('');
   var h='<div class="dm-hero"><img src="'+p.img+'" alt="'+p.name+'"><span class="gpk2-dur">'+L(p.dur)+'</span></div>'+
    '<div class="dm-in"><span class="dm-kick">'+L(p.loc)+'</span><h3>'+p.name+'</h3><p class="dm-lead">'+L(p.desc)+'</p>'+
    '<div class="dm-price q"><b>USD '+(TPR.pkg[p.id]?TPR.pkg[p.id].wd.usd:'–')+'</b><p>'+L({id:'per orang',en:'per person'})+'</p></div>'+
@@ -987,7 +987,7 @@ function destDetail(id){
   var d=destById(id); if(!d) return;
   var pk=TPKGS.filter(function(p){return p.pick.indexOf(id)>-1;})[0];
   var h='<div class="dm-hero crs-ph-bg"><span class="dm-ph">'+d.short+'</span>'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="'+d.name+'" onerror="this.remove()">':'')+'<span class="gpk2-dur">'+dRegionLabel(d.region)+'</span></div>'+
-   '<div class="dm-in"><span class="dm-kick">'+L({id:'Destinasi satuan',en:'Single destination'})+' · '+L(d.time)+'</span><h3>'+d.name+'</h3><p class="dm-lead">'+L(d.desc)+'</p>'+
+   '<div class="dm-in"><span class="dm-kick">'+L({id:'Destinasi satuan',en:'Single destination'})+'</span><h3>'+d.name+'</h3><p class="dm-lead">'+L(d.desc)+'</p>'+
    '<h4>'+L({id:'Sorotan',en:'Highlights'})+'</h4>'+dmList(L(d.hl))+
    '<div class="dm-price q"><b>'+L({id:'Harga menyusul',en:'Price coming soon'})+'</b><p>'+L({id:'Sudah termasuk transport pulang-pergi dari area Bandung dan tiket masuk.',en:'Includes return transport from Bandung and the entrance ticket.'})+'</p></div>'+
    '<h4>'+L({id:'Sudah termasuk',en:'Included'})+'</h4>'+dmList(L({id:['Kendaraan, sopir, BBM, dan parkir','Tiket masuk '+d.name,'Jemput dan antar di area Bandung'],en:['Vehicle, driver, fuel and parking','Entrance ticket to '+d.name,'Pick-up and drop-off within Bandung']}))+
@@ -1112,7 +1112,7 @@ function renderTourDetail(){
   tdGal(x.gal);
   var facts=[[IC_.clock,isP?L({id:'Maks. 12 jam',en:'Up to 12 hours'}):L(dDurLbl(o))]].concat(isP?[]:[[IC_.pin,L(dOnsite(o))]]).concat([[IC_.car,L({id:'Jemput & antar di Bandung',en:'Bandung pick-up & drop-off'})],[IC_.tix,L(o.raft?{id:'Tiket & perlengkapan rafting termasuk',en:'Rafting ticket & gear included'}:{id:'Tiket masuk termasuk',en:'Entrance tickets included'})],[IC_.grp,L({id:'Satu kendaraan untuk grup Anda',en:'One vehicle for your group'})]]);
   $('tdFacts').innerHTML=facts.map(function(f){return '<li>'+f[0]+'<span>'+f[1]+'</span></li>';}).join('');
-  var picks=isP?o.pick.map(function(id){var d=destById(id);return '<li class="tpk-o" onclick="tdLb(\''+d.id+'\')" role="button" tabindex="0">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b><small>'+L(d.time)+'</small></span></li>';}).join(''):'';
+  var picks=isP?o.pick.map(function(id){var d=destById(id);return '<li class="tpk-o" onclick="tdLb(\''+d.id+'\')" role="button" tabindex="0">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b></span></li>';}).join(''):'';
   var itin=isP?[[ '08.00',L({id:'Penjemputan',en:'Pick-up'}),L({id:'Dijemput di hotel, stasiun, atau alamat Anda di area Bandung.',en:'Pick-up at your hotel, station or address in Bandung.'})],
     ['',L({id:'Destinasi pilihan 1',en:'Your destination 1'}),L({id:'Destinasi pertama dari 2 pilihan Anda. Tiket masuk sudah termasuk.',en:'The first of your 2 picks. Entrance ticket included.'})],
     ['',L({id:'Makan siang',en:'Lunch'}),L({id:'Kami antar ke restoran pilihan Anda (biaya makan sendiri).',en:'We drive you to the restaurant of your choice (meals at your own cost).'})],
