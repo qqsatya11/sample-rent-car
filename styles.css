@@ -1131,3 +1131,10 @@ html:not([lang="en"]) .seo-page .i-en{display:none}
 /* 5 paket tour: 2 kartu besar + 3 kartu */
 @media (min-width:1100px){#paket #tpkGrid{grid-template-columns:repeat(6,1fr)}#tpkGrid .tpk{grid-column:span 2}#tpkGrid .tpk:nth-child(-n+2){grid-column:span 3}#tpkGrid .tpk:nth-child(n+3) h3{font-size:24px}}
 @media (min-width:641px) and (max-width:1099px){#tpkGrid .tpk:last-child:nth-child(odd){grid-column:1/-1}#tpkGrid .tpk:last-child:nth-child(odd) .gpk2-ph{aspect-ratio:16/7}}
+/* Harga tour: rupiah besar, USD kecil */
+.tdc-pr .usd,.gpk2-price .usd,.tdb-price .usd,.tdp-tbl .usd,.tdp-bar .usd{font-size:12.5px;font-weight:500;color:var(--tx-dim);white-space:nowrap}
+.tdc-pr b{display:block;font-size:19px;white-space:nowrap}.tdc-pr .usd{display:block}
+#tpkGrid .gpk2-price b{white-space:nowrap}#tpkGrid .gpk2-price .mp{flex-basis:100%}
+.tdb-price>.usd{display:block;font-size:13.5px}.tdp-tbl td b{font-size:17px}.tdp-bar b{font-size:18px;white-space:nowrap}
+@media (max-width:480px){.tdc-pr b{font-size:16.5px}.tdc-pr .usd{font-size:12px}}
+@media (max-width:640px){#tpkGrid .gpk2-price{padding:10px}#tpkGrid .gpk2-price b{font-size:21px}#tpkGrid .gpk2-price .mp{font-size:11.5px;letter-spacing:-.01em}}
