@@ -931,7 +931,7 @@ function raftInfo(o){return {id:['Usia minimal '+o.age+' tahun. Anak di bawah us
 var TINC={id:['Kendaraan, sopir, BBM, dan parkir','Tiket masuk destinasi pilihan','Jemput dan antar di area Bandung'],en:['Vehicle, driver, fuel and parking','Entrance tickets to your chosen destinations','Pick-up and drop-off within Bandung']};
 var TEXC={id:'Makan, belanja pribadi, tiket destinasi tambahan di luar pilihan, dan tips.',en:'Meals, personal shopping, entrance to extra destinations beyond your picks, and tips.'};
 // Harga acuan: Paket_Wisata_19_Destinasi_Bandung_tiap_destinasi_1.xlsx (29 Des 2026, versi 3), tarif WNA, dasar 2 orang, Avanza 800rb WD / 900rb WE.
-// Destinasi WD = kolom O, WE = kolom R di 'RAB Paket Wisata 18 Destinasi - koreksi.xlsx' (parkir 50rb per mobil, dibagi jumlah peserta).
+// Kurs 18.400 (sama dengan tim analis). Destinasi WD = kolom M, WE = kolom P di 'RAB Paket Wisata 18 Destinasi - koreksi.xlsx' (parkir 50rb per mobil, dibagi jumlah peserta).
 // Paket = sheet Package (margin 30%, kurs 18.400, parkir 50rb per destinasi per mobil). Rafting tidak ada di file: rumus destinasi yang sama + tiket hasil riset.
 var TPR={pkg:{lembang:{wd:{usd:57,sgd:73,idr:1046500},we:{usd:70,sgd:91,idr:1293500},ex:{id:'Lembang Park & Zoo + Tangkuban Parahu',en:'Lembang Park & Zoo + Tangkuban Parahu'}},
  city:{wd:{usd:69,sgd:88,idr:1261000},we:{usd:79,sgd:102,idr:1456000},ex:{id:'Saung Angklung Udjo + Trans Studio Bandung',en:'Saung Angklung Udjo + Trans Studio Bandung'}},
@@ -939,7 +939,7 @@ var TPR={pkg:{lembang:{wd:{usd:57,sgd:73,idr:1046500},we:{usd:70,sgd:91,idr:1293
  village:{wd:{usd:45,sgd:57,idr:819000},we:{usd:48,sgd:62,idr:884000}},
  zoo:{wd:{usd:52,sgd:67,idr:955500},we:{usd:58,sgd:75,idr:1072500}},
  volcano:{wd:{usd:65,sgd:83,idr:1189500},we:{usd:75,sgd:97,idr:1384500}}},
- dst:{'tangkuban':{wd:47,we:59},'kawah-putih':{wd:42,we:45},'floating-market':{wd:36,we:39},'great-asia-africa':{wd:36,we:40},'farmhouse':{wd:36,we:39},'trans-studio':{wd:61,we:72},'udjo':{wd:42,we:45},'dusun-bambu':{wd:36,we:39},'situ-patenggang':{wd:43,we:50},'orchid-forest':{wd:40,we:44},'lembang-park-zoo':{wd:42,we:49},'lodge-maribaya':{wd:37,we:41},'nimo':{wd:37,we:41},'ranca-upas':{wd:36,we:40},'situ-cileunca':{wd:34,we:38},'rafting-pangalengan':{wd:46,we:49},'rafting-ciater':{wd:45,we:49},'skyward':{wd:36,we:40},'castello':{wd:35,we:39},'autopia':{wd:63,we:73}}};
+ dst:{'tangkuban':{wd:48,we:59},'kawah-putih':{wd:42,we:45},'floating-market':{wd:36,we:39},'great-asia-africa':{wd:36,we:40},'farmhouse':{wd:36,we:39},'trans-studio':{wd:61,we:72},'udjo':{wd:42,we:45},'dusun-bambu':{wd:36,we:39},'situ-patenggang':{wd:43,we:50},'orchid-forest':{wd:40,we:44},'lembang-park-zoo':{wd:42,we:49},'lodge-maribaya':{wd:38,we:41},'nimo':{wd:37,we:41},'ranca-upas':{wd:36,we:40},'situ-cileunca':{wd:34,we:38},'rafting-pangalengan':{wd:46,we:49},'rafting-ciater':{wd:45,we:49},'skyward':{wd:36,we:40},'castello':{wd:35,we:39},'autopia':{wd:63,we:73}}};
 function rp(n){return 'Rp'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function tPrFrom(kind,id){if(kind==='pkg'){var p=TPR.pkg[id];return p?p.wd.usd:null;}var d=TPR.dst[id];return d?d.wd:null;}
 // Tanggal merah + cuti bersama 2027 di hari kerja (SKB 3 Menteri 15 Sep 2026). Tambah daftar tahun berikutnya di sini.
