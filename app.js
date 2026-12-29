@@ -921,9 +921,9 @@ var TINC={id:['Kendaraan, sopir, BBM, dan parkir','Tiket masuk destinasi pilihan
 var TEXC={id:'Makan, belanja pribadi, tiket destinasi tambahan di luar pilihan, dan tips.',en:'Meals, personal shopping, entrance to extra destinations beyond your picks, and tips.'};
 // Harga acuan: Paket_Wisata_19_Destinasi_Bandung_tiap_destinasi_1.xlsx (29 Des 2026, versi 3), tarif WNA, dasar 2 orang, Avanza 800rb WD / 900rb WE.
 // Destinasi WD = kolom O, WE = kolom R di 'RAB Paket Wisata 18 Destinasi - koreksi.xlsx' (parkir 50rb per mobil, dibagi jumlah peserta).
-// Paket = sheet Package (margin 30%, kurs 18.400). Rafting tidak ada di file: rumus destinasi yang sama + tiket hasil riset.
-var TPR={pkg:{lembang:{wd:{usd:55,sgd:71,idr:1014000},we:{usd:69,sgd:88,idr:1261000},ex:{id:'Lembang Park & Zoo + Tangkuban Parahu',en:'Lembang Park & Zoo + Tangkuban Parahu'}},
- city:{wd:{usd:67,sgd:86,idr:1228500},we:{usd:77,sgd:100,idr:1423500},ex:{id:'Saung Angklung Udjo + Trans Studio Bandung',en:'Saung Angklung Udjo + Trans Studio Bandung'}}},
+// Paket = sheet Package (margin 30%, kurs 18.400, parkir 50rb per destinasi per mobil). Rafting tidak ada di file: rumus destinasi yang sama + tiket hasil riset.
+var TPR={pkg:{lembang:{wd:{usd:57,sgd:73,idr:1046500},we:{usd:70,sgd:91,idr:1293500},ex:{id:'Lembang Park & Zoo + Tangkuban Parahu',en:'Lembang Park & Zoo + Tangkuban Parahu'}},
+ city:{wd:{usd:69,sgd:88,idr:1261000},we:{usd:79,sgd:102,idr:1456000},ex:{id:'Saung Angklung Udjo + Trans Studio Bandung',en:'Saung Angklung Udjo + Trans Studio Bandung'}}},
  dst:{'tangkuban':{wd:47,we:59},'kawah-putih':{wd:42,we:45},'floating-market':{wd:36,we:39},'great-asia-africa':{wd:36,we:40},'farmhouse':{wd:36,we:39},'trans-studio':{wd:61,we:72},'udjo':{wd:42,we:45},'dusun-bambu':{wd:36,we:39},'situ-patenggang':{wd:43,we:50},'orchid-forest':{wd:40,we:44},'lembang-park-zoo':{wd:42,we:49},'lodge-maribaya':{wd:37,we:41},'nimo':{wd:37,we:41},'ranca-upas':{wd:36,we:40},'situ-cileunca':{wd:34,we:38},'rafting-pangalengan':{wd:46,we:49},'rafting-ciater':{wd:45,we:49},'skyward':{wd:36,we:40},'castello':{wd:35,we:39},'autopia':{wd:63,we:73}}};
 function rp(n){return 'Rp'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function tPrFrom(kind,id){if(kind==='pkg'){var p=TPR.pkg[id];return p?p.wd.usd:null;}var d=TPR.dst[id];return d?d.wd:null;}
