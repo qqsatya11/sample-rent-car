@@ -406,7 +406,7 @@ var PKGS = [
    inc:{id:['Green fee 3 ronde','Hotel Santika bintang 4 atau setara dengan sarapan, 2 malam','Transport dari tiba sampai pulang'],en:['Green fees for 3 rounds','4-star Santika hotel or similar with breakfast, 2 nights','Transport from arrival to return']},
    incl:{id:['Hari 1: Sedayu Indo Golf, Royale Jakarta, atau Gading Raya','Hari 2 dan 3: Riverside, Rancamaya, Sentul Highlands, atau Rainbow Hills','Hotel Santika bintang 4 atau setara, dengan sarapan'],
          en:['Day 1: Sedayu Indo Golf, Royale Jakarta or Gading Raya','Days 2 and 3: Riverside, Rancamaya, Sentul Highlands or Rainbow Hills','4-star Santika hotel or similar, with breakfast']}},
-  {id:'bandung-whoosh', price:{twin:571,single:684,surch:62,nowas:true}/* poster: SGD 737 / 883 / 80, kurs 14.250/18.400 */, cat:'bandung', img:'assets/paket/bandung-whoosh-cover.jpg', poster:true, imgM:'assets/paket/bandung-whoosh-mobile.jpg', ic:'car,flag,hotel,train', name:'Bandung Whoosh',
+  {id:'bandung-whoosh', price:{twin:571,single:684,surch:62}/* poster: SGD 737 / 883 / 80, kurs 14.250/18.400 */, cat:'bandung', img:'assets/paket/bandung-whoosh-cover.jpg', poster:true, imgM:'assets/paket/bandung-whoosh-mobile.jpg', ic:'car,flag,hotel,train', name:'Bandung Whoosh',
    dur:{id:'4 hari 3 malam · 4 ronde',en:'4 days 3 nights · 4 rounds'}, loc:{id:'Jakarta · Bandung',en:'Jakarta · Bandung'},
    desc:{id:'Satu ronde di Jakarta, lalu naik Whoosh ke Bandung untuk tiga ronde di lapangan bersejarah dan dataran tinggi.',en:'One round in Jakarta, then the Whoosh to Bandung for three rounds on heritage and highland courses.'},
    days:[{id:['Tiba di Bandara Soekarno-Hatta, tee off di Suvarna Jakarta Golf Club atau Royale Jakarta Golf Club','Naik Whoosh ke Bandung setelah golf','Antar ke Hotel Santika (Bandung) atau setara, lalu antar makan malam (opsional)'],en:['Arrive at Soekarno-Hatta Airport and tee off at Suvarna Jakarta Golf Club or Royale Jakarta Golf Club','Transfer to Bandung by Whoosh after golf','Transfer to Santika (Bandung) or equivalent, then to dinner (optional)']},
@@ -649,8 +649,8 @@ var PAGE_META = {
         en:["Cabin Trans: Indonesia Golf Packages & Bandung Tours", "Bogor and Bandung golf packages plus Lembang and Bandung City tours, with transport, driver and tickets arranged from arrival to return."]},
   golf:{id:["Paket Golf Bogor & Bandung, Transport Premium | Cabin Trans", "Paket golf Bogor Swing, Bogor Classic, dan Bandung Whoosh mulai USD 428 per orang, termasuk green fee, hotel, dan transport dari tiba sampai pulang."],
         en:["Bogor & Bandung Golf Packages with Transport | Cabin Trans", "Bogor Swing, Bogor Classic and Bandung Whoosh golf packages from USD 428 per person, with green fees, hotel and transport from arrival to return."]},
-  tour:{id:["Paket Tour Bandung & Lembang Mulai Rp390.000 | Cabin Trans", "Paket tour Lembang dan Kota Bandung, plus 20 destinasi satuan. Transport, sopir, BBM, parkir, dan tiket masuk sudah termasuk. Minimal 2 orang."],
-        en:["Bandung & Lembang Tour Packages from IDR 390,000 | Cabin Trans", "Lembang and Bandung City tour packages plus 20 single destinations. Transport, driver, fuel, parking and entrance tickets included. Minimum 2 people."]}
+  tour:{id:["Paket Tour Bandung & Lembang Mulai USD 21 | Cabin Trans", "Paket tour Lembang dan Kota Bandung, plus 20 destinasi satuan. Transport, sopir, BBM, parkir, dan tiket masuk sudah termasuk. Minimal 2 orang."],
+        en:["Bandung & Lembang Tour Packages from USD 21 | Cabin Trans", "Lembang and Bandung City tour packages plus 20 single destinations. Transport, driver, fuel, parking and entrance tickets included. Minimum 2 people."]}
 };
 function applyStatic(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -939,28 +939,46 @@ var RINC={id:['Kendaraan, sopir, BBM, dan parkir','Tiket rafting dan akses lokas
 function raftInfo(o){return {id:['Usia minimal '+o.age+' tahun. Anak di bawah usia itu tidak ikut rafting; tanyakan dulu ke admin','Tidak untuk ibu hamil atau yang memiliki riwayat penyakit jantung, epilepsi, asma, atau cedera tulang yang belum pulih','Minimal '+o.min+' peserta per pemesanan; grup lebih kecil silakan tanya admin','Jadwal bergantung pada debit air dan cuaca. Keputusan operator di lokasi berlaku demi keselamatan'],en:['Minimum age '+o.age+'. Younger children cannot join the rafting; please ask us first','Not suitable during pregnancy, or with a history of heart disease, epilepsy, asthma or an unhealed bone injury','At least '+o.min+' people per booking; for smaller groups, please ask us','Runs depend on water level and weather. The operator on site has the final say on safety']};}
 var TINC={id:['Kendaraan, sopir, BBM, dan parkir','Tiket masuk destinasi pilihan','Jemput dan antar di area Bandung'],en:['Vehicle, driver, fuel and parking','Entrance tickets to your chosen destinations','Pick-up and drop-off within Bandung']};
 var TEXC={id:'Makan, belanja pribadi, tiket destinasi tambahan di luar pilihan, dan tips.',en:'Meals, personal shopping, entrance to extra destinations beyond your picks, and tips.'};
-// Harga acuan: 'RAB Paket Wisata 18 Destinasi - Bandung 6jam.xlsx' (29 Des 2026), tarif WNA, dasar 2 orang, kurs 18.400. Harga disimpan dalam rupiah, USD dihitung dari kurs.
+// Harga acuan: 'RAB Paket Wisata 18 Destinasi - Bandung 6jam.xlsx' (29 Des 2026), tarif WNA, dasar 2 orang, kurs 18.400. Sejak 30 Des 2026 harga disimpan dalam USD (hasil RAB dibagi 18.400, dibulatkan).
 // Destinasi satuan: sheet Paket Per Destinasi kolom K (WD) dan N (WE), mobil 6 jam 500rb, margin 30%. WE ikut dibulatkan ke atas per 5.000 seperti WD.
 // Paket: sheet Package dan Paket Set Lembang (mobil 12 jam, margin 30%).
 // Rafting tidak ada di RAB: rumus yang sama + tiket hasil riset (Ciater 170rb mobil 6 jam, Pangalengan 175rb mobil 12 jam karena 8 jam).
-var TPR={pkg:{lembang:{wd:{usd:57,sgd:73,idr:1046500},we:{usd:70,sgd:91,idr:1293500},ex:{id:'Lembang Park & Zoo + Tangkuban Parahu',en:'Lembang Park & Zoo + Tangkuban Parahu'}},
- city:{wd:{usd:69,sgd:88,idr:1261000},we:{usd:79,sgd:102,idr:1456000},ex:{id:'Saung Angklung Udjo + Trans Studio Bandung',en:'Saung Angklung Udjo + Trans Studio Bandung'}},
+var TPR={pkg:{lembang:{wd:57,we:70,ex:{id:'Lembang Park & Zoo + Tangkuban Parahu',en:'Lembang Park & Zoo + Tangkuban Parahu'}},
+ city:{wd:69,we:79,ex:{id:'Saung Angklung Udjo + Trans Studio Bandung',en:'Saung Angklung Udjo + Trans Studio Bandung'}},
  // sheet Paket Set Lembang: Set 2, Set 4, Set 5
- village:{wd:{usd:45,sgd:57,idr:819000},we:{usd:48,sgd:62,idr:884000}},
- zoo:{wd:{usd:52,sgd:67,idr:955500},we:{usd:58,sgd:75,idr:1072500}},
- volcano:{wd:{usd:65,sgd:83,idr:1189500},we:{usd:75,sgd:97,idr:1384500}}},
- dst:{'tangkuban':{wd:620000,we:750000},'kawah-putih':{wd:520000,we:520000},'floating-market':{wd:410000,we:410000},'great-asia-africa':{wd:425000,we:425000},'farmhouse':{wd:410000,we:410000},'trans-studio':{wd:845000,we:975000},'udjo':{wd:515000,we:515000},'dusun-bambu':{wd:410000,we:410000},'situ-patenggang':{wd:535000,we:600000},'orchid-forest':{wd:490000,we:490000},'lembang-park-zoo':{wd:530000,we:580000},'lodge-maribaya':{wd:445000,we:445000},'nimo':{wd:440000,we:440000},'ranca-upas':{wd:425000,we:425000},'situ-cileunca':{wd:390000,we:390000},'skyward':{wd:425000,we:425000},'castello':{wd:400000,we:410000},'autopia':{wd:880000,we:985000},'rafting-pangalengan':{wd:780000,we:845000},'rafting-ciater':{wd:580000,we:580000}}};
-function rp(n){return 'Rp'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
-var KURS=18400;
-function idr(n){var t=String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');return L({id:'Rp'+t.replace(/,/g,'.'),en:'IDR '+t});}
-function usdOf(n){return 'USD '+Math.round(n/KURS);}
+ village:{wd:45,we:48},
+ zoo:{wd:52,we:58},
+ volcano:{wd:65,we:75}},
+ dst:{'tangkuban':{wd:34,we:41},'kawah-putih':{wd:28,we:28},'floating-market':{wd:22,we:22},'great-asia-africa':{wd:23,we:23},'farmhouse':{wd:22,we:22},'trans-studio':{wd:46,we:53},'udjo':{wd:28,we:28},'dusun-bambu':{wd:22,we:22},'situ-patenggang':{wd:29,we:33},'orchid-forest':{wd:27,we:27},'lembang-park-zoo':{wd:29,we:32},'lodge-maribaya':{wd:24,we:24},'nimo':{wd:24,we:24},'ranca-upas':{wd:23,we:23},'situ-cileunca':{wd:21,we:21},'skyward':{wd:23,we:23},'castello':{wd:22,we:22},'autopia':{wd:48,we:54},'rafting-pangalengan':{wd:42,we:46},'rafting-ciater':{wd:32,we:32}}};
+// Harga tour berpatokan pada USD. Mata uang lain dihitung dari USD dengan kurs tetap di FX: ubah angka di sini bila kurs diperbarui.
+// Acuan tim analis: USD 18.400 dan SGD 14.250; MYR 4.450 (kurs tengah akhir Des 2026). Golf tidak memakai ini, tetap USD.
+var FX={USD:1,IDR:18400,SGD:18400/14250,MYR:18400/4450},CURS=['USD','SGD','MYR','IDR'],CUR_CC={ID:'IDR',SG:'SGD',MY:'MYR'},CUR='USD';
+function fxOne(n,c){var v=n*FX[c];return c==='IDR'?Math.round(v/1000)*1000:Math.round(v);}
+function fxFmt(v,c){var t=String(v).replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='en'?',':'.');return c==='IDR'&&LANG!=='en'?'Rp'+t:c+' '+t;}
+function mny(n,q){return fxFmt(fxOne(n,CUR)*(q||1),CUR);}
+function mny2(n,q){return CUR==='USD'?'± '+fxFmt(fxOne(n,'IDR')*(q||1),'IDR'):fxFmt(n*(q||1),'USD');}
+function mnyWa(n,q){return ['USD','IDR'].filter(function(c){return c!==CUR;}).map(function(c){return fxFmt(fxOne(n,c)*q,c);}).join(' / ');}
+function curSel(){return '<label class="cur-l"><span>'+L({id:'Mata uang',en:'Currency'})+'</span><select class="cur-s" onchange="setCur(this.value)">'+CURS.map(function(c){return '<option value="'+c+'"'+(c===CUR?' selected':'')+'>'+c+'</option>';}).join('')+'</select></label>';}
+function curShow(c){if(!FX[c]||c===CUR)return;CUR=c;renderTourPage();}
+function setCur(c){try{localStorage.setItem('ct-cur',c);}catch(e){}window.__curPick=1;curShow(c);}
+function renderCurBars(){[].forEach.call(document.querySelectorAll('[data-curbar]'),function(e){e.innerHTML=curSel();});}
+// Urutan: pilihan pengunjung, lalu negara dari Cloudflare (/cdn-cgi/trace). Zona waktu hanya tebakan awal sampai negara terbaca.
+function curInit(){
+  if(!$('tpkGrid')&&!$('destGrid')&&!$('tdp'))return;
+  var m=null;try{m=localStorage.getItem('ct-cur');}catch(e){}
+  if(m&&FX[m]){CUR=m;return;}
+  var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  CUR=/Jakarta|Makassar|Jayapura|Pontianak/.test(z)?'IDR':/Singapore/.test(z)?'SGD':/Kuala_Lumpur|Kuching/.test(z)?'MYR':'USD';
+  if(!window.fetch)return;
+  fetch('/cdn-cgi/trace',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var c=/^loc=([A-Z]{2})$/m.exec(t);if(c&&!window.__curPick)curShow(CUR_CC[c[1]]||'USD');}).catch(function(){});
+}
 function minPax(o){return 'min. '+((o&&o.min)||TMIN)+' pax';}
-function tPrFrom(kind,id){if(kind==='pkg'){var p=TPR.pkg[id];return p?p.wd.idr:null;}var d=TPR.dst[id];return d?d.wd:null;}
+function tPrFrom(kind,id){if(kind==='pkg'){var p=TPR.pkg[id];return p?p.wd:null;}var d=TPR.dst[id];return d?d.wd:null;}
 // Tanggal merah + cuti bersama 2027 di hari kerja (SKB 3 Menteri 15 Sep 2026). Tambah daftar tahun berikutnya di sini.
 var HOLI=['2027-01-01','2027-01-05','2027-02-05','2027-03-08','2027-03-09','2027-03-10','2027-03-11','2027-03-12','2027-03-15','2027-03-25','2027-03-26','2027-05-06','2027-05-17','2027-05-18','2027-05-19','2027-05-20','2027-06-01','2027-08-17','2027-12-24'];
 function tPrDay(kind,id,dateStr){var we=false;if(dateStr){var g=new Date(dateStr+'T00:00:00').getDay();we=(g===0||g===6||HOLI.indexOf(dateStr)>-1);}
- if(kind==='pkg'){var p=TPR.pkg[id];if(!p)return null;return {idr:(we?p.we:p.wd).idr,we:we};}var d=TPR.dst[id];return d?{idr:we?d.we:d.wd,we:we}:null;}
-function tPriceTbd(id){var p=TPR.pkg[id];if(!p)return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>USD –</b></div>';return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>'+idr(p.wd.idr)+'</b><small class="usd">± '+usdOf(p.wd.idr)+'</small><small class="mp">'+L({id:'per orang',en:'per person'})+' · '+minPax()+'</small></div>';}
+ if(kind==='pkg'){var p=TPR.pkg[id];if(!p)return null;return {usd:we?p.we:p.wd,we:we};}var d=TPR.dst[id];return d?{usd:we?d.we:d.wd,we:we}:null;}
+function tPriceTbd(id){var p=TPR.pkg[id];if(!p)return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>USD –</b></div>';return '<div class="gpk2-price"><span>'+L({id:'Mulai dari',en:'From'})+'</span><b>'+mny(p.wd)+'</b><small class="usd">'+mny2(p.wd)+'</small><small class="mp">'+L({id:'per orang',en:'per person'})+' · '+minPax()+'</small></div>';}
 function renderTourPkgs(){
   var el=$('tpkGrid'); if(!el) return;
   if(!el.getAttribute('data-dm')){el.setAttribute('data-dm','1');el.addEventListener('click',function(e){if(e.target.closest('button:not([data-detail]),a'))return;var c=e.target.closest('.gpk2');if(c)location.href='tour-detail.html#p='+c.getAttribute('data-pid');});}
@@ -995,7 +1013,7 @@ function renderDests(){
       '<div class="tdc-ph">'+(DESTS.indexOf(d)<3?'<span class="tdc-rk">'+L({id:'Terpopuler',en:'Most visited'})+' #'+(DESTS.indexOf(d)+1)+'</span>':'')+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="'+d.name+'" loading="lazy">'+pcr('tour/'+d.img):'<span class="tdc-in">'+d.short+'</span>')+'</div>'+
       '<div class="tdc-bd"><span class="tdc-loc">'+PIN+dLoc(d)+'</span><h3>'+d.name+'</h3>'+
       '<p class="tdc-sub">'+L({id:dHrs(d)+' jam',en:dHrs(d)+' hours'})+' · '+L(d.raft?{id:'Termasuk transport & rafting',en:'Transport & rafting included'}:{id:'Termasuk transport & tiket',en:'Transport & ticket included'})+'</p>'+
-      '<div class="tdc-pr"><b>'+idr(tPrFrom('dst',d.id))+'</b><span class="usd">± '+usdOf(tPrFrom('dst',d.id))+'</span><small>'+L({id:'per orang',en:'per person'})+' · '+minPax(d)+'</small></div></div></a>';
+      '<div class="tdc-pr"><b>'+mny(tPrFrom('dst',d.id))+'</b><span class="usd">'+mny2(tPrFrom('dst',d.id))+'</span><small>'+L({id:'per orang',en:'per person'})+' · '+minPax(d)+'</small></div></div></a>';
   }).join('');
 }
 function tourDetail(id){
@@ -1003,7 +1021,7 @@ function tourDetail(id){
   var picks=p.pick.map(function(k){var d=destById(k);return '<li class="tpk-o" onclick="dmClose();destDetail(\''+d.id+'\')">'+(d.img?'<img src="assets/tour/'+d.img+'.jpg" alt="">':'<span class="tpk-ph">'+d.short+'</span>')+'<span><b>'+d.name+'</b></span></li>';}).join('');
   var h='<div class="dm-hero"><img src="'+p.img+'" alt="'+p.name+'"><span class="gpk2-dur">'+L(p.dur)+'</span></div>'+
    '<div class="dm-in"><span class="dm-kick">'+L(p.loc)+'</span><h3>'+p.name+'</h3><p class="dm-lead">'+L(p.desc)+'</p>'+
-   '<div class="dm-price q"><b>'+idr(TPR.pkg[p.id].wd.idr)+'</b><p>± '+usdOf(TPR.pkg[p.id].wd.idr)+' · '+L({id:'per orang',en:'per person'})+' · '+minPax()+'</p></div>'+
+   '<div class="dm-price q"><b>'+mny(TPR.pkg[p.id].wd)+'</b><p>'+mny2(TPR.pkg[p.id].wd)+' · '+L({id:'per orang',en:'per person'})+' · '+minPax()+'</p></div>'+
    '<h4>'+L(p.fix?{id:'1. Destinasi',en:'1. Destinations'}:{id:'1. Pilih 2 destinasi',en:'1. Pick 2 destinations'})+'</h4><ul class="tpk-opts">'+picks+'</ul>'+
    '<h4>'+L({id:'2. Bonus bila waktu masih tersedia',en:'2. Extras if time allows'})+'</h4>'+dmList(L({id:['City tour gratis: Gedung Sate, Alun-Alun Bandung, Braga, sesuai permintaan','Diantar belanja: factory outlet, Jl. Cihampelas, Jl. Riau, Rumah Mode, PVJ','Tempat oleh-oleh: Kartika Sari, Brownies Amanda, Bolu Susu Lembang'],en:['Free city tour: Gedung Sate, Alun-Alun Bandung, Braga, on request','Shopping stops: factory outlets, Jl. Cihampelas, Jl. Riau, Rumah Mode, PVJ','Local treats: Kartika Sari, Brownies Amanda, Bolu Susu Lembang']}))+
    (p.eat?'<h4>'+L({id:'3. Makan dengan pemandangan (opsional)',en:'3. Dinner with a view (optional)'})+'</h4><p class="dm-sub">'+L({id:'Kami antar ke restoran pilihan Anda. Biaya makan tidak termasuk.',en:'We drive you to the restaurant of your choice. Meals are not included.'})+'</p>'+dmList(p.eat):'')+
@@ -1044,7 +1062,7 @@ function tourSubmit(ev){
   M.push('','*'+L({id:'Nama',en:'Name'})+':* '+n.value.trim(),'*WhatsApp:* '+p.value.trim());
   try{window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(M.join('\n')),'_blank','noopener');}catch(e){}
 }
-function renderTourPage(){renderTourPkgs();renderDestFilters();renderDests();fillTour();renderTourDetail();}
+function renderTourPage(){renderCurBars();renderTourPkgs();renderDestFilters();renderDests();fillTour();renderTourDetail();}
 /* ===== TOUR DETAIL PAGE (draft, Viator-style) ===== */
 var TPX={lembang:{gal:['assets/tour/pkg-lembang.jpg','assets/tour/dd/tangkuban/1.jpg','assets/tour/dd/lembang-park-zoo/2.jpg','assets/tour/dd/farmhouse/3.jpg','assets/tour/dd/floating-market/2.jpg','assets/tour/dd/great-asia-africa/3.jpg','assets/tour/dd/dusun-bambu/4.jpg','assets/tour/dd/lodge-maribaya/4.jpg','assets/tour/gedung-sate.jpg','assets/tour/cihampelas.jpg'],
   hl:{id:['Kawah gunung api Tangkuban Parahu dari bibir kawah','Pilih 2 dari 8 destinasi favorit Lembang','City tour, belanja, dan oleh-oleh tanpa biaya tambahan','Dijemput dan diantar kembali di area Bandung'],en:['Look into the Tangkuban Parahu volcano crater from its rim','Pick 2 of 8 favourite Lembang destinations','City tour, shopping and local treats at no extra cost','Pick-up and drop-off anywhere in Bandung']},
@@ -1090,7 +1108,7 @@ function tdBook(){var el=$('tdBook');if(!el)return;var it=tdItem(),o=it.o,isP=it
   var dv=($('tdDate')||{}).value||'',pu=($('tdPick')||{}).value||'',nm=($('tdName')||{}).value||'',ph=($('tdPhone')||{}).value||'';
   var tomorrow=new Date(Date.now()+864e5).toISOString().slice(0,10);
   var pd=tPrDay(it.kind,o.id,dv),ppl=TDS.pax+TDS.kid;
-  var h='<div class="tdb-price"><span>'+L({id:'Harga',en:'Price'})+'</span><b>'+(pd?idr(pd.idr):'–')+'</b>'+(pd?'<span class="usd">± '+usdOf(pd.idr)+'</span>':'')+'<small>'+L({id:'per orang',en:'per person'})+' · '+minPax(o)+(dv&&pd&&pd.we?' · '+L({id:'akhir pekan & libur',en:'weekends & holidays'}):'')+'</small>'+(pd?'<em class="tdb-est">'+L({id:'Estimasi',en:'Estimate'})+': '+idr(pd.idr)+' × '+ppl+' = <b>'+idr(pd.idr*ppl)+'</b> <span class="usd">(± '+usdOf(pd.idr*ppl)+')</span></em>':'')+'</div>'+
+  var h='<div class="tdb-price">'+curSel()+'<span>'+L({id:'Harga',en:'Price'})+'</span><b>'+(pd?mny(pd.usd):'–')+'</b>'+(pd?'<span class="usd">'+mny2(pd.usd)+'</span>':'')+'<small>'+L({id:'per orang',en:'per person'})+' · '+minPax(o)+(dv&&pd&&pd.we?' · '+L({id:'akhir pekan & libur',en:'weekends & holidays'}):'')+'</small>'+(pd?'<em class="tdb-est">'+L({id:'Estimasi',en:'Estimate'})+': '+mny(pd.usd)+' × '+ppl+' = <b>'+mny(pd.usd,ppl)+'</b> <span class="usd">('+mny2(pd.usd,ppl)+')</span></em>':'')+'</div>'+
    '<div class="tdb-row"><label class="tdb-f"><span>'+L({id:'Tanggal',en:'Date'})+'</span><input type="date" id="tdDate" min="'+tomorrow+'" value="'+dv+'" onchange="tdBook()"></label>'+
    '<div class="tdb-f"><span>'+L({id:'Peserta',en:'Travellers'})+'</span><div class="tdb-step"><button type="button" onclick="tdStep(\'pax\',-1)" aria-label="-">−</button><b>'+TDS.pax+' '+L({id:'dewasa',en:TDS.pax===1?'adult':'adults'})+'</b><button type="button" onclick="tdStep(\'pax\',1)" aria-label="+">+</button></div>'+
    '<div class="tdb-step sm"><button type="button" onclick="tdStep(\'kid\',-1)" aria-label="-">−</button><b>'+TDS.kid+' '+L(kidLbl(o))+'</b><button type="button" onclick="tdStep(\'kid\',1)" aria-label="+">+</button></div>'+'</div></div>';
@@ -1101,7 +1119,7 @@ function tdBook(){var el=$('tdBook');if(!el)return;var it=tdItem(),o=it.o,isP=it
    '<ul class="tdb-ok"><li>'+I.check+'<span>'+L({id:'Pesan sekarang, bayar setelah dikonfirmasi admin',en:'Book now, pay once our team confirms'})+'</span></li><li>'+I.check+'<span>'+L({id:'Konfirmasi ketersediaan via WhatsApp',en:'Availability confirmed on WhatsApp'})+'</span></li></ul>'+
    '<button type="button" class="tdb-ask" onclick="tourAsk(\''+o.name.replace(/'/g,"\\'")+'\')">'+IC_.wa+L({id:'Tanya dulu via WhatsApp',en:'Ask us first on WhatsApp'})+'</button>';
   el.innerHTML=h;
-  var bar=$('tdBar');if(bar)bar.innerHTML='<div><small>'+(isP?L({id:'Harga mulai',en:'From'}):L({id:'Per orang',en:'Per person'}))+' · '+minPax(o)+'</small><b>'+idr(tPrFrom(it.kind,o.id))+'</b> <span class="usd">± '+usdOf(tPrFrom(it.kind,o.id))+'</span></div><button type="button" class="btn btn-primary" onclick="document.getElementById(\'tdBook\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+L({id:'Pesan',en:'Book'})+'</button>';
+  var bar=$('tdBar');if(bar)bar.innerHTML='<div><small>'+(isP?L({id:'Harga mulai',en:'From'}):L({id:'Per orang',en:'Per person'}))+' · '+minPax(o)+'</small><b>'+mny(tPrFrom(it.kind,o.id))+'</b> <span class="usd">'+mny2(tPrFrom(it.kind,o.id))+'</span></div><button type="button" class="btn btn-primary" onclick="document.getElementById(\'tdBook\').scrollIntoView({behavior:\'smooth\',block:\'start\'})">'+L({id:'Pesan',en:'Book'})+'</button>';
 }
 function tdOrder(){var it=tdItem(),o=it.o,d=$('tdDate'),n=$('tdName'),p=$('tdPhone'),okp=p.value.replace(/[^0-9]/g,'').length>=9;
   if(!d.value){toast(L({id:'Pilih tanggal tur dulu',en:'Please choose a tour date'}));d.focus();return;}
@@ -1110,7 +1128,7 @@ function tdOrder(){var it=tdItem(),o=it.o,d=$('tdDate'),n=$('tdName'),p=$('tdPho
   var M=[L({id:'Halo Cabin Trans, saya ingin memesan:',en:'Hello Cabin Trans, I would like to book:'}),'','*'+o.name+'*',
    '*'+L({id:'Tanggal',en:'Date'})+':* '+fmtDate(d.value),'*'+L({id:'Peserta',en:'Travellers'})+':* '+TDS.pax+' '+L({id:'dewasa',en:TDS.pax===1?'adult':'adults'})+(TDS.kid?', '+TDS.kid+' '+L(o.raft?kidLbl(o):{id:'anak > 3 th',en:(TDS.kid===1?'child':'children')+' > 3 yo'}):'')];
   if(it.kind==='pkg')M.push('*'+L({id:'Destinasi',en:'Destinations'})+':* '+(o.fix?o.pick:TDS.sel).map(function(id){return destById(id).name;}).join(' + '));
-  var pe=tPrDay(it.kind,o.id,d.value);if(pe)M.push('*'+L({id:'Estimasi harga',en:'Estimated price'})+':* '+idr(pe.idr)+' × '+(TDS.pax+TDS.kid)+' = '+idr(pe.idr*(TDS.pax+TDS.kid))+' (± '+usdOf(pe.idr*(TDS.pax+TDS.kid))+', '+L({id:'final dikonfirmasi admin',en:'final price confirmed by our team'})+')');
+  var pe=tPrDay(it.kind,o.id,d.value);if(pe)M.push('*'+L({id:'Estimasi harga',en:'Estimated price'})+':* '+mny(pe.usd)+' × '+(TDS.pax+TDS.kid)+' = '+mny(pe.usd,TDS.pax+TDS.kid)+' ('+mnyWa(pe.usd,TDS.pax+TDS.kid)+', '+L({id:'final dikonfirmasi admin',en:'final price confirmed by our team'})+')');
   M.push('*'+L({id:'Titik jemput',en:'Pick-up'})+':* '+($('tdPick').value.trim()||'-'),'','*'+L({id:'Nama',en:'Name'})+':* '+n.value.trim(),'*WhatsApp:* '+p.value.trim());
   ctTrack('Lead',{content_name:'Tour '+o.name,content_category:'tour'});
   window.open('https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(M.join('\n')),'_blank','noopener');}
@@ -1137,12 +1155,12 @@ function tdLbGo(n){tdLbShow(TLB.i+n);}
 function tdLbX(){var el=$('tdLb');if(el)el.classList.remove('on');document.documentElement.style.overflow='';}
 function tdPriceTbl(it,o){var th='<table class="tdp-tbl"><thead><tr>';
  if(it.kind==='pkg'){var p=TPR.pkg[o.id];if(!p)return '';
-  return '<p class="tdp-note">'+L({id:'Harga per orang, minimal 2 orang per pemesanan. Harga tidak berubah berapa pun jumlah peserta. Anak di atas 3 tahun harga normal, usia 3 tahun ke bawah gratis.',en:'Per-person price, minimum 2 people per booking. The same price whatever your group size. Children over 3 pay the full price; ages 3 and under go free.'})+'</p>'+th+'<th>'+L({id:'Hari',en:'Day'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+
-  '<tr><td>'+L({id:'Hari kerja (Senin–Jumat)',en:'Weekdays (Mon–Fri)'})+'</td><td><b>'+idr(p.wd.idr)+'</b> <span class="usd">± '+usdOf(p.wd.idr)+'</span></td></tr>'+
-  '<tr><td>'+L({id:'Akhir pekan & libur',en:'Weekends & holidays'})+'</td><td><b>'+idr(p.we.idr)+'</b> <span class="usd">± '+usdOf(p.we.idr)+'</span></td></tr></tbody></table>';}
+  return '<p class="tdp-note">'+L({id:'Harga per orang, minimal 2 orang per pemesanan. Harga tidak berubah berapa pun jumlah peserta. Anak di atas 3 tahun harga normal, usia 3 tahun ke bawah gratis.',en:'Per-person price, minimum 2 people per booking. The same price whatever your group size. Children over 3 pay the full price; ages 3 and under go free.'})+L({id:' Harga acuan dalam USD, mata uang lain memakai kurs tetap kami.',en:' Prices are set in USD; other currencies use our fixed rate.'})+'</p>'+th+'<th>'+L({id:'Hari',en:'Day'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+
+  '<tr><td>'+L({id:'Hari kerja (Senin–Jumat)',en:'Weekdays (Mon–Fri)'})+'</td><td><b>'+mny(p.wd)+'</b> <span class="usd">'+mny2(p.wd)+'</span></td></tr>'+
+  '<tr><td>'+L({id:'Akhir pekan & libur',en:'Weekends & holidays'})+'</td><td><b>'+mny(p.we)+'</b> <span class="usd">'+mny2(p.we)+'</span></td></tr></tbody></table>';}
  var d=TPR.dst[o.id];if(!d)return '';
- return '<p class="tdp-note">'+L(o.raft?{id:'Harga per orang, sudah termasuk transport pulang-pergi, parkir, tiket, perlengkapan, dan pemandu rafting. Tidak berubah berapa pun jumlah peserta, minimal '+o.min+' orang. Harga sama untuk semua peserta usia '+o.age+' tahun ke atas.',en:'Per-person price including return transport, parking, rafting ticket, gear and guide. The same whatever your group size, from '+o.min+' people. One price for everyone aged '+o.age+' and over.'}:{id:'Harga per orang, sudah termasuk transport pulang-pergi, sopir, parkir, dan tiket masuk. Minimal 2 orang per pemesanan, harga tidak berubah berapa pun jumlah peserta. Anak di atas 3 tahun harga normal, usia 3 tahun ke bawah gratis.',en:'Per-person price including return transport, driver, parking and entrance ticket. Minimum 2 people per booking, the same price whatever your group size. Children over 3 pay the full price; ages 3 and under go free.'})+'</p>'+th+'<th>'+L({id:'Hari',en:'Day'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+
-  '<tr><td>'+L({id:'Hari kerja (Senin–Jumat)',en:'Weekdays (Mon–Fri)'})+'</td><td><b>'+idr(d.wd)+'</b> <span class="usd">± '+usdOf(d.wd)+'</span></td></tr><tr><td>'+L({id:'Akhir pekan & libur',en:'Weekends & holidays'})+'</td><td><b>'+idr(d.we)+'</b> <span class="usd">± '+usdOf(d.we)+'</span></td></tr></tbody></table>';}
+ return '<p class="tdp-note">'+L(o.raft?{id:'Harga per orang, sudah termasuk transport pulang-pergi, parkir, tiket, perlengkapan, dan pemandu rafting. Tidak berubah berapa pun jumlah peserta, minimal '+o.min+' orang. Harga sama untuk semua peserta usia '+o.age+' tahun ke atas.',en:'Per-person price including return transport, parking, rafting ticket, gear and guide. The same whatever your group size, from '+o.min+' people. One price for everyone aged '+o.age+' and over.'}:{id:'Harga per orang, sudah termasuk transport pulang-pergi, sopir, parkir, dan tiket masuk. Minimal 2 orang per pemesanan, harga tidak berubah berapa pun jumlah peserta. Anak di atas 3 tahun harga normal, usia 3 tahun ke bawah gratis.',en:'Per-person price including return transport, driver, parking and entrance ticket. Minimum 2 people per booking, the same price whatever your group size. Children over 3 pay the full price; ages 3 and under go free.'})+L({id:' Harga acuan dalam USD, mata uang lain memakai kurs tetap kami.',en:' Prices are set in USD; other currencies use our fixed rate.'})+'</p>'+th+'<th>'+L({id:'Hari',en:'Day'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+
+  '<tr><td>'+L({id:'Hari kerja (Senin–Jumat)',en:'Weekdays (Mon–Fri)'})+'</td><td><b>'+mny(d.wd)+'</b> <span class="usd">'+mny2(d.wd)+'</span></td></tr><tr><td>'+L({id:'Akhir pekan & libur',en:'Weekends & holidays'})+'</td><td><b>'+mny(d.we)+'</b> <span class="usd">'+mny2(d.we)+'</span></td></tr></tbody></table>';}
 function renderTourDetail(){
   if(!$('tdp'))return; var it=tdItem(),o=it.o,x=it.x,isP=it.kind==='pkg';
   document.title=o.name+' · Cabin Trans';
@@ -1178,6 +1196,7 @@ function renderTourDetail(){
   $('tdBody').innerHTML=b;
   tdBook();
 }
+curInit();
 (function(){var l='en';try{l=localStorage.getItem('ct-lang')||'en';}catch(e){}setLang(l,true);})();
 if($('qDate')){$('qDate').value=today();$('qDate').min=today();}
 if($('gDate')){$('gDate').min=today();}
