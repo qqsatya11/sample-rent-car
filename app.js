@@ -950,14 +950,25 @@ var TPR={pkg:{lembang:{wd:57,we:70,ex:{id:'Lembang Park & Zoo + Tangkuban Parahu
  zoo:{wd:52,we:58},
  volcano:{wd:65,we:75}},
  dst:{'tangkuban':{wd:34,we:41},'kawah-putih':{wd:28,we:28},'floating-market':{wd:22,we:22},'great-asia-africa':{wd:23,we:23},'farmhouse':{wd:22,we:22},'trans-studio':{wd:46,we:53},'udjo':{wd:28,we:28},'dusun-bambu':{wd:22,we:22},'situ-patenggang':{wd:29,we:33},'orchid-forest':{wd:27,we:27},'lembang-park-zoo':{wd:29,we:32},'lodge-maribaya':{wd:24,we:24},'nimo':{wd:24,we:24},'ranca-upas':{wd:23,we:23},'situ-cileunca':{wd:21,we:21},'skyward':{wd:23,we:23},'castello':{wd:22,we:22},'autopia':{wd:48,we:54},'rafting-pangalengan':{wd:42,we:46},'rafting-ciater':{wd:32,we:32}}};
-// Harga tour berpatokan pada USD. Mata uang lain dihitung dari USD dengan kurs tetap di FX: ubah angka di sini bila kurs diperbarui.
-// Acuan tim analis: USD 18.400 dan SGD 14.250; MYR 4.450 (kurs tengah akhir Des 2026). Golf tidak memakai ini, tetap USD.
-var FX={USD:1,IDR:18400,SGD:18400/14250,MYR:18400/4450},CURS=['USD','SGD','MYR','IDR'],CUR_CC={ID:'IDR',SG:'SGD',MY:'MYR'},CUR='USD';
+// Harga tour berpatokan pada USD. Mata uang lain mengikuti kurs pasar harian (loadFx), tidak memakai kurs tim analis.
+// Angka di FX hanya cadangan bila kurs pasar gagal dimuat (kurs tengah 29 Des 2026). Golf tidak memakai ini, tetap USD.
+var FX={USD:1,IDR:18480,SGD:1.30,MYR:4.16},FX0={IDR:18480,SGD:1.30,MYR:4.16},CURS=['USD','SGD','MYR','IDR'],CUR_CC={ID:'IDR',SG:'SGD',MY:'MYR'},CUR='USD';
 function fxOne(n,c){var v=n*FX[c];return c==='IDR'?Math.round(v/1000)*1000:Math.round(v);}
 function fxFmt(v,c){var t=String(v).replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='en'?',':'.');return c==='IDR'&&LANG!=='en'?'Rp'+t:c+' '+t;}
 function mny(n,q){return fxFmt(fxOne(n,CUR)*(q||1),CUR);}
 function mny2(n,q){return CUR==='USD'?'± '+fxFmt(fxOne(n,'IDR')*(q||1),'IDR'):fxFmt(n*(q||1),'USD');}
 function mnyWa(n,q){return ['USD','IDR'].filter(function(c){return c!==CUR;}).map(function(c){return fxFmt(fxOne(n,c)*q,c);}).join(' / ');}
+// Kurs ditolak bila tidak wajar (lebih dari 25% dari angka cadangan), supaya data rusak tidak mengubah harga.
+function fxUse(r){var o={};for(var k in FX0){var v=+(r&&(r[k]||r[k.toLowerCase()]));if(!(v>FX0[k]*.75&&v<FX0[k]*1.25))return null;o[k]=v;}for(k in o)FX[k]=o[k];return o;}
+function loadFx(){
+  var c=null;try{c=JSON.parse(localStorage.getItem('ct-fx'));}catch(e){}
+  var age=c&&c.t?Date.now()-c.t:1/0;
+  if(age>=0&&age<7*864e5&&fxUse(c.r)&&age<6*36e5)return;
+  if(!window.fetch)return;
+  function get(u,pick){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var o=fxUse(pick(d));if(!o)throw 0;try{localStorage.setItem('ct-fx',JSON.stringify({t:Date.now(),r:o}));}catch(e){}renderTourPage();});}
+  get('https://latest.currency-api.pages.dev/v1/currencies/usd.min.json',function(d){return d.usd;})
+   .catch(function(){return get('https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR,SGD,MYR',function(d){return d.rates;});}).catch(function(){});
+}
 function curSel(){return '<label class="cur-l"><span>'+L({id:'Mata uang',en:'Currency'})+'</span><select class="cur-s" onchange="setCur(this.value)">'+CURS.map(function(c){return '<option value="'+c+'"'+(c===CUR?' selected':'')+'>'+c+'</option>';}).join('')+'</select></label>';}
 function curShow(c){if(!FX[c]||c===CUR)return;CUR=c;renderTourPage();}
 function setCur(c){try{localStorage.setItem('ct-cur',c);}catch(e){}window.__curPick=1;curShow(c);}
@@ -965,6 +976,7 @@ function renderCurBars(){[].forEach.call(document.querySelectorAll('[data-curbar
 // Urutan: pilihan pengunjung, lalu negara dari Cloudflare (/cdn-cgi/trace). Zona waktu hanya tebakan awal sampai negara terbaca.
 function curInit(){
   if(!$('tpkGrid')&&!$('destGrid')&&!$('tdp'))return;
+  loadFx();
   var m=null;try{m=localStorage.getItem('ct-cur');}catch(e){}
   if(m&&FX[m]){CUR=m;return;}
   var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
@@ -1155,11 +1167,11 @@ function tdLbGo(n){tdLbShow(TLB.i+n);}
 function tdLbX(){var el=$('tdLb');if(el)el.classList.remove('on');document.documentElement.style.overflow='';}
 function tdPriceTbl(it,o){var th='<table class="tdp-tbl"><thead><tr>';
  if(it.kind==='pkg'){var p=TPR.pkg[o.id];if(!p)return '';
-  return '<p class="tdp-note">'+L({id:'Harga per orang, minimal 2 orang per pemesanan. Harga tidak berubah berapa pun jumlah peserta. Anak di atas 3 tahun harga normal, usia 3 tahun ke bawah gratis.',en:'Per-person price, minimum 2 people per booking. The same price whatever your group size. Children over 3 pay the full price; ages 3 and under go free.'})+L({id:' Harga acuan dalam USD, mata uang lain memakai kurs tetap kami.',en:' Prices are set in USD; other currencies use our fixed rate.'})+'</p>'+th+'<th>'+L({id:'Hari',en:'Day'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+
+  return '<p class="tdp-note">'+L({id:'Harga per orang, minimal 2 orang per pemesanan. Harga tidak berubah berapa pun jumlah peserta. Anak di atas 3 tahun harga normal, usia 3 tahun ke bawah gratis.',en:'Per-person price, minimum 2 people per booking. The same price whatever your group size. Children over 3 pay the full price; ages 3 and under go free.'})+L({id:' Harga acuan dalam USD, mata uang lain mengikuti kurs pasar harian.',en:' Prices are set in USD; other currencies follow the daily market rate.'})+'</p>'+th+'<th>'+L({id:'Hari',en:'Day'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+
   '<tr><td>'+L({id:'Hari kerja (Senin–Jumat)',en:'Weekdays (Mon–Fri)'})+'</td><td><b>'+mny(p.wd)+'</b> <span class="usd">'+mny2(p.wd)+'</span></td></tr>'+
   '<tr><td>'+L({id:'Akhir pekan & libur',en:'Weekends & holidays'})+'</td><td><b>'+mny(p.we)+'</b> <span class="usd">'+mny2(p.we)+'</span></td></tr></tbody></table>';}
  var d=TPR.dst[o.id];if(!d)return '';
- return '<p class="tdp-note">'+L(o.raft?{id:'Harga per orang, sudah termasuk transport pulang-pergi, parkir, tiket, perlengkapan, dan pemandu rafting. Tidak berubah berapa pun jumlah peserta, minimal '+o.min+' orang. Harga sama untuk semua peserta usia '+o.age+' tahun ke atas.',en:'Per-person price including return transport, parking, rafting ticket, gear and guide. The same whatever your group size, from '+o.min+' people. One price for everyone aged '+o.age+' and over.'}:{id:'Harga per orang, sudah termasuk transport pulang-pergi, sopir, parkir, dan tiket masuk. Minimal 2 orang per pemesanan, harga tidak berubah berapa pun jumlah peserta. Anak di atas 3 tahun harga normal, usia 3 tahun ke bawah gratis.',en:'Per-person price including return transport, driver, parking and entrance ticket. Minimum 2 people per booking, the same price whatever your group size. Children over 3 pay the full price; ages 3 and under go free.'})+L({id:' Harga acuan dalam USD, mata uang lain memakai kurs tetap kami.',en:' Prices are set in USD; other currencies use our fixed rate.'})+'</p>'+th+'<th>'+L({id:'Hari',en:'Day'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+
+ return '<p class="tdp-note">'+L(o.raft?{id:'Harga per orang, sudah termasuk transport pulang-pergi, parkir, tiket, perlengkapan, dan pemandu rafting. Tidak berubah berapa pun jumlah peserta, minimal '+o.min+' orang. Harga sama untuk semua peserta usia '+o.age+' tahun ke atas.',en:'Per-person price including return transport, parking, rafting ticket, gear and guide. The same whatever your group size, from '+o.min+' people. One price for everyone aged '+o.age+' and over.'}:{id:'Harga per orang, sudah termasuk transport pulang-pergi, sopir, parkir, dan tiket masuk. Minimal 2 orang per pemesanan, harga tidak berubah berapa pun jumlah peserta. Anak di atas 3 tahun harga normal, usia 3 tahun ke bawah gratis.',en:'Per-person price including return transport, driver, parking and entrance ticket. Minimum 2 people per booking, the same price whatever your group size. Children over 3 pay the full price; ages 3 and under go free.'})+L({id:' Harga acuan dalam USD, mata uang lain mengikuti kurs pasar harian.',en:' Prices are set in USD; other currencies follow the daily market rate.'})+'</p>'+th+'<th>'+L({id:'Hari',en:'Day'})+'</th><th>'+L({id:'Harga per orang',en:'Price per person'})+'</th></tr></thead><tbody>'+
   '<tr><td>'+L({id:'Hari kerja (Senin–Jumat)',en:'Weekdays (Mon–Fri)'})+'</td><td><b>'+mny(d.wd)+'</b> <span class="usd">'+mny2(d.wd)+'</span></td></tr><tr><td>'+L({id:'Akhir pekan & libur',en:'Weekends & holidays'})+'</td><td><b>'+mny(d.we)+'</b> <span class="usd">'+mny2(d.we)+'</span></td></tr></tbody></table>';}
 function renderTourDetail(){
   if(!$('tdp'))return; var it=tdItem(),o=it.o,x=it.x,isP=it.kind==='pkg';
