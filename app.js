@@ -113,7 +113,7 @@ var EN = {
   'cr.kick':'03 · Partner Courses','tv.teeH':'Just need a tee time?','tv.teeP':'Book a slot without a package','tv.teeB':'Book','tv.all':'All','tv.bogor':'Bogor','tv.bandung':'Bandung','pk.exH':'Not included','pk.ex':'Air tickets, visa, lunch and dinner, caddie tips, and transport after 10 pm. For meals, we drive you to the restaurant of your choice.','pk.addH':'Add-ons','pk.add':'Spa and dining can be arranged on request. Add-on prices are sent by our admin via WhatsApp.','fq.q6':'Are meals included in the package?','fq.a6':'Hotel breakfast is included. Lunch and dinner are not, but we will drive you to the restaurant of your choice. Spa and dining can also be added as add-ons.','tv.day':'1 Day','tv.stay':'Overnight','tv.corp':'Corporate','cr.h2':'Selected courses in <span class="hl">Bandung, Bogor, Jakarta &amp; Johor</span>',
   'cr.p':'The courses we use in every package, from Jakarta and Bogor to the Bandung highlands. Alternative courses can be arranged on request.',
   'pk.kick':'02 · Golf Packages','pk.h2':'Golf packages, <span class="hl">all arranged</span>',
-  'pk.p':'Three packages to Bogor and Bandung, plus a Corporate Golf Day. Minimum 4 golfers (1 flight), with the schedule built around your flights.',
+  'pk.p':'Three packages to Bogor and Bandung. Minimum 4 golfers (1 flight), with the schedule built around your flights.',
   'pk.note':'Prices depend on the course, day of play, and number of golfers. Our team sends a full quote via WhatsApp.',
   'gb.kick':'04 · Booking','gb.h2':'Choose a package, <span class="hl">we send the quote</span>',
   'gb.p':'Fill in this short form. Our team sends a full quote on WhatsApp, with the itinerary built around your flights.',
@@ -416,13 +416,14 @@ var PKGS = [
    inc:{id:['Green fee 4 ronde','Hotel Santika atau setara dengan sarapan, 3 malam','Transport dari tiba sampai pulang, termasuk Whoosh Jakarta–Bandung'],en:['Green fees for 4 rounds','Santika hotel or equivalent with breakfast, 3 nights','Transport from arrival to return, including the Whoosh from Jakarta to Bandung']},
    incl:{id:['Hari 1: Suvarna Jakarta atau Royale Jakarta, lalu Whoosh ke Bandung','Hari 2 sampai 4: Dago Heritage 1917, Giri Gahana, Parahyangan Golf','Hotel Santika atau setara, dengan sarapan'],
          en:['Day 1: Suvarna Jakarta or Royale Jakarta, then the Whoosh to Bandung','Days 2 to 4: Dago Heritage 1917, Giri Gahana, Parahyangan Golf','Santika hotel or equivalent, with breakfast']}},
-  {id:'corporate', cat:'corp', img:'assets/paket/corporate-golf-cover.jpg', poster:true, imgM:'assets/paket/corporate-golf-mobile.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day',
+  {id:'corporate', off:true/* disembunyikan sementara 30 Des 2026: hapus off:true untuk menampilkan lagi */, cat:'corp', img:'assets/paket/corporate-golf-cover.jpg', poster:true, imgM:'assets/paket/corporate-golf-mobile.jpg', ic:'car,flag,group,proposal', name:'Corporate Golf Day',
    dur:{id:'Sesuai kebutuhan',en:'Tailored'}, loc:{id:'Lapangan pilihan',en:'Course of your choice'},
    desc:{id:'Hari golf atau mini turnamen untuk perusahaan, klien, dan relasi bisnis.',en:'A golf day or mini tournament for your company, clients and business partners.'},
    steps:{id:['Konsultasi kebutuhan acara dan jumlah peserta','Pilihan lapangan dan jadwal tee time','Transport rombongan Hiace Premio Luxury','Proposal dan penawaran khusus perusahaan'],en:['A consultation on your event and number of players','Course options and tee-time schedule','Group transport by Hiace Premio Luxury','A proposal and quote tailored to your company']},
    incl:{id:['Koordinasi lapangan dan tee time','Transport rombongan Hiace Premio Luxury','Beberapa flight sekaligus','Disusun per proposal'],
          en:['Course and tee-time coordination','Group transport by Hiace Premio Luxury','Several flights at once','Tailored by proposal']}}
 ];
+PKGS=PKGS.filter(function(p){return !p.off;});
 
 var GOLFERS = [['4','4'],['5-8','5–8'],['9-12','9–12'],['13+','13+']];
 var GT = 'package', crRegion = 'all';
